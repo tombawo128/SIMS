@@ -26,3 +26,12 @@ Deno.test('IPv6 global-unicast and special-use ranges', () => {
     if (isPublicIpv6(address)) throw new Error(`Expected blocked IPv6: ${address}`);
   }
 });
+
+Deno.test('IPv6 2001::/23 rejection boundary', () => {
+  for (const address of ['2001:0:ffff::1', '2001:1ff:ffff::1']) {
+    if (isPublicIpv6(address)) throw new Error(`Expected blocked boundary IPv6: ${address}`);
+  }
+  for (const address of ['2001:200::1', '2001:400::1']) {
+    if (!isPublicIpv6(address)) throw new Error(`Expected public IPv6 beyond 2001::/23: ${address}`);
+  }
+});
