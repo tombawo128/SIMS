@@ -37,3 +37,14 @@ No production migration, deployment, RPC execution, Auth setting change, grant c
 - Added regression cases for `2001:100::1`, `2001:180::1`, and `2001:1ff::1`.
 - Ran the two test groups locally through a Node 22 TypeScript-strip harness with a `Deno.test` registration shim. Both groups passed. This is not the official Deno test runner or GitHub Actions; Deno is not installed in the local environment.
 - DNS screening still is not connection-time pinning. This patch reduces address-screening gaps but does not close the DNS-rebinding/egress control blocker.
+
+
+## 29 November verification update
+
+- Added an IPv6 boundary test in `supabase/functions/_shared/webhook-ip.test.ts` (commit `27ac5e1c0215112c2462d0a23b3346039507e83a`): rejects `2001:0:ffff::1` and `2001:1ff:ffff::1`, accepts `2001:200::1` and `2001:400::1` just beyond the special-use `2001::/23` boundary.
+- Local Node 22 TypeScript-strip harness passed three test groups: IPv4 screening, IPv6 special-use screening, and the IPv6 boundary. This is not official Deno or GitHub Actions verification.
+- The follow-up branch ref currently resolves to `27ac5e1c0215112c2462d0a23b3346039507e83a`, seven commits ahead of the PR metadata snapshot's head `f2d7049ee3b22a22e6f393bbc66526221f99d671`. PR metadata still reports that older SHA; branch and PR head consistency is unresolved.
+- Current main is three commits beyond the PR base SHA. The follow-up is behind and diverged; the comparison shows overlap in `Login.tsx` and UI files. No rebase/merge was performed.
+- Read-only production recheck: 24 migration versions; `integration-admin` v4 and `integration-api` v2; embed and webhook worker absent; no webhook event-capture trigger; 35 authenticated SECURITY DEFINER warnings; 3 service-only RLS/no-policy tables without direct anon/authenticated privileges; leaked-password protection disabled. The four workflow functions retain NULL-unsafe guards.
+- No backend Actions run is observable for the current branch through the available connector; commit status is empty. The earlier Vercel success applies to an older commit, not this boundary-test commit.
+- DNS screening remains defense-in-depth only; connection-time pinning or egress enforcement is still required. No production migration, deployment, RPC execution, Auth change, grant change, data mutation or merge was performed.
