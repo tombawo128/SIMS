@@ -48,3 +48,17 @@ No production migration, deployment, RPC execution, Auth setting change, grant c
 - Read-only production recheck: 24 migration versions; `integration-admin` v4 and `integration-api` v2; embed and webhook worker absent; no webhook event-capture trigger; 35 authenticated SECURITY DEFINER warnings; 3 service-only RLS/no-policy tables without direct anon/authenticated privileges; leaked-password protection disabled. The four workflow functions retain NULL-unsafe guards.
 - No backend Actions run is observable for the current branch through the available connector; commit status is empty. The earlier Vercel success applies to an older commit, not this boundary-test commit.
 - DNS screening remains defense-in-depth only; connection-time pinning or egress enforcement is still required. No production migration, deployment, RPC execution, Auth change, grant change, data mutation or merge was performed.
+
+
+## 30 November verification update
+
+- Read-only production SQL reconfirmed 24 recorded migrations; the Phase 2 integration-services migration is absent from the production ledger. This is ledger evidence only and is not a schema-diff or replay recommendation.
+- Read-only function-definition checks reconfirmed NULL-unsafe role comparisons in live `assign_faculty_supervisor`, `review_weekly_log`, `record_grade`, and `faculty_stats`. Their guards still use `auth_role() <> ...`, which is unsafe when `auth_role()` returns NULL. No RPC was invoked.
+- The three integration/provision tables still have RLS enabled and no policies; direct SELECT privilege checks returned false for anon and authenticated and true for service_role. No grants changed.
+- Production Edge Function inventory remains `integration-admin` v4 and `integration-api` v2; embed and worker absent. No event-capture triggers were found.
+- Reviewed the 21-assertion role-negative SQL suite and seed references. Two `record_grade` negative checks used invalid argument signatures; corrected both to the actual `(uuid, numeric, text)` signature and escaped SQL text arguments, commit `64c08a6657d8d6bcf2a6dd8de240a691201538db`. Seed file contains the referenced synthetic IDs. This correction is not a test pass; no fresh DB run is confirmed.
+- Current follow-up branch comparison: 24 commits ahead of main and 3 behind. It remains diverged and overlaps main files; no rebase or merge was performed.
+- The GitHub connector exposes no fresh backend run for the current commit. Combined status currently shows only a pending Vercel preview; this is not backend CI evidence.
+- Security Advisor refreshed: 35 authenticated SECURITY DEFINER warnings, 3 RLS/no-policy informational findings on service-only tables, and leaked-password protection disabled. No production setting changed.
+- DNS screening remains defense-in-depth; connection-time resolution pinning or network egress enforcement is still required. Backup/recovery, deployment, rollback and migration reconciliation remain release gates.
+- No production migration, deployment, Auth setting change, grant change, RPC execution, data mutation or merge was performed.
