@@ -40,7 +40,7 @@ select public.role_negative_test_as('99999999-9999-4999-8999-999999999021');
 select is(has_table_privilege('authenticated','public.integration_connections','select'),false,'authenticated users have no direct SELECT privilege on integration connections');
 select is(has_table_privilege('authenticated','public.integration_api_keys','select'),false,'authenticated users have no direct SELECT privilege on integration credentials');
 select is(has_table_privilege('authenticated','public.provision_tickets','select'),false,'authenticated users have no direct SELECT privilege on privileged provision tickets');
-select throws_ok($$select public.record_grade('66666666-6666-4666-8666-666666660001','unauthorized student grade')$$,'P0001','Only the assigned university faculty supervisor can record the official final grade','student cannot finalize placement grade');
+select throws_ok($select public.record_grade('66666666-6666-4666-8666-666666660001',0,'unauthorized student grade')$,'P0001','Only the assigned university faculty supervisor can record the official final grade','student cannot finalize placement grade');
 
 -- Guarded RPCs remain callable by authenticated users; role checks are enforced in their bodies.
 select is(has_function_privilege('authenticated','public.set_user_status(uuid,public.account_status)','execute'),true,'authenticated role retains guarded account-status RPC access');
@@ -64,7 +64,7 @@ set local role authenticated;
 select public.role_negative_test_as('99999999-9999-4999-8999-999999999011');
 select throws_ok($$select public.faculty_stats()$$,'P0001','Not authorized','suspended faculty cannot read faculty statistics');
 select throws_ok($$select public.review_weekly_log('77777777-7777-4777-8777-777777770001','approved','Suspended faculty cannot review.')$$,'P0001','Only the assigned university faculty supervisor can approve this weekly report','suspended faculty cannot review weekly reports');
-select throws_ok($$select public.record_grade('66666666-6666-4666-8666-666666660001','Suspended faculty cannot grade.')$$,'P0001','Only the assigned university faculty supervisor can record the official final grade','suspended faculty cannot record final grades');
+select throws_ok($select public.record_grade('66666666-6666-4666-8666-666666660001',90,'Suspended faculty cannot grade.')$,'P0001','Only the assigned university faculty supervisor can record the official final grade','suspended faculty cannot record final grades');
 reset role;
 select public.role_negative_test_as('99999999-9999-4999-8999-999999999001');
 update public.profiles set account_status='active' where id='99999999-9999-4999-8999-999999999011';
