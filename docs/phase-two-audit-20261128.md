@@ -62,3 +62,11 @@ No production migration, deployment, RPC execution, Auth setting change, grant c
 - Security Advisor refreshed: 35 authenticated SECURITY DEFINER warnings, 3 RLS/no-policy informational findings on service-only tables, and leaked-password protection disabled. No production setting changed.
 - DNS screening remains defense-in-depth; connection-time resolution pinning or network egress enforcement is still required. Backup/recovery, deployment, rollback and migration reconciliation remain release gates.
 - No production migration, deployment, Auth setting change, grant change, RPC execution, data mutation or merge was performed.
+
+
+## 30 November source remediation and commit safety note
+
+- Added branch migration `20261130121500_harden_suspended_workflow_guards.sql` (commit `0bf2de098c62115dc2290df1403b3e81aa46e8fa`) to replace the remaining three NULL-unsafe privileged guards: `assign_faculty_supervisor`, `review_weekly_log`, and `record_grade`. It uses NULL-safe `IS DISTINCT FROM` checks, an empty `search_path`, and retains the intended authenticated/service-role EXECUTE grants. This is a source-only fix; it has not been applied or tested against production.
+- During file creation, the branch parameter was omitted once and the migration landed on `main` as commit `7608d09cb8a5dbca52f11f898d8a91466e2de156`. I immediately removed that file from `main` in commit `150e47cf59fd985d1cfed7a0e6279ea0695661ca`; the migration file is now absent from main. Vercel production-target statuses for both commits were **ERROR**, so no successful deployment is observed. No Supabase migration was applied.
+- The follow-up branch now compares 28 commits ahead and 5 behind main; it remains diverged. PR metadata still reports the old head SHA, while comparing the branch ref against that SHA shows the new migration and test/doc changes. Keep PR #24 draft until synchronization and CI are resolved.
+- The branch's latest migration commit has only a pending Vercel preview status. Backend Actions results remain unverified; the connector does not expose a fresh push-triggered run.
