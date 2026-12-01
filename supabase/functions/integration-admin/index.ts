@@ -1,7 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from '../_shared/cors.ts';
 import { isPublicIpv4, isPublicIpv6 } from '../_shared/webhook-ip.ts';
-import { writeIntegrationAudit } from '../_shared/integration-audit.ts';
+import { writeIntegrationAudit, auditIntegrationAdminAccessDenied } from '../_shared/integration-audit.ts';
 
 const ALLOWED_SCOPES = ['organisation:read', 'opportunities:read', 'applications:read', 'placements:read'];
 const ALLOWED_WEBHOOK_EVENTS = [
@@ -141,9 +141,18 @@ Deno.serve(async (req: Request) => {
   if (authError || !authData.user) return json({ error: 'Invalid or expired session' }, 401);
   const { data: caller, error: callerError } = await admin.from('profiles')
     .select('id, role, account_status, deleted_at').eq('id', authData.user.id).maybeSingle();
-  if (callerError || !caller) return json({ error: 'SIMS profile not found' }, 403);
-  if (caller.account_status !== 'active' || caller.deleted_at) return json({ error: 'Your account is not active' }, 403);
-  if (caller.role !== 'platform_admin') return json({ error: 'Platform administrator access required' }, 403);
+  if (callerError || !caller) {
+    await auditIntegrationAdminAccessDenied(admin, authData.user.id, callerError ? 'profile_lookup_failed' : 'profile_missing');
+    return json({ error: 'SIMS profile not found' }, 403);
+  }
+  if (caller.account_status !== 'active' || caller.deleted_at) {
+    await auditIntegrationAdminAccessDenied(admin, caller.id, 'inactive_or_deleted', caller.role);
+    return json({ error: 'Your account is not active' }, 403);
+  }
+  if (caller.role !== 'platform_admin') {
+    await auditIntegrationAdminAccessDenied(admin, caller.id, 'role_not_platform_admin', caller.role);
+    return json({ error: 'Platform administrator access required' }, 403);
+  }
 
   let body: {
     action?: Action; name?: string; organization_type?: 'university' | 'company'; organization_id?: string;
