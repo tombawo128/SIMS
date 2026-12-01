@@ -29,19 +29,20 @@ Deno.test('integration audit helper handles thrown insert failures', async () =>
 });
 
 Deno.test('integration admin access denial audit records actor and bounded reason metadata', async () => {
-  let inserted: Record<string, unknown> | null = null;
+  const inserted: Record<string, unknown>[] = [];
   const client = {
     from: (table: string) => {
       if (table !== 'audit_logs') throw new Error('unexpected table');
-      return { insert: async (record: Record<string, unknown>) => { inserted = record; return { error: null }; } };
+      return { insert: async (record: Record<string, unknown>) => { inserted.push(record); return { error: null }; } };
     },
   };
   const result = await auditIntegrationAdminAccessDenied(client, 'actor-1', 'role_not_platform_admin', 'student');
   if (!result.ok) throw new Error('Expected denial audit insert to succeed');
-  if (!inserted || inserted.actor_id !== 'actor-1' || inserted.entity !== 'integration_admin' || inserted.action !== 'access_denied') {
+  const record = inserted[0];
+  if (!record || record.actor_id !== 'actor-1' || record.entity !== 'integration_admin' || record.action !== 'access_denied') {
     throw new Error('Unexpected access-denial audit record');
   }
-  const metadata = inserted.metadata as Record<string, unknown>;
+  const metadata = record.metadata as Record<string, unknown>;
   if (metadata.reason !== 'role_not_platform_admin' || metadata.role !== 'student') throw new Error('Unexpected denial metadata');
   if ('token' in metadata || 'secret' in metadata) throw new Error('Sensitive credentials must not be recorded');
 });
