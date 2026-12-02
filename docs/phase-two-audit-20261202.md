@@ -6,7 +6,7 @@
 - The follow-up branch compared with `main` is diverged: 33 commits ahead and 5 behind at the time of this audit.
 - PR #24 metadata still reports head `f2d7049ee3b22a22e6f393bbc66526221f99d671`, while new branch commits are being created on the named head branch. The PR diff/head snapshot is therefore not trusted as a complete representation until refreshed and reconciled.
 - Latest code/test commit before this audit note: `660ed96bb692af191a1e90ded8b7eea584ba208a`.
-- Latest branch commit combined status: Vercel success; the follow-up preview is READY at https://sims-jwek943hk-tombawo128s-projects.vercel.app. GitHub Actions commit-runs endpoint returned no workflow runs; no backend result is claimed.
+- Vercel preview for code/audit commit `b821ca6` is READY at https://sims-jwek943hk-tombawo128s-projects.vercel.app. The subsequent documentation-only commit `d28c91c` has a preview build in progress. GitHub Actions commit-runs endpoint returned no workflow runs; no backend result is claimed.
 
 ## Source remediation completed
 
@@ -33,7 +33,7 @@
 ## Build and release gates
 
 - Vercel production-target deployment `dpl_35DKKBfmk3ysFKhnvSaCRvXfcWPQ` for main commit `150e47cf59fd985d1cfed7a0e6279ea0695661ca` is `ERROR`; build logs show TypeScript TS6133 unused imports `ArrowRight` and `Zap` in main's `apps/web/src/pages/Landing.tsx`. No successful production deployment is observed.
-- Latest follow-up branch Vercel preview is READY at https://sims-jwek943hk-tombawo128s-projects.vercel.app; no backend Actions run or pgTAP result is available.
+- Preview for `b821ca6` is READY at https://sims-jwek943hk-tombawo128s-projects.vercel.app; the later documentation-only `d28c91c` preview was still BUILDING at the time of this check. No backend Actions run or pgTAP result is available.
 - DNS validation in the webhook worker remains a pre-fetch DNS check, not connection-time pinning or network-level egress enforcement. Redirects are disabled, but DNS rebinding is not closed.
 - Backup/recovery could not be verified: the available Supabase connector exposes project/database inspection but no backup inventory or restore-test operation. Do not infer backup readiness.
 - Production schema/migration reconciliation, backup/restore evidence, scheduled worker, secret provisioning, monitoring/retry recovery, embed origin/tenant tests, API-key scope/revocation tests, and real IdP SSO verification remain release gates.
