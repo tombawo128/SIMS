@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(21);
+select plan(23);
 
 -- Synthetic CI fixture identities are provided by supabase/seed.sql.
 create or replace function public.role_negative_test_as(p_uid uuid)
@@ -68,6 +68,18 @@ select throws_ok('select public.record_grade(''66666666-6666-4666-8666-666666660
 reset role;
 select public.role_negative_test_as('99999999-9999-4999-8999-999999999001');
 update public.profiles set account_status='active' where id='99999999-9999-4999-8999-999999999011';
+
+-- Active faculty must still be rejected when the review decision is NULL.
+set local role authenticated;
+select public.role_negative_test_as('99999999-9999-4999-8999-999999999011');
+select throws_ok($$select public.review_weekly_log('77777777-7777-4777-8777-777777770003',null,'Null decision test')$$,'P0001','Decision must be approved or needs_revision','weekly review rejects a NULL decision');
+
+-- A grade must never be recorded if the placement has no weekly reports.
+reset role;
+delete from public.weekly_logs where placement_id='66666666-6666-4666-8666-666666660001';
+set local role authenticated;
+select public.role_negative_test_as('99999999-9999-4999-8999-999999999011');
+select throws_ok($$select public.record_grade('66666666-6666-4666-8666-666666660001',90,'No weekly reports test')$$,'P0001','At least one weekly report must be submitted and approved before final grading','faculty cannot grade a placement with no weekly reports');
 
 reset role;
 select * from finish();
