@@ -9,7 +9,8 @@ export function normalizeAllowedEmbedOrigins(value: unknown): string[] {
     try {
       const parsed = new URL(candidate);
       if (parsed.protocol !== 'https:' || parsed.origin !== candidate
-        || parsed.username !== '' || parsed.password !== '') continue;
+        || parsed.username !== '' || parsed.password !== ''
+        || parsed.hostname.includes('*')) continue;
       origins.add(parsed.origin);
     } catch {
       // Ignore malformed persisted values rather than reflecting them into CSP.
