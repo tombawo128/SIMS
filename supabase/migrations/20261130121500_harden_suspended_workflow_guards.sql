@@ -1,4 +1,5 @@
 -- NULL-safe active-role guards and empty search_path for privileged workflow RPCs.
+-- Preserve the weekly-report prerequisite for final grading.
 -- Source-only follow-up; production rollout remains gated.
 
 create or replace function public.assign_faculty_supervisor(
@@ -78,10 +79,11 @@ begin
      or v_placement.faculty_supervisor_id is distinct from auth.uid() then
     raise exception 'Only the assigned university faculty supervisor can approve this weekly report';
   end if;
-  if p_decision not in ('approved', 'needs_revision') then
+  if p_decision is distinct from 'approved'::public.log_status
+     and p_decision is distinct from 'needs_revision'::public.log_status then
     raise exception 'Decision must be approved or needs_revision';
   end if;
-  if v_log.status <> 'submitted' then
+  if v_log.status is distinct from 'submitted'::public.log_status then
     raise exception 'Only submitted weekly reports can be reviewed';
   end if;
 
@@ -132,9 +134,16 @@ begin
   if p_grade is null or p_grade < 0 or p_grade > 100 then
     raise exception 'Grade must be between 0 and 100';
   end if;
+  if not exists (
+    select 1 from public.weekly_logs
+    where placement_id = p_placement_id
+  ) then
+    raise exception 'At least one weekly report must be submitted and approved before final grading';
+  end if;
   if exists (
     select 1 from public.weekly_logs
-    where placement_id = p_placement_id and status <> 'approved'
+    where placement_id = p_placement_id
+      and status is distinct from 'approved'::public.log_status
   ) then
     raise exception 'All weekly reports must be approved before recording the final grade';
   end if;
