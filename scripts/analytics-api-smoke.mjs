@@ -60,10 +60,11 @@ function assertTenantRows(label, rows, tenantField, tenantId) {
 
 for (const tenant of tenants) {
   const token = await signIn(tenant.email, tenant.password);
-  const query = async path => request(`/rest/v1/${path}`, token);
+  // Preserve pagination headers while consistently applying the PostgREST API prefix.
+  const query = (path, _token, options = {}) => request(`/rest/v1/${path}`, token, options);
 
   const placements = await queryAll(
-    'placements?select=id,university_id,company_id,student:profiles!placements_student_id_fkey(id,department,student_profile:student_profiles(program)),site_supervisor:profiles!placements_site_supervisor_id_fkey(id,full_name),faculty_supervisor:profiles!placements_faculty_supervisor_id_fkey(id,full_name),posting:job_postings(id,title,type)&order=created_at.desc', token, request,
+    'placements?select=id,university_id,company_id,student:profiles!placements_student_id_fkey(id,department,student_profile:student_profiles(program)),site_supervisor:profiles!placements_site_supervisor_id_fkey(id,full_name),faculty_supervisor:profiles!placements_faculty_supervisor_id_fkey(id,full_name),posting:job_postings(id,title,type)&order=created_at.desc', token, query,
   );
   if (!Array.isArray(placements) || placements.length === 0) {
     throw new Error(`${tenant.label} analytics query returned no seeded placements`);
@@ -72,13 +73,13 @@ for (const tenant of tenants) {
   const visiblePlacementIds = new Set(placements.map(row => row.id));
 
   const applications = await queryAll(
-    'applications?select=id,university_id,company_id,status,student:profiles!applications_student_id_fkey(id,department,student_profile:student_profiles(program)),posting:job_postings(id,title,type,status)&order=created_at.desc', token, request,
+    'applications?select=id,university_id,company_id,status,student:profiles!applications_student_id_fkey(id,department,student_profile:student_profiles(program)),posting:job_postings(id,title,type,status)&order=created_at.desc', token, query,
   );
   assertTenantRows(`${tenant.label} applications`, applications, tenant.tenantField, tenant.tenantId);
 
-  const weekly = await queryAll('weekly_logs?select=id,placement_id,week_number,status,submitted_at', token, request);
-  const daily = await queryAll('daily_reports?select=id,placement_id,report_date,week_number,status', token, request);
-  const evaluations = await queryAll('evaluations?select=id,placement_id,type,overall_score', token, request);
+  const weekly = await queryAll('weekly_logs?select=id,placement_id,week_number,status,submitted_at', token, query);
+  const daily = await queryAll('daily_reports?select=id,placement_id,report_date,week_number,status', token, query);
+  const evaluations = await queryAll('evaluations?select=id,placement_id,type,overall_score', token, query);
   for (const [name, rows] of [['weekly reports', weekly], ['daily reports', daily], ['evaluations', evaluations]]) {
     const foreign = rows.filter(row => !visiblePlacementIds.has(row.placement_id));
     if (foreign.length) throw new Error(`${tenant.label} can see ${foreign.length} ${name} linked to an inaccessible placement`);
@@ -106,4 +107,3 @@ if (studentStatsResponse.ok) {
   throw new Error('Student account unexpectedly accessed coordinator-only university analytics');
 }
 console.log('PASS: student account is denied coordinator-only analytics RPC access');
-
