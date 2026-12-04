@@ -1,17 +1,4 @@
-/* SIMS global visual identity — Midnight Navy / Cloud White / Electric Lime */
-:root{
-  --sims-navy:#102C4D;
-  --sims-white:#F7FAFC;
-  --sims-lime:#DBFF00;
-  --sims-navy-strong:#0B2039;
-  --sims-navy-soft:#244565;
-  --sims-line:#DCE5ED;
-  --sims-muted:#64778A;
-  --sims-surface:#FFFFFF;
-  --brand-900:#102C4D;--brand-800:#16395F;--brand-700:#1B456F;--brand-600:#28577F;
-  --brand-100:#EAF1F7;--ink:#102C4D;--muted:#64778A;--line:#DCE5ED;--canvas:#F7FAFC;
-  --surface:#FFFFFF;
-}
+/* SIMS visual layer. Brand values live in tokens.css; this file contains visual application only. */
 html,body,#root{min-height:100%;background:var(--sims-white);color:var(--sims-navy)}
 body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 ::selection{background:var(--sims-lime);color:var(--sims-navy)}
@@ -88,47 +75,6 @@ hr,.divider{border-color:var(--sims-line)}
 @media(max-width:850px){.mobile-nav__panel{box-shadow:12px 0 35px #07192C55}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-
-/* Complete legacy-token remap: prevents older Tailwind-generated page CSS
-   from reintroducing indigo, violet, slate or purple accents. */
-:root{
-  --color-white:#F7FAFC;
-  --color-slate-50:#F7FAFC;
-  --color-slate-100:#EEF3F7;
-  --color-slate-200:#DCE5ED;
-  --color-slate-300:#C7D4E0;
-  --color-slate-400:#8295A8;
-  --color-slate-500:#64778A;
-  --color-slate-600:#4C6176;
-  --color-slate-700:#334F6B;
-  --color-slate-800:#1B3B5B;
-  --color-slate-900:#102C4D;
-  --color-slate-950:#0B2039;
-  --color-indigo-50:#EEF4F8;
-  --color-indigo-100:#DCE8F1;
-  --color-indigo-200:#BED0DF;
-  --color-indigo-300:#8FAAC1;
-  --color-indigo-400:#547A9D;
-  --color-indigo-500:#244565;
-  --color-indigo-600:#102C4D;
-  --color-indigo-700:#0B2039;
-  --color-indigo-800:#08192C;
-  --color-indigo-900:#061322;
-  --color-indigo-950:#040D17;
-  --color-blue-50:#EEF4F8;
-  --color-blue-200:#BED0DF;
-  --color-blue-500:#547A9D;
-  --color-blue-700:#244565;
-  --color-blue-900:#0B2039;
-  --color-violet-50:var(--color-indigo-50);
-  --color-violet-200:var(--color-indigo-200);
-  --color-violet-400:var(--color-indigo-400);
-  --color-violet-500:var(--color-indigo-500);
-  --color-violet-600:var(--color-indigo-600);
-  --color-violet-700:var(--color-indigo-700);
-  --color-purple-400:var(--color-indigo-400);
-  --color-purple-500:var(--color-indigo-500);
-}
 
 /* Public landing page: keep its dark hero, but make it SIMS navy and use
    Electric Lime for the primary conversion action. */
