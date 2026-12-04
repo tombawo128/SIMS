@@ -1,8 +1,19 @@
-/* SIMS stylesheet entry. Import order matters: tokens -> base -> components -> layout -> pages. */
+/* SIMS stylesheet architecture.
+ * 1. Design tokens and browser reset.
+ * 2. Shared primitives and application shell.
+ * 3. Product-level layouts and reusable page foundations.
+ * 4. Route-specific styles, followed by the final SIMS brand layer.
+ *
+ * Keep page styles after product-overhaul so route components can own their
+ * layout. Keep sims-midnight-theme last only for shared brand tokens and
+ * cross-portal component states; avoid adding page-specific rules there.
+ */
 @import './styles/tokens.css';
 @import './styles/base.css';
 @import './styles/components.css';
 @import './styles/layout.css';
+@import './styles/product-overhaul.css';
+
 @import './styles/pages/landing.css';
 @import './styles/pages/login.css';
 @import './styles/pages/signup.css';
@@ -23,11 +34,8 @@
 @import './styles/pages/not-found.css';
 @import './styles/pages/account-gate.css';
 @import './styles/pages/users.css';
-@import './styles/calm-theme.css';
 @import './styles/pages/admin-polish.css';
-
 @import './styles/pages/integration-centre.css';
 
-@import './styles/product-overhaul.css';
-
+/* Global brand layer must remain last. */
 @import './styles/sims-midnight-theme.css';
