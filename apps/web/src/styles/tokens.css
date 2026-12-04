@@ -477,3 +477,86 @@
       --tw-backdrop-sepia: initial;
     }
   }
+
+
+/* SIMS brand tokens — single palette source for the application.
+ * Semantic status colours (success, warning, danger) remain independent.
+ */
+:root {
+  color-scheme: light;
+  --sims-navy: #102C4D;
+  --sims-navy-strong: #0B2039;
+  --sims-navy-soft: #244565;
+  --sims-white: #F7FAFC;
+  --sims-lime: #DBFF00;
+  --sims-line: #DCE5ED;
+  --sims-muted: #64778A;
+  --sims-surface: #FFFFFF;
+
+  --brand-900: var(--sims-navy);
+  --brand-800: #16395F;
+  --brand-700: #1B456F;
+  --brand-600: #28577F;
+  --brand-100: #EAF1F7;
+  --ink: var(--sims-navy);
+  --muted: var(--sims-muted);
+  --line: var(--sims-line);
+  --canvas: var(--sims-white);
+  --surface: var(--sims-surface);
+
+  /* Legacy utility classes resolve to the SIMS brand rather than old
+     indigo/violet/royal-blue accents. */
+  --color-white: var(--sims-white);
+  --color-slate-50: #F7FAFC;
+  --color-slate-100: #EEF3F7;
+  --color-slate-200: #DCE5ED;
+  --color-slate-300: #C7D4E0;
+  --color-slate-400: #8295A8;
+  --color-slate-500: #64778A;
+  --color-slate-600: #4C6176;
+  --color-slate-700: #334F6B;
+  --color-slate-800: #1B3B5B;
+  --color-slate-900: #102C4D;
+  --color-slate-950: #0B2039;
+
+  --color-indigo-50: #EEF4F8;
+  --color-indigo-100: #DCE8F1;
+  --color-indigo-200: #BED0DF;
+  --color-indigo-300: #8FAAC1;
+  --color-indigo-400: #547A9D;
+  --color-indigo-500: #244565;
+  --color-indigo-600: #102C4D;
+  --color-indigo-700: #0B2039;
+  --color-indigo-800: #08192C;
+  --color-indigo-900: #061322;
+  --color-indigo-950: #040D17;
+
+  --color-blue-50: #EEF4F8;
+  --color-blue-100: #DCE8F1;
+  --color-blue-200: #BED0DF;
+  --color-blue-300: #8FAAC1;
+  --color-blue-400: #547A9D;
+  --color-blue-500: #547A9D;
+  --color-blue-600: #315575;
+  --color-blue-700: #244565;
+  --color-blue-800: #16395F;
+  --color-blue-900: #0B2039;
+
+  --color-violet-50: var(--color-indigo-50);
+  --color-violet-100: var(--color-indigo-100);
+  --color-violet-200: var(--color-indigo-200);
+  --color-violet-300: var(--color-indigo-300);
+  --color-violet-400: var(--color-indigo-400);
+  --color-violet-500: var(--color-indigo-500);
+  --color-violet-600: var(--color-indigo-600);
+  --color-violet-700: var(--color-indigo-700);
+  --color-violet-800: var(--color-indigo-800);
+  --color-violet-900: var(--color-indigo-900);
+  --color-purple-400: var(--color-indigo-400);
+  --color-purple-500: var(--color-indigo-500);
+  --color-purple-600: var(--color-indigo-600);
+  --color-purple-700: var(--color-indigo-700);
+
+  --radius-card: 0.75rem;
+  --shadow-card: 0 4px 18px rgb(16 44 77 / 0.06);
+}
