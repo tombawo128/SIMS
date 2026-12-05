@@ -255,3 +255,99 @@
     transition: none;
   }
 }
+
+/* Visual finish taken from the approved full-platform landing direction.
+   The shared midnight theme remains the source for SIMS brand tokens. */
+:root {
+  --sims-navy-deep: #0B2039;
+  --sims-blue: #244565;
+}
+/* Public landing: editorial, confident and product-led */
+.sims-public{background:#fff;color:var(--sims-ink)}
+.public-header{position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(220,229,236,.85)!important;background:rgba(255,255,255,.9)!important;backdrop-filter:blur(18px)}
+.public-header__inner{width:min(1280px,calc(100% - 56px));min-height:78px}
+.public-brand__mark{width:42px!important;height:42px!important;border-radius:13px!important;background:var(--sims-navy)!important;color:var(--sims-lime)!important}
+.public-brand__name{font-size:15px!important;font-weight:850!important;letter-spacing:-.04em!important}
+.public-brand__name small{margin-top:3px;font-size:9px!important;letter-spacing:.11em!important;text-transform:uppercase;color:var(--sims-muted)!important}
+.public-nav{gap:30px!important}
+.public-nav>a:not(.public-nav__cta){font-size:12px!important;font-weight:650!important;color:#53677A!important}
+.public-nav>a:not(.public-nav__cta):hover{color:var(--sims-navy)!important}
+.public-nav__cta{padding:12px 17px!important;border-radius:11px!important;background:var(--sims-lime)!important;color:var(--sims-navy)!important;font-size:12px!important;font-weight:850!important}
+.public-hero{position:relative;overflow:hidden;padding:88px 0 42px!important;background:linear-gradient(180deg,#F5F8FA 0%,#FFFFFF 100%)!important}
+.public-hero:before{content:"";position:absolute;inset:0 0 auto auto;width:58%;height:720px;background:radial-gradient(ellipse at 60% 35%,rgba(215,244,91,.16),transparent 62%);pointer-events:none}
+.public-hero__grid{position:relative;width:min(1280px,calc(100% - 56px));gap:54px!important}
+.public-hero__copy{max-width:560px}
+.public-kicker,.public-eyebrow{font-size:10px!important;font-weight:850!important;letter-spacing:.16em!important;color:var(--sims-blue)!important}
+.public-kicker span{background:var(--sims-lime)!important;box-shadow:0 0 0 6px rgba(215,244,91,.2)!important}
+.public-hero h1{max-width:620px;font-size:clamp(48px,6vw,76px)!important;line-height:.99!important;letter-spacing:-.075em!important;font-weight:850!important;color:var(--sims-navy-deep)!important}
+.public-hero h1 em,.public-section-heading h2 em,.public-workflow h2 em,.public-cta h2 em{color:#58758F!important;font-style:normal}
+.public-hero__lead{max-width:520px;margin-top:24px!important;font-size:16px!important;line-height:1.75!important;color:#607286!important}
+.public-hero__actions{margin-top:30px!important;gap:22px!important}
+.public-hero__actions .btn{min-height:50px;padding:0 22px;border-radius:12px!important}
+.public-text-link{font-size:12px!important;font-weight:800!important;color:var(--sims-navy)!important}
+.public-hero__proof{gap:18px!important;margin-top:34px!important}
+.public-hero__proof span{font-size:10px!important;font-weight:700!important;color:#65788B!important}
+.public-product{min-width:0;max-width:650px}
+.public-product__window{border:1px solid #D8E2EA!important;border-radius:20px!important;box-shadow:0 32px 85px rgba(16,44,77,.16)!important;transform:perspective(1200px) rotateY(-4deg) rotateX(1deg)}
+.public-product__top{min-height:54px!important;padding:0 18px!important;background:#fff!important}
+.public-product__body,.public-product__main{background:#F0F4F7!important}
+.public-product__rail{background:var(--sims-navy-deep)!important}
+.public-product__rail span.is-active{background:var(--sims-lime)!important;color:var(--sims-navy)!important}
+.public-product__metric,.public-product__panel{border:1px solid #E0E8EE!important;border-radius:12px!important;background:#fff!important}
+.public-product__metric strong{color:var(--sims-navy)!important}
+.public-product__metric strong svg{color:var(--sims-blue)!important}
+.public-float{border:1px solid #E0E8EE!important;border-radius:14px!important;background:#fff!important;box-shadow:0 14px 35px rgba(16,44,77,.12)!important}
+.public-float>span{background:#F0F5F7!important;color:var(--sims-navy)!important}
+.public-hero__base{width:min(1280px,calc(100% - 56px));border-color:#E3EAF0!important}
+.public-hero__base>span{font-size:9px!important;letter-spacing:.16em!important;color:#7A8B9B!important}
+.public-hero__base>div{font-size:10px!important;font-weight:750!important;color:var(--sims-navy)!important}
+.public-hero__base i{background:var(--sims-lime)!important}
+.public-platform,.public-workflow,.public-audiences,.sims-landing-section{padding:100px 0!important}
+.public-section-heading h2,.public-workflow h2,.public-cta h2{font-size:clamp(34px,4.2vw,52px)!important;line-height:1.08!important;letter-spacing:-.06em!important;font-weight:850!important;color:var(--sims-navy-deep)!important}
+.public-section-heading p,.public-workflow__intro>p,.sims-landing-heading>p{max-width:650px;font-size:14px!important;line-height:1.8!important;color:#65788A!important}
+.public-feature-card,.public-audience,.sims-capability-card{border:1px solid #DFE7ED!important;border-radius:20px!important;background:#fff!important;box-shadow:0 10px 34px rgba(16,44,77,.045)!important}
+.public-feature-card{padding:30px!important}
+.public-feature-card--dark{background:var(--sims-navy-deep)!important;border-color:var(--sims-navy-deep)!important}
+.public-feature-card--dark h3,.public-feature-card--dark p{color:#fff!important}
+.public-feature-card--dark p{opacity:.76}
+.public-feature-card__icon,.public-audience__icon,.sims-capability-icon{width:46px!important;height:46px!important;border-radius:14px!important;background:#F0F5F7!important;color:var(--sims-navy)!important}
+.public-feature-card__label{font-size:9px!important;letter-spacing:.15em!important;font-weight:850!important;color:#6B7E90!important}
+.public-feature-card h3,.public-audience h3,.sims-capability-card h3{font-size:21px!important;line-height:1.2!important;letter-spacing:-.04em!important;font-weight:800!important;color:var(--sims-navy)!important}
+.public-feature-card p,.public-audience p,.sims-capability-card p{font-size:12px!important;line-height:1.75!important;color:#687B8D!important}
+.public-role-stack span{border:1px solid rgba(255,255,255,.14)!important;border-radius:10px!important;background:rgba(255,255,255,.06)!important}
+.public-flow__node{border-color:#E1E9EF!important;background:#F8FAFB!important}
+.public-flow__node>span{background:var(--sims-lime)!important;color:var(--sims-navy)!important}
+.public-stage{border-bottom:1px solid #E4EBF0!important}
+.public-stage__number{font-size:11px!important;color:#91A0AD!important}
+.public-stage__icon{border-radius:13px!important;background:#EFF4F6!important;color:var(--sims-navy)!important}
+.public-stage h3{font-size:16px!important;font-weight:800!important;color:var(--sims-navy)!important}
+.public-stage p{font-size:12px!important;color:#6B7D8E!important}
+.public-audience-grid,.sims-capability-grid{gap:16px!important}
+.public-audience{padding:24px!important}
+.public-audience__top>span:last-child{font-size:10px!important;color:#9AA8B4!important}
+.public-audience ul{gap:10px!important}
+.public-audience li{font-size:11px!important;color:#536A7E!important}
+.public-audience li svg{color:#668A1C!important}
+.sims-landing-container{width:min(1180px,calc(100% - 56px))!important}
+.sims-landing-heading h2{max-width:760px;font-size:clamp(32px,4vw,48px)!important;line-height:1.08!important;letter-spacing:-.06em!important;font-weight:850!important;color:var(--sims-navy-deep)!important}
+.sims-capability-card{padding:24px!important}
+.sims-landing-security{background:#F3F7F9!important}
+.sims-security-item{border-bottom:1px solid #DDE6EC!important}
+.sims-security-item>span{background:#fff!important;border:1px solid #E0E8EE!important;color:var(--sims-navy)!important}
+.sims-security-item h3{font-size:14px!important;font-weight:800!important;color:var(--sims-navy)!important}
+.sims-security-item p{font-size:11px!important;line-height:1.7!important;color:#687B8D!important}
+.sims-faq-item{border:1px solid #DFE7ED!important;border-radius:13px!important;background:#fff!important}
+.sims-faq-item summary{font-size:12px!important;font-weight:750!important;color:var(--sims-navy)!important}
+.sims-faq-item p{font-size:11px!important;line-height:1.7!important;color:#687B8D!important}
+.public-cta{padding:100px 24px!important;background:linear-gradient(130deg,#0A2038,#102C4D 65%,#244D70)!important}
+.public-cta h2{color:#fff!important}
+.public-cta h2 em{color:var(--sims-lime)!important}
+.public-cta>p{color:#D1DCE5!important}
+.public-cta .public-eyebrow{color:var(--sims-lime)!important}
+.public-footer{background:#091D34!important;color:#fff!important}
+.public-footer__main{border-color:rgba(255,255,255,.13)!important}
+.public-footer__main>p,.public-footer__bottom{color:#AFC0CF!important}
+.public-footer__links a{color:#D5E0E8!important}
+.public-footer__links a:hover{color:var(--sims-lime)!important}
+
+
