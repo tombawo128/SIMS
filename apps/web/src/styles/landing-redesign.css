@@ -1,0 +1,257 @@
+/* SIMS public landing-page refinements.
+ * Layout for the expanded landing sections added by the full-platform redesign.
+ * Brand colours come from the shared SIMS tokens; no Tailwind runtime is required.
+ */
+.sims-public {
+  width: 100%;
+  min-height: 100vh;
+  overflow: clip;
+  background: var(--sims-white);
+  color: var(--sims-navy);
+}
+
+.sims-public :where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+.sims-public :where(a) {
+  text-decoration: none;
+}
+
+.sims-public :where(button, a) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sims-landing-section {
+  padding: clamp(4rem, 8vw, 6.25rem) 0;
+}
+
+.sims-landing-container {
+  width: min(1180px, calc(100% - 56px));
+  margin-inline: auto;
+}
+
+.sims-landing-heading {
+  max-width: 760px;
+  margin-bottom: 2.25rem;
+}
+
+.sims-landing-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .9rem;
+  color: var(--sims-muted);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.sims-landing-heading h2 {
+  margin: 0;
+  color: var(--sims-navy);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.055em;
+}
+
+.sims-landing-heading > p {
+  max-width: 650px;
+  margin: 1rem 0 0;
+  color: var(--sims-muted);
+  font-size: .95rem;
+  line-height: 1.75;
+}
+
+.sims-capability-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.sims-capability-card {
+  min-width: 0;
+  padding: 1.4rem;
+  border: 1px solid var(--sims-line);
+  border-radius: 1rem;
+  background: var(--sims-surface);
+  box-shadow: 0 8px 26px rgb(16 44 77 / 5%);
+}
+
+.sims-capability-icon {
+  display: grid;
+  width: 2.8rem;
+  height: 2.8rem;
+  margin-bottom: 1.2rem;
+  place-items: center;
+  border: 1px solid var(--sims-line);
+  border-radius: .85rem;
+  background: #EEF4F8;
+  color: var(--sims-navy);
+}
+
+.sims-capability-card h3 {
+  margin: 0 0 .55rem;
+  color: var(--sims-navy);
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.sims-capability-card p {
+  margin: 0;
+  color: var(--sims-muted);
+  font-size: .84rem;
+  line-height: 1.7;
+}
+
+.sims-landing-security {
+  background: #F0F5F8;
+}
+
+.sims-security-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.sims-security-heading {
+  margin: 0;
+}
+
+.sims-security-list {
+  display: grid;
+  gap: 0;
+}
+
+.sims-security-item {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--sims-line);
+}
+
+.sims-security-item:first-child {
+  padding-top: 0;
+}
+
+.sims-security-item:last-child {
+  border-bottom: 0;
+}
+
+.sims-security-item > span {
+  display: grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  place-items: center;
+  border: 1px solid var(--sims-line);
+  border-radius: .85rem;
+  background: #fff;
+  color: var(--sims-navy);
+}
+
+.sims-security-item h3 {
+  margin: 0 0 .4rem;
+  color: var(--sims-navy);
+  font-size: .98rem;
+  font-weight: 750;
+}
+
+.sims-security-item p {
+  margin: 0;
+  color: var(--sims-muted);
+  font-size: .84rem;
+  line-height: 1.7;
+}
+
+.sims-faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .85rem;
+}
+
+.sims-faq-item {
+  min-width: 0;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--sims-line);
+  border-radius: .9rem;
+  background: #fff;
+}
+
+.sims-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  color: var(--sims-navy);
+  font-size: .9rem;
+  font-weight: 700;
+  list-style: none;
+}
+
+.sims-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.sims-faq-item summary svg {
+  flex: 0 0 auto;
+  transition: transform .18s ease;
+}
+
+.sims-faq-item[open] summary svg {
+  transform: rotate(90deg);
+}
+
+.sims-faq-item p {
+  margin: .85rem 0 0;
+  color: var(--sims-muted);
+  font-size: .84rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 1050px) {
+  .sims-capability-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sims-security-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .sims-landing-container {
+    width: calc(100% - 32px);
+  }
+
+  .sims-landing-section {
+    padding: 3.5rem 0;
+  }
+
+  .sims-capability-grid,
+  .sims-faq-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sims-capability-card {
+    padding: 1.15rem;
+  }
+
+  .sims-security-item {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: .8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sims-faq-item summary svg {
+    transition: none;
+  }
+}
