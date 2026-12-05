@@ -1,0 +1,634 @@
+/* SIMS page system
+ * Shared page-level composition rules. Keep route-specific styling in
+ * styles/pages/*.css; this file owns cross-page consistency and responsive
+ * behaviour. Brand values are sourced only from tokens.css.
+ */
+
+:root {
+  --page-max-width: 1440px;
+  --page-gutter: clamp(1rem, 2.3vw, 2rem);
+  --page-section-gap: 1.5rem;
+  --page-card-radius: 1rem;
+  --page-card-border: var(--sims-line);
+  --page-card-shadow: 0 2px 10px rgb(16 44 77 / 5%);
+  --page-card-shadow-hover: 0 8px 24px rgb(16 44 77 / 9%);
+  --page-heading: clamp(1.35rem, 1.15rem + .7vw, 1.85rem);
+}
+
+.workspace-main {
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.75rem) var(--page-gutter);
+}
+
+.workspace-main__inner {
+  width: 100%;
+  max-width: var(--page-max-width);
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.workspace-main__inner > * {
+  min-width: 0;
+}
+
+.workspace-main__inner > :where(div, section, main) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--page-section-gap);
+}
+
+.page-hero,
+.dashboard-overview,
+.settings-hero,
+.analytics-page__overview,
+.recycle-page__hero,
+.admin-module-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+  border: 1px solid var(--sims-line);
+  border-radius: 1.125rem;
+  background: linear-gradient(120deg, #fff 0%, #f0f5f9 100%);
+  color: var(--sims-navy);
+  box-shadow: var(--page-card-shadow);
+}
+
+.page-hero > :first-child,
+.dashboard-overview__copy,
+.settings-hero > :first-child {
+  min-width: 0;
+}
+
+.page-hero h1,
+.page-hero h2,
+.dashboard-overview__title,
+.settings-hero h1 {
+  color: var(--sims-navy);
+  font-size: var(--page-heading);
+  font-weight: 750;
+  line-height: 1.16;
+  letter-spacing: -.035em;
+}
+
+.page-hero p,
+.dashboard-overview__description,
+.settings-hero p {
+  max-width: 68ch;
+  margin-top: .45rem;
+  color: var(--sims-muted);
+  font-size: .9rem;
+  line-height: 1.65;
+}
+
+.page-hero__eyebrow,
+.dashboard-overview__eyebrow,
+.settings-eyebrow,
+.analytics-page__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-bottom: .6rem;
+  color: #526b83;
+  font-size: .68rem;
+  font-weight: 750;
+  letter-spacing: .12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.page-hero__aside,
+.dashboard-overview__actions,
+.admin-page-hero__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .65rem;
+  flex: 0 0 auto;
+}
+
+.page-hero__aside > *,
+.dashboard-overview__actions > * {
+  max-width: 100%;
+}
+
+.dashboard-overview {
+  background: linear-gradient(115deg, #fff 0%, #f4f8fb 72%, #eaf1f7 100%);
+}
+
+.dashboard-overview__title {
+  margin: 0;
+}
+
+.dashboard-overview__description {
+  margin-top: .55rem;
+}
+
+.dashboard-main-grid,
+.admin-analytics-grid,
+.settings-layout,
+.profile-page,
+.posting-detail-page,
+.posting-editor-page {
+  min-width: 0;
+}
+
+.dashboard-main-grid {
+  align-items: start;
+}
+
+.dashboard-grid-1,
+.dashboard-grid-2,
+.analytics-page__metrics,
+.analytics-page__workflow-grid,
+.recycle-page__stats,
+.users-stats,
+.admin-analytics-kpis {
+  min-width: 0;
+}
+
+.dashboard-grid-1 > *,
+.dashboard-grid-2 > *,
+.analytics-page__metrics > *,
+.analytics-page__workflow-grid > *,
+.recycle-page__stats > *,
+.users-stats > *,
+.admin-analytics-kpis > * {
+  min-width: 0;
+}
+
+.ui-card,
+.card,
+.panel,
+.content-card,
+.stat-card,
+.dashboard-card,
+.settings-card,
+.settings-aside-card,
+.users-panel,
+.admin-module-feature,
+.admin-module-summary,
+.admin-console > .card,
+.analytics-page__detail-grid > .card,
+.recycle-page__records {
+  min-width: 0;
+  border: 1px solid var(--page-card-border);
+  border-radius: var(--page-card-radius);
+  background: var(--sims-surface);
+  box-shadow: var(--page-card-shadow);
+}
+
+.ui-card,
+.card,
+.panel,
+.content-card,
+.settings-card,
+.settings-aside-card,
+.users-panel {
+  overflow: hidden;
+}
+
+.stat-card,
+.dashboard-card {
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.stat-card:hover,
+.dashboard-card:hover {
+  border-color: #c3d2df;
+  box-shadow: var(--page-card-shadow-hover);
+}
+
+.stat-card__value,
+.admin-analytics-kpi__value {
+  color: var(--sims-navy);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+}
+
+.page-hero + *,
+.dashboard-overview + *,
+.settings-hero + *,
+.admin-page-hero + * {
+  min-width: 0;
+}
+
+.page-toolbar,
+.placements-toolbar,
+.users-toolbar,
+.notifications-toolbar,
+.tenants-search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  min-width: 0;
+}
+
+.page-toolbar > *,
+.placements-toolbar > *,
+.users-toolbar > * {
+  min-width: 0;
+}
+
+:where(.applications-page, .placements-page, .people-page, .notifications-page,
+       .tenants-page, .users-page, .profile-page, .posting-detail-page,
+       .posting-editor-page, .settings-page, .admin-console, .analytics-page) {
+  width: 100%;
+  min-width: 0;
+}
+
+:where(.applications-page, .placements-page, .people-page, .notifications-page,
+       .tenants-page, .users-page) :where(table) {
+  width: 100%;
+  min-width: 680px;
+}
+
+:where(.applications-page, .placements-page, .people-page, .notifications-page,
+       .tenants-page, .users-page) :where(.overflow-x-auto, [class*="overflow-x-auto"]) {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+:where(.applications-page, .placements-page, .people-page, .notifications-page,
+       .tenants-page, .users-page) :where(th, td) {
+  padding: .85rem 1rem;
+  vertical-align: middle;
+}
+
+:where(.applications-page, .placements-page, .people-page, .notifications-page,
+       .tenants-page, .users-page) :where(thead th) {
+  color: #52677d;
+  font-size: .69rem;
+  font-weight: 750;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+:where(.applications-page, .placements-page, .people-page, .notifications-page,
+       .tenants-page, .users-page) :where(tbody td) {
+  color: #344b61;
+  font-size: .84rem;
+  line-height: 1.45;
+}
+
+:where(.applications-page, .placements-page, .people-page, .notifications-page,
+       .tenants-page, .users-page) :where(tbody tr) {
+  border-bottom: 1px solid #e9eff4;
+}
+
+:where(.applications-page, .placements-page, .people-page, .notifications-page,
+       .tenants-page, .users-page) :where(tbody tr:last-child) {
+  border-bottom: 0;
+}
+
+:where(.users-page, .tenants-page, .admin-console) :where(input, select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.users-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.users-stat,
+.admin-analytics-kpi {
+  min-width: 0;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--sims-line);
+  border-radius: .9rem;
+  background: #fff;
+  box-shadow: var(--page-card-shadow);
+}
+
+.users-panel {
+  padding: 1.15rem;
+}
+
+.users-table {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.users-drawer {
+  max-width: min(34rem, calc(100vw - 2rem));
+}
+
+.settings-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.settings-main,
+.settings-aside,
+.settings-card {
+  min-width: 0;
+}
+
+.settings-card {
+  padding: 1.25rem;
+}
+
+.settings-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: .85rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e8eef3;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.settings-row:last-child {
+  border-bottom: 0;
+}
+
+.settings-row-copy {
+  min-width: 0;
+}
+
+.settings-aside {
+  display: grid;
+  gap: 1rem;
+}
+
+.profile-grid-1,
+.profile-grid-2,
+.posting-detail-grid,
+.posting-editor-grid-1,
+.admin-module-grid {
+  min-width: 0;
+  align-items: start;
+}
+
+.profile-hero {
+  align-items: center;
+}
+
+.admin-console {
+  gap: 1.25rem;
+}
+
+.admin-console__split,
+.admin-module-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+.admin-console__form,
+.admin-module-feature,
+.admin-module-summary {
+  min-width: 0;
+  padding: 1.25rem;
+}
+
+.admin-console__form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.admin-analytics-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.admin-analytics-kpi--primary {
+  background: #f0f5f9;
+  border-color: #cbd9e5;
+}
+
+.admin-analytics-section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block: .5rem .9rem;
+}
+
+.admin-analytics-section-head h2 {
+  color: var(--sims-navy);
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.admin-analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.admin-analytics-grid--participation {
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
+}
+
+.admin-analytics-grid--network {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.analytics-page__detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
+  gap: 1rem;
+}
+
+.notifications-page,
+.applications-page,
+.placements-page,
+.people-page,
+.tenants-page,
+.users-page {
+  gap: 1.25rem;
+}
+
+.posting-detail-page,
+.posting-editor-page {
+  gap: 1.25rem;
+}
+
+.posting-detail-hero,
+.posting-editor-hero,
+.profile-hero,
+.page-hero--applications,
+.page-hero--placements,
+.page-hero--people {
+  align-items: center;
+}
+
+:where(.posting-detail-page, .posting-editor-page) :where(.card, .ui-card) {
+  min-width: 0;
+}
+
+:where(.posting-detail-page, .posting-editor-page) :where(input, select, textarea) {
+  width: 100%;
+  max-width: 100%;
+}
+
+:where(.posting-detail-page, .posting-editor-page) :where(label) {
+  display: block;
+  margin-bottom: .4rem;
+  color: #344b61;
+  font-size: .82rem;
+  font-weight: 650;
+}
+
+:where(.posting-detail-page, .posting-editor-page) :where(textarea) {
+  min-height: 7rem;
+  line-height: 1.55;
+}
+
+:where(.settings-page, .profile-page, .admin-console, .users-page) :where(button, a) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(.settings-page, .profile-page, .admin-console) :where(h2, h3) {
+  color: var(--sims-navy);
+}
+
+:where(.settings-page, .profile-page, .admin-console) :where(p) {
+  line-height: 1.55;
+}
+
+@media (max-width: 1100px) {
+  .users-stats,
+  .admin-analytics-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .settings-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings-aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-analytics-grid--network {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .page-hero,
+  .dashboard-overview,
+  .settings-hero,
+  .analytics-page__overview,
+  .admin-module-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .page-hero__aside,
+  .dashboard-overview__actions,
+  .admin-page-hero__actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .admin-console__split,
+  .admin-module-grid,
+  .admin-analytics-grid,
+  .admin-analytics-grid--participation,
+  .analytics-page__detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-analytics-grid--network {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-console__form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --page-section-gap: 1rem;
+  }
+
+  .workspace-main {
+    padding: 1rem;
+  }
+
+  .page-hero,
+  .dashboard-overview,
+  .settings-hero,
+  .analytics-page__overview,
+  .admin-module-hero {
+    padding: 1.1rem;
+    border-radius: .9rem;
+  }
+
+  .page-hero__aside > *,
+  .dashboard-overview__actions > *,
+  .admin-page-hero__actions > * {
+    flex: 1 1 auto;
+  }
+
+  .users-stats,
+  .admin-analytics-kpis,
+  .admin-analytics-grid--network,
+  .settings-aside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .users-panel,
+  .settings-card,
+  .admin-console__form,
+  .admin-module-feature,
+  .admin-module-summary {
+    padding: 1rem;
+  }
+
+  .settings-row {
+    align-items: flex-start;
+  }
+
+  .settings-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+  }
+
+  .settings-form-actions > * {
+    flex: 1 1 9rem;
+  }
+
+  .admin-analytics-section-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-card,
+  .dashboard-card,
+  .nav-link,
+  button,
+  a {
+    scroll-behavior: auto;
+    transition-duration: .01ms !important;
+  }
+}
