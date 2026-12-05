@@ -36,6 +36,7 @@
 @import './styles/pages/users.css';
 @import './styles/pages/admin-polish.css';
 @import './styles/pages/integration-centre.css';
+@import './styles/page-system.css';
 
 /* Global brand layer must remain last. */
 @import './styles/sims-midnight-theme.css';
