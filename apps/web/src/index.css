@@ -39,3 +39,6 @@
 /* Shared brand styles first; final page composition layer resolves route-level layout drift. */
 @import './styles/sims-midnight-theme.css';
 @import './styles/page-system.css';
+
+/* Public landing page layout refinements. */
+@import './styles/landing-redesign.css';
