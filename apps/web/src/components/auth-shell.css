@@ -11,4 +11,30 @@
 .sims-auth__aside-title { color: var(--paper); font-family: var(--font-display); font-size: clamp(2rem,3.5vw,3rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.08; }
 .sims-auth__aside-text { margin-top: 16px; color: var(--on-dark); font-size: 1rem; line-height: 1.65; }
 .sims-auth__aside-list { margin-top: 28px; border-top: 2px dashed rgba(255,255,255,.22); }
-.sims-auth__aside-item { display: flex; align-it¶»§q«^
+.sims-auth__aside-item { display: flex; align-items: center; gap: 12px; padding-block: 12px; border-bottom: 1px dashed rgba(255,255,255,.22); color: var(--on-dark); font-size: .9rem; }
+.sims-auth__aside-check { width: 18px; height: 18px; flex: 0 0 auto; color: var(--sun); }
+.sims-auth__aside-foot { color: var(--on-dark-faint); font-size: .8rem; }
+.sims-auth__main { display: flex; min-width: 0; flex-direction: column; }
+.sims-auth__bar { padding: 16px 20px; background: var(--teal-deep); color: var(--paper); }
+@media (min-width: 1024px) { .sims-auth__bar { display: none; } }
+.sims-auth__content { display: flex; flex: 1; align-items: flex-start; justify-content: center; padding: 32px 16px; }
+@media (min-width: 640px) { .sims-auth__content { padding: 48px 32px; } }
+.sims-auth__inner { width: 100%; max-width: 30rem; margin-block: auto; }
+.sims-auth__inner--wide { max-width: 44rem; }
+.sims-auth__card { padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-file); background: var(--paper); box-shadow: var(--shadow-floating); }
+@media (min-width: 640px) { .sims-auth__card { padding: 40px; } }
+.sims-auth__title { color: var(--ink); font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+.sims-auth__subtitle { margin-top: 8px; color: var(--muted); font-size: .98rem; line-height: 1.6; }
+.sims-auth__body { margin-top: 28px; }
+.sims-auth__body input:not([type="checkbox"]):not([type="radio"]), .sims-auth__body select { min-height: 50px; font-size: .95rem; }
+.sims-auth__body button[type="submit"] { min-height: 48px; border-radius: var(--radius-pill); font-size: .95rem; }
+.sims-auth__back { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; margin-top: 20px; color: var(--muted); font-size: .88rem; font-weight: 600; }
+.sims-auth__back:hover { color: var(--teal-deep); }
+.sims-auth__back-icon { width: 16px; height: 16px; }
+
+/* Present in AuthShell.tsx; these selectors were missing from the stylesheet. */
+.sims-auth__aside-kicker { display:inline-block; margin-bottom:12px; color:var(--sun); font-size:.78rem; font-weight:700; letter-spacing:.08em; }
+.sims-auth__aside-flow { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:24px; padding:12px 14px; border:1px solid rgba(255,255,255,.16); border-radius:var(--radius-panel); color:var(--on-dark); font-size:.78rem; }
+.sims-auth__aside-flow b { margin-right:4px; color:var(--sun); font-variant-numeric:tabular-nums; }
+.sims-auth__aside-flow i { width:14px; height:1px; background:rgba(255,255,255,.3); }
+@media (max-width:420px) { .sims-auth__aside-flow { gap:6px; font-size:.72rem; } .sims-auth__aside-flow i { width:8px; } }

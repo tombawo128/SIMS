@@ -12,4 +12,35 @@
 .admin-analytics-metric__icon{display:grid;flex:0 0 42px;width:42px;height:42px;place-items:center;border-radius:11px;background:var(--teal-soft,#d7ebe6);color:var(--teal-deep,#0a3d3a)}
 .admin-analytics-metric>div{display:grid;gap:4px;min-width:0}
 .admin-analytics-metric>div>span{color:var(--muted,#4f6668);font-size:11px}
-.admin-analytics-metric strong{color:var(--ink,#12282a);font-size:23px;font-weigh¶»§q«^
+.admin-analytics-metric strong{color:var(--ink,#12282a);font-size:23px;font-weight:780;letter-spacing:-.03em;overflow-wrap:anywhere}
+.admin-analytics-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.admin-analytics-breakdown,.admin-analytics-status-list{display:grid;gap:17px}
+.admin-analytics-breakdown__item{display:grid;gap:8px}
+.admin-analytics-breakdown__item>div:first-child,.admin-analytics-status-list>div{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted,#4f6668);font-size:12px}
+.admin-analytics-breakdown__item strong,.admin-analytics-status-list strong{color:var(--ink,#12282a);font-size:13px;font-weight:750}
+.admin-analytics-breakdown__track{height:8px;overflow:hidden;border-radius:99px;background:var(--bg,#f2f7f5)}
+.admin-analytics-breakdown__track span{display:block;height:100%;border-radius:inherit;background:var(--teal,#11766c)}
+.admin-analytics-status-list>div{padding-bottom:12px;border-bottom:1px solid var(--line,#cfe0db)}
+.admin-analytics-status-list>div:last-child{padding-bottom:0;border-bottom:0}
+.admin-analytics-status-list>div>span{display:inline-flex;align-items:center;gap:8px}
+.admin-analytics-status-dot{width:8px;height:8px;border-radius:50%;background:#23945e}
+.admin-analytics-status-dot--pending{background:#d79a28}
+.admin-analytics-note{display:flex;align-items:flex-start;gap:9px;margin:0;padding:13px 15px;border:1px solid var(--line,#cfe0db);border-radius:10px;background:var(--bg,#f2f7f5);color:var(--muted,#4f6668);font-size:12px;line-height:1.55}
+.admin-analytics-note svg{flex:0 0 auto;margin-top:1px}
+.admin-management-notice,.admin-management-footnote{display:flex;align-items:flex-start;gap:11px;padding:15px 16px;border:1px solid var(--line,#cfe0db);border-radius:12px;background:var(--paper,#fff);color:var(--muted,#4f6668)}
+.admin-management-notice>svg,.admin-management-footnote>svg{flex:0 0 auto;margin-top:2px;color:var(--teal,#11766c)}
+.admin-management-notice strong{display:block;color:var(--ink,#12282a);font-size:13px}
+.admin-management-notice p{margin:5px 0 0;font-size:12px;line-height:1.55}
+.admin-management-group{display:grid;gap:13px}
+.admin-management-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.admin-management-link{display:flex;align-items:center;gap:12px;min-width:0;padding:16px;border:1px solid var(--line,#cfe0db);border-radius:12px;background:var(--paper,#fff);color:inherit;text-decoration:none;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+.admin-management-link:hover{transform:translateY(-1px);border-color:var(--teal,#11766c);box-shadow:0 7px 20px #12282a0b}
+.admin-management-link:focus-visible{outline:3px solid color-mix(in srgb,var(--teal,#11766c) 24%,transparent);outline-offset:2px}
+.admin-management-link__icon{display:grid;flex:0 0 40px;width:40px;height:40px;place-items:center;border-radius:10px;background:var(--teal-soft,#d7ebe6);color:var(--teal-deep,#0a3d3a)}
+.admin-management-link__copy{display:grid;flex:1;gap:4px;min-width:0}
+.admin-management-link__copy strong{color:var(--ink,#12282a);font-size:13px}
+.admin-management-link__copy small{color:var(--muted,#4f6668);font-size:11px;line-height:1.45}
+.admin-management-link>svg:last-child{flex:0 0 auto;color:var(--faint,#7b9193)}
+.admin-management-footnote{background:var(--bg,#f2f7f5);font-size:12px;line-height:1.55}
+@media(max-width:900px){.admin-analytics-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.admin-analytics-toolbar{align-items:flex-start;flex-direction:column}.admin-analytics-metrics,.admin-analytics-detail-grid,.admin-management-grid{grid-template-columns:1fr}.admin-analytics-metric strong{font-size:21px}}
