@@ -24,6 +24,7 @@ const Users = lazy(() => import('@/pages/Users').then(m => ({ default: m.Users }
 const RecycleBin = lazy(() => import('@/pages/RecycleBin').then(m => ({ default: m.RecycleBin })));
 const Tenants = lazy(() => import('@/pages/Tenants').then(m => ({ default: m.Tenants })));
 const ProfilePage = lazy(() => import('@/pages/Profile').then(m => ({ default: m.ProfilePage })));
+const SettingsPage = lazy(() => import('@/pages/Settings').then(m => ({ default: m.SettingsPage })));
 const Notifications = lazy(() => import('@/pages/Notifications').then(m => ({ default: m.Notifications })));
 const WorkspaceAnalytics = lazy(() => import('@/pages/WorkspaceAnalytics').then(m => ({ default: m.WorkspaceAnalytics })));
 
@@ -33,6 +34,9 @@ const AdminManagement = lazy(() => import('@/pages/AdminConsole').then(m => ({ d
 const AdminAnalytics = lazy(() => import('@/pages/AdminConsole').then(m => ({ default: m.Analytics })));
 const Broadcasts = lazy(() => import('@/pages/AdminConsole').then(m => ({ default: m.Broadcasts })));
 const SystemAlerts = lazy(() => import('@/pages/AdminConsole').then(m => ({ default: m.SystemAlerts })));
+const ComplianceDataManagement = lazy(() => import('@/pages/AdminGovernance').then(m => ({ default: m.ComplianceDataManagement })));
+const SupportModeration = lazy(() => import('@/pages/AdminGovernance').then(m => ({ default: m.SupportModeration })));
+const SecurityAuthentication = lazy(() => import('@/pages/AdminGovernance').then(m => ({ default: m.SecurityAuthentication })));
 
 import type { UserRole } from '@sims/shared';
 const WORKFLOW_ROLES: UserRole[] = ['student', 'faculty_supervisor', 'coordinator', 'site_supervisor', 'company_admin'];
@@ -58,6 +62,7 @@ export function App() {
               <Route path="/postings" element={<Postings />} />
               <Route path="/postings/:id" element={<PostingDetail />} />
               <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/settings" element={<SettingsPage />} />
               <Route path="/notifications" element={<Notifications />} />
 
               <Route element={<RoleRoute allow={['coordinator', 'company_admin']} />}>
@@ -93,6 +98,9 @@ export function App() {
                 <Route path="/admin/system-alerts" element={<SystemAlerts />} />
                 <Route path="/admin/management" element={<AdminManagement />} />
                 <Route path="/admin/analytics" element={<AdminAnalytics />} />
+                <Route path="/admin/compliance" element={<ComplianceDataManagement />} />
+                <Route path="/admin/support" element={<SupportModeration />} />
+                <Route path="/admin/security" element={<SecurityAuthentication />} />
               </Route>
 
               {/* Catch‑all for protected area */}
