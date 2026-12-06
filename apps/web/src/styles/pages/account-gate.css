@@ -7,7 +7,7 @@
 .gate {
   --gate-accent: var(--status-wait);
   --gate-accent-soft: var(--sun-soft);
-  --gate-accent-border: #f3d78f;
+  --gate-accent-border: var(--status-wait-bg);
   display: flex;
   min-height: 100vh;
   align-items: center;
@@ -25,7 +25,7 @@
 .gate--blocked {
   --gate-accent: var(--status-danger);
   --gate-accent-soft: var(--status-danger-bg);
-  --gate-accent-border: #f1c4c0;
+  --gate-accent-border: var(--status-danger-bg);
 }
 
 /* Decorative layers are switched off. You can delete these three <div>s
