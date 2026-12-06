@@ -1,6 +1,5 @@
-/* SIMS stylesheet entry. Legacy visual overrides load first; the design foundation and page styles take precedence. */
+/* SIMS stylesheet entry. The teal design foundation is authoritative; legacy page rules remain temporarily until each page has been migrated. */
 @import './styles/product-overhaul.css';
-@import './styles/sims-midnight-theme.css';
 
 @import './styles/tokens.css';
 @import './styles/base.css';
