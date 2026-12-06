@@ -239,15 +239,15 @@
 /* space-y-4 */
 :where(.placement-detail-space-y-4-1 > :not(:last-child)) {
 
-  margin-block-start: calc(1rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: 1rem;
 }
 
 /* space-y-3 px-5 py-4 text-sm */
 :where(.placement-detail-space-y-3-1 > :not(:last-child)) {
 
-  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: 0.75rem;
 }
 
 .placement-detail-space-y-3-1 {
@@ -304,8 +304,8 @@
 /* space-y-2 px-5 py-4 text-sm text-slate-600 */
 :where(.placement-detail-space-y-2-1 > :not(:last-child)) {
 
-  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: 0.5rem;
 }
 
 .placement-detail-space-y-2-1 {
@@ -588,8 +588,8 @@
 /* space-y-2 px-5 py-4 */
 :where(.placement-detail-space-y-2-2 > :not(:last-child)) {
 
-  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: 0.5rem;
 }
 
 .placement-detail-space-y-2-2 {
@@ -714,8 +714,8 @@
 /* space-y-3 */
 :where(.placement-detail-space-y-3-2 > :not(:last-child)) {
 
-  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: 0.75rem;
 }
 
 /* flex flex-wrap items-start justify-between gap-3 px-5 py-4 */
