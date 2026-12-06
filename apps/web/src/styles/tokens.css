@@ -1,32 +1,70 @@
-/* SIMS design tokens — the single source of truth for colour, type and shape. */
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap");
+/* SIMS design tokens — canonical colours, typography, shape and motion. */
 :root {
-  --teal-deep: #0a3d3a;
-  --teal: #11766c;
-  --teal-soft: #d7ebe6;
-  --sun: #f5b82e;
-  --sun-soft: #fff4d1;
-  --ink: #12282a;
-  --muted: #4f6668;
-  --faint: #7b9193;
-  --line: #cfe0db;
-  --bg: #f2f7f5;
-  --paper: #ffffff;
-  --on-dark: #b8d6d1;
-  --on-dark-faint: #8fb5af;
+  --sims-teal-deep: #0a3d3a;
+  --sims-teal: #11766c;
+  --sims-teal-soft: #d7ebe6;
+  --sims-sun: #f5b82e;
+  --sims-sun-soft: #fff4d1;
+  --sims-ink: #12282a;
+  --sims-muted: #4f6668;
+  --sims-faint: #7b9193;
+  --sims-line: #cfe0db;
+  --sims-bg: #f2f7f5;
+  --sims-paper: #ffffff;
+  --sims-on-dark: #b8d6d1;
+  --sims-on-dark-faint: #8fb5af;
 
-  --status-ok: #17703f;
-  --status-ok-bg: #dcf2e5;
-  --status-wait: #8a5200;
-  --status-wait-bg: #fdecc4;
-  --status-info: #2349a8;
-  --status-info-bg: #dfe8fb;
-  --status-danger: #b3261e;
-  --status-danger-bg: #fdf0ef;
+  --sims-status-ok: #17703f;
+  --sims-status-ok-bg: #dcf2e5;
+  --sims-status-wait: #8a5200;
+  --sims-status-wait-bg: #fdecc4;
+  --sims-status-info: #2349a8;
+  --sims-status-info-bg: #dfe8fb;
+  --sims-status-danger: #b3261e;
+  --sims-status-danger-bg: #fdf0ef;
 
-  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
-  --font-body: "Instrument Sans", "Trebuchet MS", system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sims-font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --sims-font-body: "Instrument Sans", "Trebuchet MS", system-ui, sans-serif;
+  --sims-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Compatibility aliases retained while page styles are migrated. */
+  --teal-deep: var(--sims-teal-deep);
+  --teal: var(--sims-teal);
+  --teal-soft: var(--sims-teal-soft);
+  --sun: var(--sims-sun);
+  --sun-soft: var(--sims-sun-soft);
+  --ink: var(--sims-ink);
+  --muted: var(--sims-muted);
+  --faint: var(--sims-faint);
+  --line: var(--sims-line);
+  --bg: var(--sims-bg);
+  --paper: var(--sims-paper);
+  --on-dark: var(--sims-on-dark);
+  --on-dark-faint: var(--sims-on-dark-faint);
+
+  --status-ok: var(--sims-status-ok);
+  --status-ok-bg: var(--sims-status-ok-bg);
+  --status-wait: var(--sims-status-wait);
+  --status-wait-bg: var(--sims-status-wait-bg);
+  --status-info: var(--sims-status-info);
+  --status-info-bg: var(--sims-status-info-bg);
+  --status-danger: var(--sims-status-danger);
+  --status-danger-bg: var(--sims-status-danger-bg);
+
+  --brand-900: var(--sims-teal-deep);
+  --brand-800: var(--sims-teal-deep);
+  --brand-700: var(--sims-teal);
+  --brand-600: var(--sims-teal);
+  --brand-100: var(--sims-teal-soft);
+  --stone-700: var(--sims-muted);
+  --stone-600: var(--sims-faint);
+  --stone-200: var(--sims-line);
+  --canvas: var(--sims-bg);
+  --surface: var(--sims-paper);
+
+  --font-display: var(--sims-font-display);
+  --font-body: var(--sims-font-body);
+  --font-mono: var(--sims-font-mono);
 
   --radius-pill: 999px;
   --radius-panel: 24px;
