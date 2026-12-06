@@ -294,7 +294,7 @@
 /* Delete tenant — rose outline, distinct from the filled Suspend action */
 .tenants-delete {
   color: var(--status-danger);
-  border-color: #f1c4c0;
+  border-color: var(--status-danger-bg);
 }
 
 @media (hover: hover) {
@@ -537,7 +537,7 @@
   gap: 0.375rem;
   padding: 0.375rem 0.75rem;
   border-radius: 12px;
-  border: 1px solid #f3d78f;
+  border: 1px solid var(--status-wait-bg);
   background-color: var(--sun-soft);
   font-size: .875rem;
   line-height: 1.6;
