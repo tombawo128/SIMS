@@ -18,8 +18,8 @@
 /* space-y-6 lg:col-span-2 */
 :where(.profile-space-y-6-1 > :not(:last-child)) {
 
-    margin-block-start: calc(1.5rem * var(--tw-space-y-reverse));
-    margin-block-end: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
+    margin-block-start: 0;
+    margin-block-end: 1.5rem;
   }
 @media (width >= 64rem) {
 .profile-space-y-6-1 {
@@ -30,8 +30,8 @@
 /* space-y-4 px-5 py-5 */
 :where(.profile-space-y-4-1 > :not(:last-child)) {
 
-    margin-block-start: calc(1rem * var(--tw-space-y-reverse));
-    margin-block-end: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+    margin-block-start: 0;
+    margin-block-end: 1rem;
   }
 .profile-space-y-4-1 {
     padding-inline: 1.25rem;
@@ -132,8 +132,8 @@
 /* space-y-4 */
 :where(.profile-space-y-4-2 > :not(:last-child)) {
 
-    margin-block-start: calc(1rem * var(--tw-space-y-reverse));
-    margin-block-end: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+    margin-block-start: 0;
+    margin-block-end: 1rem;
   }
 
 /* p-5 */
@@ -207,8 +207,8 @@
   }
 :where(.profile-mt-4-1 > :not(:last-child)) {
 
-    margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
-    margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+    margin-block-start: 0;
+    margin-block-end: 0.5rem;
   }
 .profile-mt-4-1 {
     border-top-style: solid;
