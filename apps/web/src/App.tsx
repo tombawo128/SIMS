@@ -25,6 +25,7 @@ const RecycleBin = lazy(() => import('@/pages/RecycleBin').then(m => ({ default:
 const Tenants = lazy(() => import('@/pages/Tenants').then(m => ({ default: m.Tenants })));
 const ProfilePage = lazy(() => import('@/pages/Profile').then(m => ({ default: m.ProfilePage })));
 const Notifications = lazy(() => import('@/pages/Notifications').then(m => ({ default: m.Notifications })));
+const WorkspaceAnalytics = lazy(() => import('@/pages/WorkspaceAnalytics').then(m => ({ default: m.WorkspaceAnalytics })));
 
 // Admin routes (lazy loaded as needed)
 const ActivityLogs = lazy(() => import('@/pages/AdminConsole').then(m => ({ default: m.ActivityLogs })));
@@ -58,6 +59,10 @@ export function App() {
               <Route path="/postings/:id" element={<PostingDetail />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/notifications" element={<Notifications />} />
+
+              <Route element={<RoleRoute allow={['coordinator', 'company_admin']} />}>
+                <Route path="/analytics" element={<WorkspaceAnalytics />} />
+              </Route>
 
               {/* Workflow‑specific routes */}
               <Route element={<RoleRoute allow={WORKFLOW_ROLES} />}>
