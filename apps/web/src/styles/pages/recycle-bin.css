@@ -1,0 +1,72 @@
+/* Recycle Bin â€” SIMS platform administration */
+.recycle-bin-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  color: var(--ink);
+}
+
+.recycle-bin-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  background: linear-gradient(118deg, #fff 0%, #f4faf7 72%, #e8f4ef 100%);
+  box-shadow: 0 12px 32px rgba(10, 61, 58, .055);
+}
+
+.recycle-bin-eyebrow {
+  color: var(--teal);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.recycle-bin-hero h1 {
+  margin-top: .35rem;
+  color: var(--teal-deep);
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  letter-spacing: -.04em;
+}
+
+.recycle-bin-hero p,
+.recycle-bin-toolbar p {
+  color: var(--muted);
+}
+
+.recycle-bin-hero__count {
+  display: flex;
+  flex-direction: column;
+  min-width: 11rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid rgba(17, 118, 108, .15);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .82);
+}
+
+.recycle-bin-hero__count strong {
+  color: var(--teal-deep);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.recycle-bin-hero__count span,
+.recycle-bin-stat__label {
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.recycle-bin-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .875rem;
+}
+
+.recycle-bin-stat {
+  display: grid;
+  grid-template-column¶»§q«^

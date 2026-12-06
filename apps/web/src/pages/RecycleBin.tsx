@@ -1,38 +1,59 @@
-
+import { useMemo, useState } from 'react';
+import {
+  ArchiveRestore,
+  Building2,
+  CalendarClock,
+  GraduationCap,
+  Search,
+  UserRound,
+} from 'lucide-react';
+import { formatDateTime } from '@sims/shared';
 import { useAuth } from '@/context/AuthContext';
-import { PageHeader, EmptyState } from '@/components/ui';
-import { Archive } from 'lucide-react';
+import {
+  useDeletedEntities,
+  useRestoreDeletedEntity,
+  type DeletedEntity,
+} from '@/hooks/useAdminConsole';
+import { errorMessage } from '@/lib/utils';
+import {
+  Alert,
+  Badge,
+  Button,
+  Card,
+  EmptyState,
+  Modal,
+  Spinner,
+  Table,
+  Td,
+  Th,
+  useToast,
+} from '@/components/ui';
 
-/**
- * Placeholder RecycleBin page.
- * The original file had numerous syntax and duplicate import errors that prevented the project
- * from compiling. This simplified implementation provides a minimal functional component that
- * satisfies TypeScript checks while preserving the intended access control (admin only).
- */
+const ENTITY_LABELS: Record<DeletedEntity['entity_type'], string> = {
+  user: 'User account',
+  university: 'University',
+  company: 'Company',
+};
+
+const ENTITY_TONES: Record<DeletedEntity['entity_type'], 'blue' | 'violet' | 'emerald'> = {
+  user: 'blue',
+  university: 'violet',
+  company: 'emerald',
+};
+
+function EntityIcon({ kind }: { kind: DeletedEntity['entity_type'] }) {
+  if (kind === 'user') return <UserRound aria-hidden="true" />;
+  if (kind === 'university') return <GraduationCap aria-hidden="true" />;
+  return <Building2 aria-hidden="true" />;
+}
+
 export function RecycleBin() {
   const { profile } = useAuth();
+  const { toast } = useToast();
+  const deletedQuery = useDeletedEntities();
+  const restoreEntity = useRestoreDeletedEntity();
+  const [search, setSearch] = useState('');
+  const [restoreTarget, setRestoreTarget] = useState<DeletedEntity | null>(null);
+  const [restoreError, setRestoreError] = useState('');
 
-  // Only platform administrators may access the Recycle Bin.
-  if (profile?.role !== 'platform_admin') {
-    return (
-      <EmptyState
-        icon={<Archive />}
-        title="Administrators only"
-        description="The Recycle Bin is available to platform administrators."
-      />
-    );
-  }
-
-  return (
-    <div className="space-y-6">
-      <PageHeader
-        title="Recycle Bin"
-        description="Manage archived platform records and safely restore them when needed."
-      />
-      <div className="p-4 bg-gray-50 rounded">
-        {/* Placeholder content â€“ real implementation can be added later */}
-        <p className="text-sm text-gray-600">Recycle Bin functionality will be implemented here.</p>
-      </div>
-    </div>
-  );
-}
+  const¶»§q«^

@@ -1,0 +1,15 @@
+/* Platform analytics and administration directory. */
+.admin-analytics-page,.admin-management-page{display:grid;gap:22px}
+.admin-analytics-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;color:var(--muted,#4f6668);font-size:12px}
+.admin-analytics-toolbar>span{display:inline-flex;align-items:center;gap:8px}
+.admin-analytics-live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#23945e;box-shadow:0 0 0 4px #23945e1c}
+.admin-analytics-section{display:grid;gap:14px}
+.admin-analytics-section__heading{display:flex;align-items:end;justify-content:space-between;gap:12px}
+.admin-analytics-section__heading h2{margin:0;color:var(--ink,#12282a);font-size:17px;font-weight:750}
+.admin-analytics-section__heading p{margin:5px 0 0;color:var(--muted,#4f6668);font-size:12px}
+.admin-analytics-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.admin-analytics-metric{display:flex;align-items:center;gap:13px;min-width:0;padding:17px;border:1px solid var(--line,#cfe0db);border-radius:13px;background:var(--paper,#fff)}
+.admin-analytics-metric__icon{display:grid;flex:0 0 42px;width:42px;height:42px;place-items:center;border-radius:11px;background:var(--teal-soft,#d7ebe6);color:var(--teal-deep,#0a3d3a)}
+.admin-analytics-metric>div{display:grid;gap:4px;min-width:0}
+.admin-analytics-metric>div>span{color:var(--muted,#4f6668);font-size:11px}
+.admin-analytics-metric strong{color:var(--ink,#12282a);font-size:23px;font-weigh¶»§q«^

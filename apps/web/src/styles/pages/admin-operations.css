@@ -1,0 +1,12 @@
+/* Operational admin pages: broadcasts, audit activity and system alerts. */
+.admin-ops-page { display: grid; gap: 22px; }
+.admin-ops-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
+.admin-ops-grid--alerts { grid-template-columns: minmax(280px, 0.78fr) minmax(0, 1.22fr); }
+.admin-ops-form { display: grid; gap: 16px; }
+.admin-ops-field { display: grid; gap: 7px; color: var(--ink, #12282a); font-size: 13px; font-weight: 650; }
+.admin-ops-field small { color: var(--muted, #4f6668); font-size: 11px; font-weight: 500; text-align: right; }
+.admin-ops-field textarea, .admin-ops-field select, .admin-ops-toolbar select { width: 100%; min-height: 42px; border: 1px solid var(--line, #cfe0db); border-radius: 10px; background: var(--paper, #fff); color: var(--ink, #12282a); padding: 10px 12px; font: inherit; font-weight: 450; }
+.admin-ops-field textarea { min-height: 120px; resize: vertical; line-height: 1.55; }
+.admin-ops-field :is(input, textarea, select):focus-visible, .admin-ops-toolbar :is(input, select):focus-visible { outline: 3px solid color-mix(in srgb, var(--teal, #11766c) 22%, transparent); outline-offset: 2px; border-color: var(--teal, #11766c); }
+.admin-ops-form__footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-top: 5px; }
+.admin-ops-form__footer p { display: flex; align-items: center; gap: 7px; margin: 0; color: var(--muted, #4f6668); font-size: 12¶»§q«^

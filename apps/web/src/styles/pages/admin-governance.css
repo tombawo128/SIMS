@@ -1,0 +1,65 @@
+/* Admin Governance â€” page shell and hero (Section 1). */
+.admin-console.admin-module-page {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.admin-console.admin-module-page .page-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-width: 0;
+  margin: 0;
+  padding: 26px 29px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(115deg, var(--paper) 0%, var(--bg) 100%);
+  box-shadow: 0 5px 20px rgba(10, 61, 58, 0.06);
+}
+
+.admin-console.admin-module-page .page-hero > div:first-child {
+  min-width: 0;
+}
+
+.admin-console.admin-module-page .page-hero__eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--teal);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.admin-console.admin-module-page .page-hero h1 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+}
+
+.admin-console.admin-module-page .page-hero p {
+  max-width: 680px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.admin-console.admin-module-page .admin-page-hero {
+  align-items: center;
+  background: linear-gradient(110deg, var(--paper) 0%, var(--teal-soft) 100%);
+}
+
+.admin-console.admin-module-page .admin-module-hero {
+  align-items: center;
+}
+
+.admin-console.admin-module-page .admin-module-hero__icon {
+  display: grid;
+  f¶»§q«^
