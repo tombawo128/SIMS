@@ -64,7 +64,7 @@
 .admin-alert-card { display: grid; grid-template-columns: 2.6rem minmax(0,1fr); gap: .9rem; padding: 1rem 1.1rem; }
 .admin-alert-card__icon { display: grid; place-items: center; width: 2.55rem; height: 2.55rem; border-radius: .8rem; background: var(--teal-soft); color: var(--teal-deep); }
 .admin-alert-card--warning .admin-alert-card__icon { background: var(--sun-soft); color: var(--status-wait); }
-.admin-alert-card--critical .admin-alert-card__icon { background: #fff0ef; color: #a33a32; }
+.admin-alert-card--critical .admin-alert-card__icon { background: var(--status-danger-bg); color: var(--status-danger); }
 .admin-alert-card__body { min-width: 0; }
 .admin-alert-card__heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
 .admin-alert-card__heading > div { display: flex; align-items: center; gap: .55rem; }
