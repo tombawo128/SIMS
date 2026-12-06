@@ -1,0 +1,77 @@
+name: Export SIMS admin source bundle
+
+on:
+  push:
+    branches:
+      - export/admin-source-zip-dec-2026
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: export/admin-source-zip-dec-2026
+      - name: Assemble admin source bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="SIMS-Admin-Source"
+          mkdir -p "$OUT/apps/web/src/pages" "$OUT/apps/web/src"
+          for f in App.tsx main.tsx index.css; do
+            if [ -f "apps/web/src/$f" ]; then cp "apps/web/src/$f" "$OUT/apps/web/src/$f"; fi
+          done
+          for f in Dashboard.tsx Users.tsx Tenants.tsx AdminConsole.tsx AdminGovernance.tsx RecycleBin.tsx Notifications.tsx Profile.tsx Settings.tsx; do
+            cp "apps/web/src/pages/$f" "$OUT/apps/web/src/pages/$f"
+          done
+          for d in components hooks context lib; do
+            if [ -d "apps/web/src/$d" ]; then cp -a "apps/web/src/$d" "$OUT/apps/web/src/$d"; fi
+          done
+          cp -a apps/web/src/styles "$OUT/apps/web/src/styles"
+          if [ -d apps/web/src/types ]; then cp -a apps/web/src/types "$OUT/apps/web/src/types"; fi
+          if [ -d apps/web/src/assets ]; then cp -a apps/web/src/assets "$OUT/apps/web/src/assets"; fi
+          mkdir -p "$OUT/packages/shared"
+          cp -a packages/shared/src "$OUT/packages/shared/src"
+          cp apps/web/package.json "$OUT/apps/web/package.json"
+          cp package.json "$OUT/package.json"
+          if [ -f pnpm-workspace.yaml ]; then cp pnpm-workspace.yaml "$OUT/pnpm-workspace.yaml"; fi
+          if [ -f pnpm-lock.yaml ]; then cp pnpm-lock.yaml "$OUT/pnpm-lock.yaml"; fi
+          if [ -f apps/web/tsconfig.json ]; then cp apps/web/tsconfig.json "$OUT/apps/web/tsconfig.json"; fi
+          if [ -f apps/web/vite.config.ts ]; then cp apps/web/vite.config.ts "$OUT/apps/web/vite.config.ts"; fi
+          cat > "$OUT/README.md" <<'EOF'
+          # SIMS Platform Admin Source Bundle
+
+          Source snapshot: tombawo128/SIMS branch redesign-teal
+          Commit: c72308228441e9898fa70134c7fa5e3932fa033a
+
+          Included routes:
+          - /dashboard — Dashboard
+          - /users — Users
+          - /tenants — Universities & Companies
+          - /admin/broadcasts — System-wide announcements
+          - /admin/activity-logs — Activity logs
+          - /admin/system-alerts — Internal system alerts
+          - /admin/management — Admin management
+          - /admin/analytics — Platform analytics
+          - /admin/compliance — Compliance & data management
+          - /admin/support — Support & moderation
+          - /admin/security — Security & authentication
+          - /recycle-bin — Recycle Bin
+          - /notifications — Notifications
+          - /profile — Profile
+          - /settings — Settings
+
+          Page components are under apps/web/src/pages. All app stylesheets are included under apps/web/src/styles, alongside shared components, hooks, auth context, utilities and shared package source.
+
+          This is a source bundle, not a standalone runnable application. It excludes .env files, credentials, build output and node_modules. Use the complete SIMS repository and its environment configuration for a full build.
+          EOF
+          zip -qr SIMS-Admin-Source-redesign-teal.zip "$OUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SIMS-Admin-Source-redesign-teal
+          path: SIMS-Admin-Source-redesign-teal.zip
+          if-no-files-found: error
+          retention-days: 7
