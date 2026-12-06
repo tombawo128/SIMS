@@ -175,8 +175,8 @@
 /* space-y-6 lg:col-span-2 */
 :where(.dashboard-space-y-6-1 > :not(:last-child)) {
 
-  margin-block-start: calc(1.5rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: 1.5rem;
 }
 
 @media (width >=64rem) {
@@ -276,15 +276,15 @@
 /* space-y-6 */
 :where(.dashboard-space-y-6-2 > :not(:last-child)) {
 
-  margin-block-start: calc(1.5rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: 1.5rem;
 }
 
 /* space-y-2 p-4 */
 :where(.dashboard-space-y-2-1 > :not(:last-child)) {
 
-  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: 0.5rem;
 }
 
 .dashboard-space-y-2-1 {
@@ -294,8 +294,8 @@
 /* space-y-3 p-5 text-sm */
 :where(.dashboard-space-y-3-1 > :not(:last-child)) {
 
-  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: 0.75rem;
 }
 
 .dashboard-space-y-3-1 {
