@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Bell,
   Briefcase,
@@ -27,6 +27,8 @@ import { APP_NAME, NAV_BY_ROLE, ROLE_LABELS, type NavIcon } from '@sims/shared';
 import { useAuth } from '@/context/AuthContext';
 import { Avatar, useToast } from '@/components/ui';
 import { cn } from '@/lib/utils';
+import { formatDateTime } from '@sims/shared';
+import { useNotifications, useMarkNotificationRead } from '@/hooks/useNotifications';
 
 
 // Simple icon map
@@ -104,23 +106,95 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-// Simplified notification bell component – placeholder implementation
 function NotificationBell() {
+  const { profile } = useAuth();
   const { toast } = useToast();
-  const unread = 0; // placeholder: real count logic omitted for brevity
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+  const notifications = useNotifications(profile?.id);
+  const markRead = useMarkNotificationRead(profile?.id);
+  const items = notifications.data ?? [];
+  const unread = items.filter((item) => !item.read_at);
+  const unreadCount = unread.length;
+
+  const openNotification = (notification: (typeof items)[number]) => {
+    if (!notification.read_at) {
+      markRead.mutate(notification.id, {
+        onError: (error) => toast({
+          title: 'Could not mark notification as read',
+          description: error.message,
+          tone: 'error',
+        }),
+      });
+    }
+    setOpen(false);
+    navigate(notification.link ?? '/notifications');
+  };
+
   return (
     <div className="bell">
       <button
         type="button"
         className="bell__button"
-        aria-label="Notifications"
-        aria-expanded={false}
+        aria-label={unreadCount ? `Notifications, ${unreadCount} unread` : 'Notifications'}
+        aria-expanded={open}
         aria-controls="notification-dropdown"
-        onClick={() => toast({ title: 'Info', description: 'Notifications not implemented yet.' })}
+        onClick={() => setOpen((value) => !value)}
       >
         <Bell className="icon" />
-        {unread ? <span className="bell__badge">{unread}</span> : null}
+        {unreadCount ? <span className="bell__badge">{unreadCount > 99 ? '99+' : unreadCount}</span> : null}
       </button>
+      {open ? (
+        <>
+          <button
+            type="button"
+            className="bell__overlay"
+            aria-label="Close notifications"
+            onClick={() => setOpen(false)}
+          />
+          <section id="notification-dropdown" className="bell__dropdown" aria-label="Recent notifications">
+            <header className="bell__dropdown-header">
+              <span>Notifications</span>
+              <span>{unreadCount} unread</span>
+            </header>
+            <div className="bell__list" aria-live="polite">
+              {notifications.isLoading ? (
+                <p className="bell__item" role="status">Loading notifications…</p>
+              ) : notifications.isError ? (
+                <div className="bell__item">
+                  <p className="bell__item-title">Could not load notifications</p>
+                  <button type="button" className="link-action" onClick={() => void notifications.refetch()}>
+                    Try again
+                  </button>
+                </div>
+              ) : items.length === 0 ? (
+                <p className="bell__item">You’re all caught up. New updates will appear here.</p>
+              ) : (
+                items.slice(0, 6).map((notification) => (
+                  <button
+                    key={notification.id}
+                    type="button"
+                    className={cn('bell__item', !notification.read_at && 'bell__item--unread')}
+                    onClick={() => openNotification(notification)}
+                  >
+                    <span className="bell__item-row">
+                      <span className={notification.read_at ? 'bell__dot--read' : 'bell__dot'} />
+                      <span className="bell__item-content">
+                        <span className="bell__item-title">{notification.title}</span>
+                        <span className="bell__item-body">{notification.body}</span>
+                        <span className="bell__item-time">{formatDateTime(notification.created_at)}</span>
+                      </span>
+                    </span>
+                  </button>
+                ))
+              )}
+            </div>
+            <footer className="bell__footer">
+              <Link to="/notifications" onClick={() => setOpen(false)}>View all notifications</Link>
+            </footer>
+          </section>
+        </>
+      ) : null}
     </div>
   );
 }
