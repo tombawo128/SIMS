@@ -39,7 +39,6 @@ const WORKFLOW_ROLES: UserRole[] = ['student', 'faculty_supervisor', 'coordinato
 export function App() {
   return (
     <>
-      /* Analytics placeholder */
       <Suspense fallback={<div className="app-route-loading" role="status" aria-live="polite">Loading page…</div>}>
         <Routes>
           {/* Public pages */}

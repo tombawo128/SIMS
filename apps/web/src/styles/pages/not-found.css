@@ -19,10 +19,10 @@
     justify-content: center;
   }
 .not-found-flex-1 {
-    background-color: var(--color-slate-50);
+    background-color: var(--bg);
   }
 .not-found-flex-1 {
-    padding-inline: calc(var(--spacing) * 6);
+    padding-inline: 1.5rem;
   }
 .not-found-flex-1 {
     text-align: center;
@@ -33,10 +33,10 @@
     display: flex;
   }
 .not-found-flex-2 {
-    height: calc(var(--spacing) * 14);
+    height: 3.5rem;
   }
 .not-found-flex-2 {
-    width: calc(var(--spacing) * 14);
+    width: 3.5rem;
   }
 .not-found-flex-2 {
     align-items: center;
@@ -45,59 +45,59 @@
     justify-content: center;
   }
 .not-found-flex-2 {
-    border-radius: var(--radius-2xl);
+    border-radius: 24px;
   }
 .not-found-flex-2 {
-    background-color: var(--color-indigo-50);
+    background-color: var(--teal-soft);
   }
 .not-found-flex-2 {
-    color: var(--color-indigo-600);
+    color: var(--teal-deep);
   }
 
 /* h-7 w-7 */
 .not-found-h-7-1 {
-    height: calc(var(--spacing) * 7);
+    height: 1.75rem;
   }
 .not-found-h-7-1 {
-    width: calc(var(--spacing) * 7);
+    width: 1.75rem;
   }
 
 /* mt-5 text-2xl font-semibold tracking-tight text-slate-900 */
 .not-found-mt-5-1 {
-    margin-top: calc(var(--spacing) * 5);
+    margin-top: 1.25rem;
   }
 .not-found-mt-5-1 {
-    font-size: var(--text-2xl);
-    line-height: var(--tw-leading, var(--text-2xl--line-height));
+    font-size: 1.5rem;
+    line-height: 1.6;
   }
 .not-found-mt-5-1 {
-    --tw-font-weight: var(--font-weight-semibold);
-    font-weight: var(--font-weight-semibold);
+
+    font-weight: 600;
   }
 .not-found-mt-5-1 {
-    --tw-tracking: var(--tracking-tight);
-    letter-spacing: var(--tracking-tight);
+
+    letter-spacing: -0.025em;
   }
 .not-found-mt-5-1 {
-    color: var(--color-slate-900);
+    color: var(--ink);
   }
 
 /* mt-2 max-w-sm text-sm text-slate-500 */
 .not-found-mt-2-1 {
-    margin-top: calc(var(--spacing) * 2);
+    margin-top: 0.5rem;
   }
 .not-found-mt-2-1 {
-    max-width: var(--container-sm);
+    max-width: 24rem;
   }
 .not-found-mt-2-1 {
-    font-size: var(--text-sm);
-    line-height: var(--tw-leading, var(--text-sm--line-height));
+    font-size: .875rem;
+    line-height: 1.6;
   }
 .not-found-mt-2-1 {
-    color: var(--color-slate-500);
+    color: var(--muted);
   }
 
 /* mt-6 */
 .not-found-mt-6-1 {
-    margin-top: calc(var(--spacing) * 6);
+    margin-top: 1.5rem;
   }
