@@ -1,13 +1,19 @@
-/* SIMS stylesheet entry. Import order matters: tokens -> base -> components -> layout -> pages. */
+/* SIMS stylesheet entry. Legacy visual overrides load first; the design foundation and page styles take precedence. */
+@import './styles/product-overhaul.css';
+@import './styles/sims-midnight-theme.css';
+
 @import './styles/tokens.css';
 @import './styles/base.css';
 @import './styles/components.css';
 @import './styles/layout.css';
+@import './components/auth-shell.css';
+
 @import './styles/pages/landing.css';
 @import './styles/pages/login.css';
 @import './styles/pages/signup.css';
 @import './styles/pages/forgot-password.css';
 @import './styles/pages/reset-password.css';
+@import './styles/pages/account-gate.css';
 @import './styles/pages/dashboard.css';
 @import './styles/pages/postings.css';
 @import './styles/pages/posting-detail.css';
@@ -21,13 +27,6 @@
 @import './styles/pages/profile.css';
 @import './styles/pages/notifications.css';
 @import './styles/pages/not-found.css';
-@import './styles/pages/account-gate.css';
 @import './styles/pages/users.css';
-@import './styles/calm-theme.css';
 @import './styles/pages/admin-polish.css';
-
 @import './styles/pages/integration-centre.css';
-
-@import './styles/product-overhaul.css';
-
-@import './styles/sims-midnight-theme.css';
