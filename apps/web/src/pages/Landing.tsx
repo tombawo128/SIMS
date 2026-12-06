@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { Card, Button } from '@/components/ui';
 import {
-  ArrowRight,
   BookOpen,
   Briefcase,
   CheckCircle2,
@@ -10,7 +9,6 @@ import {
   LineChart,
   Sparkles,
   Star,
-  Zap,
 } from 'lucide-react';
 
 // Data definitions (unchanged)
