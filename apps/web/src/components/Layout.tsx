@@ -20,7 +20,6 @@ import {
   Database,
   LifeBuoy,
   LockKeyhole,
-  Webhook,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { APP_NAME, NAV_BY_ROLE, ROLE_LABELS, type NavIcon } from '@sims/shared';
@@ -81,9 +80,6 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             </NavLink>
             <NavLink to="/admin/security" onClick={onNavigate} className={({ isActive }) => cn('nav-link', isActive ? 'nav-link--active' : 'nav-link--inactive')}>
               <LockKeyhole className="nav-link__icon" /> Security &amp; authentication
-            </NavLink>
-            <NavLink to="/admin/integrations" onClick={onNavigate} className={({ isActive }) => cn('nav-link', isActive ? 'nav-link--active' : 'nav-link--inactive')}>
-              <Webhook className="nav-link__icon" /> Integration Centre
             </NavLink>
             <NavLink to="/recycle-bin" onClick={onNavigate} className={({ isActive }) => cn('nav-link', isActive ? 'nav-link--active' : 'nav-link--inactive')}>
               <Archive className="nav-link__icon" /> Recycle Bin
