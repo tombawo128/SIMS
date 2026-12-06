@@ -115,7 +115,7 @@
 
 .postings-pointer-events-none-1 {
 
-  translate: var(--tw-translate-x) var(--tw-translate-y);
+  translate: 0 -50%;
 }
 
 .postings-pointer-events-none-1 {
