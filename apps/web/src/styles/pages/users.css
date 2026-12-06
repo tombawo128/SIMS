@@ -59,7 +59,7 @@
   width: 100%;
   padding: 0.875rem 1rem;
   border-radius: 20px;
-  border: 1px solid #f3d78f;
+  border: 1px solid var(--status-wait-bg);
   background-color: var(--sun-soft);
   text-align: left;
   cursor: pointer;
@@ -547,7 +547,7 @@
   gap: 0.75rem;
   padding: 1rem;
   border-radius: 20px;
-  border: 1px solid #f1c4c0;
+  border: 1px solid var(--status-danger-bg);
   background-color: var(--status-danger-bg);
 }
 
