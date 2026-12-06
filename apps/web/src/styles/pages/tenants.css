@@ -230,8 +230,8 @@
 
 :where(.tenants-mt-3-1 > :not(:last-child)) {
 
-  margin-block-start: calc(.25rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(.25rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: .25rem;
 }
 
 .tenants-mt-3-1 {
@@ -318,8 +318,8 @@
 /* space-y-4 */
 :where(.tenants-space-y-4-1 > :not(:last-child)) {
 
-  margin-block-start: calc(1rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: 1rem;
 }
 
 /* grid gap-4 sm:grid-cols-2 */
@@ -347,8 +347,8 @@
 /* space-y-1 */
 :where(.tenants-space-y-1-1 > :not(:last-child)) {
 
-  margin-block-start: calc(.25rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(.25rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: .25rem;
 }
 
 /* rounded bg-white/70 px-1.5 py-0.5 font-mono text-xs */
