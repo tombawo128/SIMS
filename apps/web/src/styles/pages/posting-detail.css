@@ -131,8 +131,8 @@
 /* space-y-6 lg:col-span-2 */
 :where(.posting-detail-space-y-6-1 > :not(:last-child)) {
 
-  margin-block-start: calc(1.5rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: 1.5rem;
 }
 
 @media (width >=64rem) {
@@ -144,8 +144,8 @@
 /* space-y-4 px-5 py-4 text-sm leading-relaxed text-slate-600 */
 :where(.posting-detail-space-y-4-1 > :not(:last-child)) {
 
-  margin-block-start: calc(1rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: 1rem;
 }
 
 .posting-detail-space-y-4-1 {
@@ -187,8 +187,8 @@
 /* space-y-2 text-sm text-slate-600 */
 :where(.posting-detail-space-y-2-1 > :not(:last-child)) {
 
-  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: 0.5rem;
 }
 
 .posting-detail-space-y-2-1 {
@@ -261,15 +261,15 @@
 /* space-y-4 */
 :where(.posting-detail-space-y-4-2 > :not(:last-child)) {
 
-  margin-block-start: calc(1rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: 1rem;
 }
 
 /* space-y-3 px-5 py-4 text-sm */
 :where(.posting-detail-space-y-3-1 > :not(:last-child)) {
 
-  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: 0.75rem;
 }
 
 .posting-detail-space-y-3-1 {
