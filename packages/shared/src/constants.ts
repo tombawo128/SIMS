@@ -143,7 +143,8 @@ export type NavIcon =
   | 'building'
   | 'user'
   | 'school'
-  | 'settings';
+  | 'settings'
+  | 'bell';
 
 export interface NavItem {
   label: string;
@@ -157,9 +158,10 @@ const APPLICATIONS: NavItem = { label: 'Applications', to: '/applications', icon
 const PLACEMENTS: NavItem = { label: 'Placements', to: '/placements', icon: 'placements' };
 const PROFILE: NavItem = { label: 'Profile', to: '/profile', icon: 'user' };
 const SETTINGS: NavItem = { label: 'Settings', to: '/settings', icon: 'settings' };
+const NOTIFICATIONS: NavItem = { label: 'Notifications', to: '/notifications', icon: 'bell' };
 
 export const NAV_BY_ROLE: Record<UserRole, NavItem[]> = {
-  student: [DASHBOARD, OPPORTUNITIES, { ...APPLICATIONS, label: 'My Applications' }, { ...PLACEMENTS, label: 'My Placement' }, PROFILE, SETTINGS],
+  student: [DASHBOARD, OPPORTUNITIES, { ...APPLICATIONS, label: 'My Applications' }, { ...PLACEMENTS, label: 'My Placement' }, PROFILE, NOTIFICATIONS, SETTINGS],
   faculty_supervisor: [
     DASHBOARD,
     OPPORTUNITIES,
@@ -167,6 +169,7 @@ export const NAV_BY_ROLE: Record<UserRole, NavItem[]> = {
     APPLICATIONS,
     PLACEMENTS,
     PROFILE,
+    NOTIFICATIONS,
     SETTINGS,
   ],
   coordinator: [
@@ -177,6 +180,7 @@ export const NAV_BY_ROLE: Record<UserRole, NavItem[]> = {
     PLACEMENTS,
     { label: 'Analytics', to: '/analytics', icon: 'dashboard' },
     PROFILE,
+    NOTIFICATIONS,
     SETTINGS,
   ],
   site_supervisor: [
@@ -185,6 +189,7 @@ export const NAV_BY_ROLE: Record<UserRole, NavItem[]> = {
     APPLICATIONS,
     PLACEMENTS,
     PROFILE,
+    NOTIFICATIONS,
     SETTINGS,
   ],
   company_admin: [
@@ -195,21 +200,20 @@ export const NAV_BY_ROLE: Record<UserRole, NavItem[]> = {
     { label: 'Team', to: '/people', icon: 'team' },
     { label: 'Analytics', to: '/analytics', icon: 'dashboard' },
     PROFILE,
+    NOTIFICATIONS,
     SETTINGS,
   ],
   platform_admin: [
     DASHBOARD,
     { label: 'Users', to: '/users', icon: 'users' },
     { label: 'Universities & Companies', to: '/tenants', icon: 'school' },
-    { label: 'Broadcasts', to: '/admin/broadcasts', icon: 'file-text' },
-    { label: 'Activity Logs', to: '/admin/activity-logs', icon: 'placements' },
-    { label: 'System Alerts', to: '/admin/system-alerts', icon: 'briefcase' },
     { label: 'System-wide Announcements', to: '/admin/broadcasts', icon: 'file-text' },
     { label: 'Activity Logs', to: '/admin/activity-logs', icon: 'placements' },
     { label: 'Internal System Alerts', to: '/admin/system-alerts', icon: 'briefcase' },
     { label: 'Admin Management', to: '/admin/management', icon: 'team' },
     { label: 'Analytics', to: '/admin/analytics', icon: 'dashboard' },
     PROFILE,
+    NOTIFICATIONS,
     SETTINGS,
   ],
 };
