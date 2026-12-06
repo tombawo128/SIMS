@@ -7,7 +7,7 @@ import { Alert, Badge, Button, Card, CardHeader, EmptyState, Field, Input, Modal
 import { supabase } from '@/lib/supabase';
 
 type AuditRow = { id: string; actor_id: string | null; entity: string; action: string; created_at: string; metadata?: Record<string, unknown> | null };
-type BroadcastRow = { id: string; title: string; body: string; audience_role: UserRole | null; recipients_count: number; created_at: string; created_by: string };
+type BroadcastRow = { id: string; title: string; body: string; audience_role: UserRole | null; recipients_count: number; created_at: string; created_by: string; link: string | null };
 type AlertRow = { id: string; title: string; message: string; severity: 'info' | 'warning' | 'critical'; source: string; resolved_at: string | null; created_at: string };
 type AnalyticsData = { users_total: number; students: number; university_staff: number; company_staff: number; platform_admins: number; pending_users: number; active_users: number; universities: number; companies: number; applications: number; placements: number; job_postings: number; broadcasts: number };
 const dateTime = (value: string) => new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(value));
@@ -28,7 +28,7 @@ export function Broadcasts() {
   const broadcasts = useQuery({
     queryKey: ['admin-broadcasts'],
     queryFn: async () => {
-      const { data, error } = await supabase.from('admin_broadcasts').select('id,title,body,audience_role,recipients_count,created_at,created_by').order('created_at', { ascending: false }).limit(50);
+      const { data, error } = await supabase.from('admin_broadcasts').select('id,title,body,audience_role,recipients_count,created_at,created_by,link').order('created_at', { ascending: false }).limit(50);
       if (error) throw error;
       return (data ?? []) as BroadcastRow[];
     },
