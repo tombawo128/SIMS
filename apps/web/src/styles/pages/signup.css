@@ -3,16 +3,16 @@
  * variables, so it works on its own. Edit the tokens below to retheme. */
 
 :root {
-  --su-teal-deep: #0a3d3a;
-  --su-teal: #11766c;
-  --su-teal-soft: #d7ebe6;
-  --su-sun: #f5b82e;
-  --su-ink: #12282a;
-  --su-muted: #4f6668;
-  --su-line: #cfe0db;
-  --su-bg: #f2f7f5;
-  --su-wait: #8a5200;
-  --su-wait-bg: #fdf3d6;
+  --su-teal-deep: var(--teal-deep);
+  --su-teal: var(--teal);
+  --su-teal-soft: var(--teal-soft);
+  --su-sun: var(--sun);
+  --su-ink: var(--ink);
+  --su-muted: var(--muted);
+  --su-line: var(--line);
+  --su-bg: var(--bg);
+  --su-wait: var(--status-wait);
+  --su-wait-bg: var(--status-wait-bg);
   --su-gap: 4px;
 }
 
