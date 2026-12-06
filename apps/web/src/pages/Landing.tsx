@@ -2,9 +2,7 @@ import { Link } from 'react-router-dom';
 import {
   BookOpen,
   Briefcase,
-  CheckCircle2,
   GraduationCap,
-  LineChart,
   Star,
 } from 'lucide-react';
 
