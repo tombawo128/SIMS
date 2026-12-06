@@ -1,14 +1,14 @@
 .integration-centre {
-  --ic-ink: #17231f;
-  --ic-muted: #748178;
-  --ic-line: #e4eae5;
-  --ic-green: #246b45;
-  --ic-lime: #c9f36b;
+  --ic-ink: var(--teal-deep);
+  --ic-muted: var(--faint);
+  --ic-line: var(--teal-soft);
+  --ic-green: var(--teal-deep);
+  --ic-lime: var(--teal);
   display: flex;
   flex-direction: column;
   gap: 24px;
   min-width: 0;
-  color: var(--text-primary, #17211f)
+  color: var(--text-primary, var(--teal-deep))
 }
 
 .integration-centre .integration-hero {
@@ -21,34 +21,26 @@
   min-height: 250px;
   overflow: hidden;
   padding: 38px 42px;
-  border: 1px solid #283a31;
+  border: 1px solid var(--teal-deep);
   border-radius: 22px;
-  background: radial-gradient(ellipse at 83% 18%, #45694a 0, transparent 34%), linear-gradient(115deg, #111a18 0%, #1b2b24 58%, #263c2e 100%);
-  color: #f7fbf8;
-  box-shadow: 0 18px 46px #17231f16
-}
+  background: var(--teal-deep);
+  color: var(--teal-soft);
 
-.integration-centre .integration-hero:before {
-  position: absolute;
   z-index: -1;
   right: -65px;
   top: -130px;
   width: 420px;
   height: 420px;
-  border: 1px solid #ffffff18;
+  border: 1px solid color-mix(in srgb, var(--paper) 9%, transparent);
   border-radius: 50%;
   content: "";
-  box-shadow: 0 0 0 46px #ffffff08, 0 0 0 92px #ffffff05
-}
 
-.integration-centre .integration-hero:after {
-  position: absolute;
   z-index: -1;
   right: 0;
   top: 0;
   width: 36%;
   height: 100%;
-  background: linear-gradient(140deg, #c9f36b18, transparent 70%);
+  background: var(--teal-deep);
   clip-path: polygon(42% 0, 100% 0, 100% 100%, 0 100%);
   content: ""
 }
@@ -63,10 +55,10 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #a9d8b5;
+  color: var(--teal);
   font-size: 10px;
   font-weight: 850;
-  letter-spacing: .16em;
+  letter-spacing: -0.01em;
   text-transform: uppercase
 }
 
@@ -82,7 +74,7 @@
 .integration-hero p {
   max-width: 590px;
   margin: 0;
-  color: #c2d0c7;
+  color: var(--teal-soft);
   font-size: 13px;
   line-height: 1.85
 }
@@ -92,7 +84,7 @@
   flex-wrap: wrap;
   gap: 22px;
   margin-top: 25px;
-  color: #dce7df;
+  color: var(--teal-soft);
   font-size: 11px
 }
 
@@ -106,12 +98,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #c9f36b;
-  box-shadow: 0 0 0 4px #c9f36b20
-}
+  background: var(--teal);
 
-.integration-hero__art {
-  position: relative;
   flex: 0 0 225px;
   height: 185px;
   margin-right: 10px
@@ -121,7 +109,7 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  border: 1px solid #ffffff25;
+  border: 1px solid color-mix(in srgb, var(--paper) 15%, transparent);
   border-radius: 50%;
   transform: translate(-50%, -50%) rotate(-25deg)
 }
@@ -143,10 +131,10 @@
   place-items: center;
   width: 43px;
   height: 43px;
-  border: 1px solid #ffffff30;
+  border: 1px solid color-mix(in srgb, var(--paper) 19%, transparent);
   border-radius: 14px;
-  background: #ffffff14;
-  color: #d6f2df;
+  background: color-mix(in srgb, var(--paper) 8%, transparent);
+  color: var(--teal-soft);
   backdrop-filter: blur(8px)
 }
 
@@ -157,13 +145,9 @@
   height: 60px;
   border-radius: 19px;
   background: var(--ic-lime);
-  color: #1c3025;
+  color: var(--teal-deep);
   border: 0;
-  box-shadow: 0 9px 28px #b9ed6426
-}
 
-.integration-node--top {
-  left: 93px;
   top: 0
 }
 
@@ -199,15 +183,11 @@
   position: sticky;
   top: 18px;
   padding: 12px;
-  border: 1px solid #293832;
+  border: 1px solid var(--teal-deep);
   border-radius: 17px;
-  background: #19221f;
-  box-shadow: 0 12px 30px #101a1618
-}
+  background: var(--teal-deep);
 
-.integration-nav__label {
-  padding: 8px 11px 12px;
-  color: #82958b;
+  color: var(--faint);
   font-size: 9px;
   font-weight: 850;
   letter-spacing: .17em
@@ -223,7 +203,7 @@
   border: 0;
   border-radius: 11px;
   background: transparent;
-  color: #b8c6be;
+  color: var(--line);
   font: inherit;
   font-size: 11px;
   font-weight: 680;
@@ -241,21 +221,21 @@
 }
 
 .integration-nav__item:hover {
-  background: #26342d;
-  color: #f4faf5;
+  background: var(--teal-deep);
+  color: var(--teal-soft);
   transform: translateX(2px)
 }
 
 .integration-nav__item:focus-visible,
 .integration-feature button:focus-visible {
-  outline: 2px solid #a8d85b;
+  outline: 2px solid var(--teal);
   outline-offset: 2px
 }
 
 .integration-nav__item.is-active {
-  background: #d8f36a;
-  color: #17231f;
-  box-shadow: 0 5px 14px #c9f36b18;
+  background: var(--teal);
+  color: var(--teal-deep);
+
   font-weight: 800
 }
 
@@ -269,12 +249,12 @@
   gap: 8px;
   margin-top: 17px;
   padding: 17px 11px 8px;
-  border-top: 1px solid #34443b;
-  color: #d4e0d8
+  border-top: 1px solid var(--teal-deep);
+  color: var(--teal-soft)
 }
 
 .integration-nav__help svg {
-  color: #c9f36b
+  color: var(--teal)
 }
 
 .integration-nav__help strong {
@@ -284,7 +264,7 @@
 .integration-nav__help span {
   font-size: 10px;
   line-height: 1.7;
-  color: #9caaa2
+  color: var(--faint)
 }
 
 .integration-main {
@@ -310,7 +290,7 @@
 }
 
 .integration-section-heading .integration-eyebrow {
-  color: #8a978f;
+  color: var(--faint);
   font-size: 9px
 }
 
@@ -330,18 +310,14 @@
   padding: 19px 16px;
   border: 1px solid var(--ic-line);
   border-radius: 15px;
-  background: var(--surface, #fff);
-  box-shadow: 0 7px 22px #17231f09
-}
+  background: var(--surface, var(--paper));
 
-.integration-stats article:before {
-  position: absolute;
   left: 0;
   top: 0;
   width: 100%;
   height: 3px;
   border-radius: 15px 15px 0 0;
-  background: #c9f36b;
+  background: var(--teal);
   content: ""
 }
 
@@ -351,10 +327,10 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  border: 1px solid #e6eed9;
+  border: 1px solid var(--teal-soft);
   border-radius: 12px;
-  background: #f3f8e9;
-  color: #55742d
+  background: var(--teal-soft);
+  color: var(--teal-deep)
 }
 
 .integration-stats strong {
@@ -367,14 +343,14 @@
 
 .integration-stats small {
   margin-top: 4px;
-  color: #4e5e55;
+  color: var(--muted);
   font-size: 10px;
   font-weight: 750
 }
 
 .integration-stats em {
   margin-top: 3px;
-  color: #929d96;
+  color: var(--faint);
   font-size: 9px;
   font-style: normal
 }
@@ -383,15 +359,7 @@
   min-width: 0;
   border: 1px solid var(--ic-line);
   border-radius: 16px;
-  box-shadow: 0 7px 24px #17231f08
-}
 
-.integration-centre .ui-card [class*="card-header"] {
-  margin-bottom: 15px
-}
-
-.integration-card-grid {
-  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px
 }
@@ -407,10 +375,10 @@
   place-items: center;
   flex: 0 0 43px;
   height: 43px;
-  border: 1px solid #e6edda;
+  border: 1px solid var(--teal-soft);
   border-radius: 13px;
-  background: #f3f8eb;
-  color: #55742d
+  background: var(--teal-soft);
+  color: var(--teal-deep)
 }
 
 .integration-feature h3 {
@@ -421,7 +389,7 @@
 
 .integration-feature p {
   margin: 0;
-  color: #77847c;
+  color: var(--faint);
   font-size: 11px;
   line-height: 1.75
 }
@@ -434,7 +402,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #456c25;
+  color: var(--teal-deep);
   font: inherit;
   font-size: 11px;
   font-weight: 820;
@@ -451,7 +419,7 @@
   align-items: center;
   gap: 14px;
   padding: 15px 0;
-  border-top: 1px solid #edf0ed
+  border-top: 1px solid var(--paper)
 }
 
 .integration-steps>div:first-child {
@@ -464,10 +432,10 @@
   flex: 0 0 35px;
   width: 35px;
   height: 35px;
-  border: 1px solid #e3ecd8;
+  border: 1px solid var(--teal-soft);
   border-radius: 10px;
-  background: #f3f8eb;
-  color: #55742d;
+  background: var(--teal-soft);
+  color: var(--teal-deep);
   font-size: 10px
 }
 
@@ -484,7 +452,7 @@
 }
 
 .integration-steps small {
-  color: #849088;
+  color: var(--faint);
   font-size: 10px;
   line-height: 1.5
 }
@@ -517,7 +485,7 @@
 .integration-empty p {
   max-width: 420px;
   margin: 0 0 5px;
-  color: #829087;
+  color: var(--faint);
   font-size: 11px;
   line-height: 1.75
 }
@@ -527,20 +495,20 @@
   place-items: center;
   width: 47px;
   height: 47px;
-  border: 1px solid #e4ecd9;
+  border: 1px solid var(--teal-soft);
   border-radius: 14px;
-  background: #f3f8eb;
-  color: #55742d
+  background: var(--teal-soft);
+  color: var(--teal-deep)
 }
 
 .integration-code {
   overflow: auto;
   margin: 0;
   padding: 19px 20px;
-  border: 1px solid #2b363e;
+  border: 1px solid var(--teal-deep);
   border-radius: 13px;
-  background: #171e24;
-  color: #d9f2df;
+  background: var(--teal-deep);
+  color: var(--teal-soft);
   font-size: 11px;
   line-height: 1.95;
   white-space: pre
@@ -563,13 +531,13 @@
 
 .integration-scope-list code,
 .integration-event-list code {
-  color: #236d45;
+  color: var(--teal-deep);
   font-size: 10px;
   font-weight: 750
 }
 
 .integration-scope-list small {
-  color: #849088;
+  color: var(--faint);
   font-size: 10px;
   line-height: 1.5
 }
@@ -612,8 +580,8 @@
   width: 44px;
   height: 33px;
   border-radius: 8px;
-  background: #eff6e7;
-  color: #4d7027;
+  background: var(--teal-soft);
+  color: var(--teal-deep);
   font-size: 10px;
   font-weight: 900
 }
@@ -623,7 +591,7 @@
 }
 
 .integration-provider-grid small {
-  color: #849088;
+  color: var(--faint);
   font-size: 10px
 }
 
@@ -636,7 +604,7 @@
 
 .integration-disabled-actions span,
 .integration-note {
-  color: #849088;
+  color: var(--faint);
   font-size: 10px;
   line-height: 1.65
 }
@@ -676,7 +644,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  color: #526158;
+  color: var(--muted);
   font-size: 11px;
   font-weight: 760
 }
@@ -687,10 +655,10 @@
   min-width: 0;
   min-height: 44px;
   padding: 10px 12px;
-  border: 1px solid #dce5de;
+  border: 1px solid var(--teal-soft);
   border-radius: 10px;
-  background: var(--surface, #fff);
-  color: #1d2d24;
+  background: var(--surface, var(--paper));
+  color: var(--teal-deep);
   font: inherit;
   font-size: 11px;
   outline: none;
@@ -699,12 +667,8 @@
 
 .integration-form input:focus,
 .integration-form select:focus {
-  border-color: #6b9d55;
-  box-shadow: 0 0 0 3px #83aa5b20
-}
+  border-color: var(--teal);
 
-.integration-form fieldset {
-  grid-column: 1/-1;
   margin: 0;
   padding: 16px;
   border: 1px solid var(--ic-line);
@@ -713,7 +677,7 @@
 
 .integration-form legend {
   padding: 0 7px;
-  color: #526158;
+  color: var(--muted);
   font-size: 11px;
   font-weight: 800
 }
@@ -728,7 +692,7 @@
 
 .integration-form__actions>span,
 .integration-muted {
-  color: #89968f;
+  color: var(--faint);
   font-size: 10px;
   line-height: 1.6
 }
@@ -744,7 +708,7 @@
   grid-template-columns: 16px 1fr;
   align-items: center;
   gap: 5px 8px;
-  color: #526158;
+  color: var(--muted);
   font-size: 11px
 }
 
@@ -753,12 +717,12 @@
   height: 14px;
   min-height: 0;
   padding: 0;
-  accent-color: #557b2f
+  accent-color: var(--teal-deep)
 }
 
 .integration-scope-checks code {
   grid-column: 2;
-  color: #557b2f;
+  color: var(--teal-deep);
   font-size: 9px
 }
 
@@ -775,13 +739,13 @@
   align-items: center;
   gap: 13px;
   padding: 16px 2px;
-  border-top: 1px solid #edf0ed;
+  border-top: 1px solid var(--paper);
   transition: background .18s ease
 }
 
 .integration-connection-row:hover,
 .integration-key-row:hover {
-  background: #fafcf8
+  background: var(--teal-soft)
 }
 
 .integration-connection-row>div:first-child,
@@ -801,7 +765,7 @@
 
 .integration-connection-row small,
 .integration-key-row small {
-  color: #849088;
+  color: var(--faint);
   font-size: 9px;
   line-height: 1.5
 }
@@ -822,10 +786,10 @@
 
 .integration-key-scopes code {
   padding: 4px 7px;
-  border: 1px solid #e1eee4;
+  border: 1px solid var(--teal-soft);
   border-radius: 6px;
-  background: #f2f8f3;
-  color: #286b46;
+  background: var(--teal-soft);
+  color: var(--teal-deep);
   font-size: 9px
 }
 
@@ -836,19 +800,19 @@
   gap: 10px;
   margin-top: 17px;
   padding: 19px;
-  border: 1px solid #dcebb7;
+  border: 1px solid var(--teal-soft);
   border-radius: 14px;
-  background: #f7fbea
+  background: var(--teal-soft)
 }
 
 .integration-secret-panel strong {
   font-size: 12px;
-  color: #1e603b
+  color: var(--teal-deep)
 }
 
 .integration-secret-panel p {
   margin: 0;
-  color: #52715e;
+  color: var(--teal);
   font-size: 10px
 }
 
@@ -857,17 +821,17 @@
   max-width: 100%;
   overflow-wrap: anywhere;
   padding: 12px;
-  border: 1px solid #e1eee4;
+  border: 1px solid var(--teal-soft);
   border-radius: 9px;
-  background: #fff;
-  color: #174b2d;
+  background: var(--paper);
+  color: var(--teal-deep);
   font-size: 10px
 }
 
 .integration-secret-panel>button:last-child {
   border: 0;
   background: transparent;
-  color: #28734a;
+  color: var(--teal-deep);
   font-size: 10px;
   font-weight: 750;
   cursor: pointer
@@ -1012,11 +976,11 @@
 
 /* Integration Centre — focused enterprise workspace refresh */
 .integration-centre {
-  --ic-ink: #15251e;
-  --ic-muted: #68786f;
-  --ic-line: #e1e9e3;
-  --ic-green: #236b46;
-  --ic-lime: #d5f477;
+  --ic-ink: var(--teal-deep);
+  --ic-muted: var(--muted);
+  --ic-line: var(--teal-soft);
+  --ic-green: var(--teal-deep);
+  --ic-lime: var(--teal);
   gap: 20px;
   background: transparent;
 }
@@ -1028,12 +992,10 @@
 .integration-centre .integration-hero {
   min-height: 226px;
   padding: 34px 38px;
-  border: 1px solid #20372b;
+  border: 1px solid var(--teal-deep);
   border-radius: 20px;
-  background:
-    radial-gradient(circle at 78% 50%, #456e4b65 0, transparent 28%),
-    linear-gradient(112deg, #101b16 0%, #1b3024 56%, #284632 100%);
-  box-shadow: 0 16px 38px #12241b18;
+  background: var(--teal-deep);
+
 }
 
 .integration-centre .integration-hero:before {
@@ -1041,16 +1003,8 @@
   top: -180px;
   width: 470px;
   height: 470px;
-  border-color: #ffffff12;
-  box-shadow: 0 0 0 54px #ffffff06, 0 0 0 108px #ffffff04
-}
+  border-color: color-mix(in srgb, var(--paper) 7%, transparent);
 
-.integration-centre .integration-hero__content {
-  max-width: 660px
-}
-
-.integration-centre .integration-eyebrow {
-  font-size: 9px;
   letter-spacing: .18em
 }
 
@@ -1063,7 +1017,7 @@
 .integration-centre .integration-hero p {
   font-size: 12px;
   line-height: 1.75;
-  color: #c4d2c8
+  color: var(--teal-soft)
 }
 
 .integration-centre .integration-hero__meta {
@@ -1084,15 +1038,15 @@
 .integration-centre .integration-nav {
   top: 14px;
   padding: 10px;
-  border: 1px solid #dce6df;
+  border: 1px solid var(--teal-soft);
   border-radius: 16px;
-  background: #fbfdfb;
-  box-shadow: 0 8px 24px #18291f0a;
+  background: var(--teal-soft);
+
 }
 
 .integration-centre .integration-nav__label {
   padding: 8px 10px 10px;
-  color: #8a988f;
+  color: var(--faint);
   font-size: 9px
 }
 
@@ -1100,21 +1054,21 @@
   min-height: 43px;
   padding: 10px 11px;
   border-radius: 10px;
-  color: #526258;
+  color: var(--muted);
   font-size: 10.5px;
   font-weight: 680;
 }
 
 .integration-centre .integration-nav__item:hover {
-  background: #f0f6ef;
-  color: #1e5035;
+  background: var(--teal-soft);
+  color: var(--teal-deep);
   transform: translateX(1px)
 }
 
 .integration-centre .integration-nav__item.is-active {
-  background: #eaf4df;
-  color: #245b39;
-  box-shadow: inset 3px 0 #75a94d;
+  background: var(--teal-soft);
+  color: var(--teal-deep);
+
   font-weight: 800;
 }
 
@@ -1125,16 +1079,16 @@
 .integration-centre .integration-nav__help {
   margin: 13px 3px 0;
   padding: 14px 9px 5px;
-  border-color: #e6ede7;
-  color: #344b3c
+  border-color: var(--teal-soft);
+  color: var(--teal-deep)
 }
 
 .integration-centre .integration-nav__help svg {
-  color: #548a43
+  color: var(--teal)
 }
 
 .integration-centre .integration-nav__help span {
-  color: #839087
+  color: var(--faint)
 }
 
 .integration-centre .integration-main {
@@ -1151,7 +1105,7 @@
 }
 
 .integration-centre .integration-section-heading .integration-eyebrow {
-  color: #829087
+  color: var(--faint)
 }
 
 .integration-centre .integration-stats {
@@ -1161,50 +1115,41 @@
 .integration-centre .integration-stats article {
   grid-template-columns: 40px 1fr;
   padding: 17px 15px;
-  border-color: #e3eae4;
+  border-color: var(--teal-soft);
   border-radius: 14px;
-  box-shadow: 0 5px 18px #1b2c2108;
+
   transition: transform .18s ease, box-shadow .18s ease;
 }
 
 .integration-centre .integration-stats article:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px #1b2c2110
-}
 
-.integration-centre .integration-stats article:before {
-  height: 2px;
-  background: linear-gradient(90deg, #9bc76a, #d7edaa)
-}
-
-.integration-centre .integration-stat-icon {
-  width: 38px;
+  background: var(--teal-deep);
   height: 38px;
-  border-color: #e1ecd8;
-  background: #f2f7ec;
-  color: #4d7a3d
+  border-color: var(--teal-soft);
+  background: var(--teal-soft);
+  color: var(--teal-deep)
 }
 
 .integration-centre .integration-stats strong {
   font-size: 25px;
-  color: #1a2c21
+  color: var(--teal-deep)
 }
 
 .integration-centre .integration-stats small {
-  color: #52645a;
+  color: var(--muted);
   font-size: 10px
 }
 
 .integration-centre .integration-stats em {
   font-size: 9px;
-  color: #94a097
+  color: var(--faint)
 }
 
 .integration-centre .ui-card {
-  border-color: #e1e9e3;
+  border-color: var(--teal-soft);
   border-radius: 15px;
-  background: #fff;
-  box-shadow: 0 5px 20px #1b2c2108;
+  background: var(--paper);
+
 }
 
 .integration-centre .ui-card [class*="card-header"] {
@@ -1223,15 +1168,15 @@
 .integration-centre .integration-feature>span {
   flex-basis: 40px;
   height: 40px;
-  border-color: #e2ebdc;
+  border-color: var(--teal-soft);
   border-radius: 12px;
-  background: #f4f8ef;
-  color: #4c7a3b
+  background: var(--teal-soft);
+  color: var(--teal-deep)
 }
 
 .integration-centre .integration-feature h3 {
   font-size: 12px;
-  color: #203329
+  color: var(--teal-deep)
 }
 
 .integration-centre .integration-feature p {
@@ -1240,7 +1185,7 @@
 }
 
 .integration-centre .integration-feature button {
-  color: #34734a;
+  color: var(--teal-deep);
   font-size: 10px
 }
 
@@ -1250,17 +1195,17 @@
 
 .integration-centre .integration-steps>div {
   padding: 13px 0;
-  border-color: #edf1ed
+  border-color: var(--teal-soft)
 }
 
 .integration-centre .integration-steps b {
-  background: #f2f7eb;
-  border-color: #e4ecd9;
-  color: #4e783c
+  background: var(--teal-soft);
+  border-color: var(--teal-soft);
+  color: var(--teal-deep)
 }
 
 .integration-centre .integration-steps strong {
-  color: #26382d;
+  color: var(--teal-deep);
   font-size: 10.5px
 }
 
@@ -1274,33 +1219,33 @@
 
 .integration-centre .integration-form>label {
   gap: 7px;
-  color: #43564a;
+  color: var(--teal-deep);
   font-size: 10.5px
 }
 
 .integration-centre .integration-form input,
 .integration-centre .integration-form select {
   min-height: 43px;
-  border-color: #dce6de;
+  border-color: var(--teal-soft);
   border-radius: 9px;
-  background: #fcfdfc;
+  background: var(--teal-soft);
   font-size: 11px;
 }
 
 .integration-centre .integration-form input:focus,
 .integration-centre .integration-form select:focus {
-  border-color: #78a85c;
-  box-shadow: 0 0 0 3px #78a85c1c;
+  border-color: var(--teal);
+
 }
 
 .integration-centre .integration-form fieldset {
-  border-color: #e3ebe4;
+  border-color: var(--teal-soft);
   border-radius: 11px;
-  background: #fbfdfb
+  background: var(--teal-soft)
 }
 
 .integration-centre .integration-form legend {
-  color: #3f5547;
+  color: var(--teal-deep);
   font-size: 10.5px
 }
 
@@ -1311,18 +1256,18 @@
 .integration-centre .integration-connection-row,
 .integration-centre .integration-key-row {
   padding: 14px 8px;
-  border-color: #edf1ed;
+  border-color: var(--teal-soft);
   border-radius: 9px;
 }
 
 .integration-centre .integration-connection-row:hover,
 .integration-centre .integration-key-row:hover {
-  background: #f8fbf7
+  background: var(--teal-soft)
 }
 
 .integration-centre .integration-connection-row strong,
 .integration-centre .integration-key-row strong {
-  color: #23362a;
+  color: var(--teal-deep);
   font-size: 10.5px
 }
 
@@ -1332,29 +1277,19 @@
 }
 
 .integration-centre .integration-key-scopes code {
-  border-color: #e1ebdf;
-  background: #f5f9f2;
-  color: #39704a
+  border-color: var(--teal-soft);
+  background: var(--teal-soft);
+  color: var(--teal-deep)
 }
 
 .integration-centre .integration-secret-panel {
-  border-color: #d9e8bd;
-  background: linear-gradient(135deg, #f8fbed, #f2f8e9)
-}
-
-.integration-centre .integration-code {
-  border: 1px solid #263b30;
+  border-color: var(--teal-soft);
+  background: var(--teal-deep);
   border-radius: 12px;
-  background: #14221b;
-  color: #d8efdc;
-  box-shadow: inset 0 1px #ffffff08
-}
+  background: var(--teal-deep);
+  color: var(--teal-soft);
 
-.integration-centre .integration-event-list>div,
-.integration-centre .integration-provider-grid article,
-.integration-centre .integration-brand-options span {
-  border-color: #e3ebe4;
-  background: #fcfdfc
+  background: var(--teal-soft)
 }
 
 .integration-centre .integration-empty {
@@ -1362,7 +1297,7 @@
 }
 
 .integration-centre :is(button, input, select):focus-visible {
-  outline: 2px solid #77a951;
+  outline: 2px solid var(--teal);
   outline-offset: 2px
 }
 
@@ -1452,7 +1387,7 @@
   align-items: flex-start;
   gap: 12px;
   padding: 14px 2px;
-  border-bottom: 1px solid #edf1ed
+  border-bottom: 1px solid var(--teal-soft)
 }
 
 .integration-centre .integration-activity-row:last-child {
@@ -1465,10 +1400,10 @@
   flex: 0 0 34px;
   width: 34px;
   height: 34px;
-  border: 1px solid #e1ecd8;
+  border: 1px solid var(--teal-soft);
   border-radius: 10px;
-  background: #f2f7ec;
-  color: #4d7a3d
+  background: var(--teal-soft);
+  color: var(--teal-deep)
 }
 
 .integration-centre .integration-activity-row__body {
@@ -1478,19 +1413,19 @@
 }
 
 .integration-centre .integration-activity-row__body strong {
-  color: #23362a;
+  color: var(--teal-deep);
   font-size: 12px;
   text-transform: capitalize
 }
 
 .integration-centre .integration-activity-row__body span {
-  color: #52645a;
+  color: var(--muted);
   font-size: 10.5px;
   overflow-wrap: anywhere
 }
 
 .integration-centre .integration-activity-row__body small {
-  color: #87948b;
+  color: var(--faint);
   font-size: 9.5px;
   overflow-wrap: anywhere
 }
@@ -1505,7 +1440,7 @@
 
 .integration-centre .integration-error-text {
   display: block;
-  color: #b42318;
+  color: var(--status-danger);
   font-size: 11px;
   overflow-wrap: anywhere;
   max-width: 520px
@@ -1514,7 +1449,7 @@
 .integration-centre .integration-form label small {
   display: block;
   margin-top: 4px;
-  color: #7b8a80;
+  color: var(--faint);
   font-size: 10px;
   line-height: 1.45
 }
