@@ -1010,7 +1010,6 @@
   }
 }
 
-
 /* Integration Centre — focused enterprise workspace refresh */
 .integration-centre {
   --ic-ink: #15251e;
@@ -1442,7 +1441,6 @@
   }
 }
 
-
 /* Integration activity audit trail */
 .integration-centre .integration-activity-list {
   display: grid;
@@ -1496,7 +1494,6 @@
   font-size: 9.5px;
   overflow-wrap: anywhere
 }
-
 
 .integration-centre .integration-key-actions {
   display: flex;
