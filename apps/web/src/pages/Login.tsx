@@ -1,14 +1,15 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Button, Input, Alert, Card } from '@/components/ui';
+import { AuthShell } from '@/components/AuthShell';
+import { Button, Input, Alert } from '@/components/ui';
 import { APP_NAME } from '@sims/shared';
 
 export default function Login() {
   const navigate = useNavigate();
   const [error, setError] = useState('');
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = async (event: FormEvent) => {
+    event.preventDefault();
     try {
       // await signIn(email, password);
       navigate('/dashboard');
@@ -18,24 +19,19 @@ export default function Login() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 dark:bg-gray-900 p-4">
-      <Card className="w-full max-w-md p-6">
-        <h2 className="text-2xl font-bold mb-4 text-center">Sign in to {APP_NAME}</h2>
-        {error && <Alert tone="danger">{error}</Alert>}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <Input name="email" placeholder="Email" type="email" />
-          <Input name="password" placeholder="Password" type="password" />
-          <Button type="submit" variant="primary" className="w-full">
-            Sign In
-          </Button>
-        </form>
-        <p className="mt-4 text-center text-sm">
-          Don’t have an account?{' '}
-          <Link to="/signup" className="text-primary hover:underline">
-            Create one
-          </Link>
-        </p>
-      </Card>
-    </div>
+    <AuthShell title={`Sign in to ${APP_NAME}`} subtitle="Continue to your internship workspace.">
+      {error ? <Alert tone="danger">{error}</Alert> : null}
+      <form onSubmit={handleSubmit} className="login-form">
+        <Input name="email" placeholder="Email" type="email" autoComplete="email" required />
+        <Input name="password" placeholder="Password" type="password" autoComplete="current-password" required />
+        <Button type="submit" variant="primary" className="login-submit">
+          Sign in
+        </Button>
+      </form>
+      <p className="login-footer">
+        Don’t have an account?{' '}
+        <Link to="/signup">Create one</Link>
+      </p>
+    </AuthShell>
   );
 }
