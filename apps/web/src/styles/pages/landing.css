@@ -3,29 +3,16 @@
  * Direction: deep teal and sunflower, rounded and friendly, a "placement file"
  * motif (tabbed record card, folder-coloured role panels). Edit the tokens to retheme. */
 
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap");
-
 .lp {
-  --teal-deep: #0a3d3a;
-  --teal: #11766c;
-  --teal-soft: #d7ebe6;
-  --sun: #f5b82e;
-  --sun-deep: #dd9f12;
-  --sky: #2f5fd0;
-  --ink: #12282a;
-  --muted: #4f6668;
-  --line: #cfe0db;
-  --bg: #f2f7f5;
-  --paper: #ffffff;
-  --ok: #17703f;
-  --ok-bg: #dcf2e5;
-  --wait: #8a5200;
-  --wait-bg: #fdecc4;
-  --info: #2349a8;
-  --info-bg: #dfe8fb;
+  --ok: var(--status-ok);
+  --ok-bg: var(--status-ok-bg);
+  --wait: var(--status-wait);
+  --wait-bg: var(--status-wait-bg);
+  --info: var(--status-info);
+  --info-bg: var(--status-info-bg);
 
-  --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
-  --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: var(--font-display);
+  --body: var(--font-body);
 
   color: var(--ink);
   background: var(--bg);
@@ -100,7 +87,7 @@
 /* Header: shares the hero's teal so the two read as one block */
 .lp-header {
   background: var(--teal-deep);
-  color: #fff;
+  color: var(--paper);
 }
 
 .lp-header .lp-wrap {
@@ -133,7 +120,7 @@
   align-items: center;
   gap: 32px;
   font-size: .95rem;
-  color: #b8d6d1;
+  color: var(--on-dark);
 }
 
 .lp-nav-links {
@@ -142,7 +129,7 @@
 }
 
 .lp-nav a:hover {
-  color: #fff;
+  color: var(--paper);
 }
 
 .lp-nav .lp-btn,
@@ -152,18 +139,18 @@
 
 .lp-nav .lp-btn-quiet {
   border-color: #5f918b;
-  color: #fff;
+  color: var(--paper);
 }
 
 .lp-nav .lp-btn-quiet:hover {
   background: rgba(255, 255, 255, .1);
-  color: #fff;
+  color: var(--paper);
 }
 
 /* Hero */
 .lp-hero {
   background: var(--teal-deep);
-  color: #fff;
+  color: var(--paper);
   padding: 56px 0 120px;
   border-radius: 0 0 48px 48px;
 }
@@ -189,7 +176,7 @@
 .lp-hero-lead {
   margin: 26px 0 0;
   max-width: 30em;
-  color: #c3dcd7;
+  color: var(--on-dark);
   font-size: 1.15rem;
 }
 
@@ -202,7 +189,7 @@
 
 .lp-hero .lp-btn-quiet {
   border-color: #5f918b;
-  color: #fff;
+  color: var(--paper);
 }
 
 .lp-hero .lp-btn-quiet:hover {
@@ -212,7 +199,7 @@
 .lp-hero-note {
   margin: 20px 0 0;
   font-size: .9rem;
-  color: #8fb5af;
+  color: var(--on-dark-faint);
 }
 
 /* Placement record: a file card with a tab */
@@ -222,7 +209,7 @@
   background: var(--paper);
   color: var(--ink);
   border-radius: 6px 20px 20px 20px;
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .45);
+  box-shadow: var(--shadow-floating);
   transform: rotate(1.4deg);
   animation: lp-settle .7s cubic-bezier(.2, .8, .2, 1) both;
 }
@@ -247,7 +234,7 @@
   background: var(--sun);
   border-radius: 0 20px 0 0;
   font-size: .85rem;
-  color: #4b3a08;
+  color: var(--teal-deep);
 }
 
 .lp-record-head strong {
@@ -364,7 +351,7 @@
 }
 
 .lp-role:nth-child(3) {
-  border-top-color: var(--sky);
+  border-top-color: var(--teal-deep);
   margin-top: 56px;
 }
 
@@ -597,17 +584,17 @@
 
 .lp-cta p {
   margin: 12px 0 0;
-  color: #4b3a08;
+  color: var(--teal-deep);
   font-size: 1.05rem;
 }
 
 .lp-cta .lp-btn-primary {
   background: var(--teal-deep);
-  color: #fff;
+  color: var(--paper);
 }
 
 .lp-cta .lp-btn-primary:hover {
-  background: #0f524e;
+  background: var(--teal);
 }
 
 /* Footer */
@@ -615,7 +602,7 @@
   padding: 32px 0;
   background: var(--teal-deep);
   font-size: .9rem;
-  color: #8fb5af;
+  color: var(--on-dark-faint);
 }
 
 .lp-footer .lp-wrap {
@@ -631,7 +618,7 @@
 }
 
 .lp-footer a:hover {
-  color: #fff;
+  color: var(--paper);
 }
 
 /* The one entrance: the record card settles into place on load */
@@ -719,3 +706,11 @@
     animation: none;
   }
 }
+
+
+/* The testimonial cards share the same rhythm as the role cards. */
+.lp-testimonials .lp-role:nth-child(2),
+.lp-testimonials .lp-role:nth-child(3) { margin-top: 0; }
+.lp-stars { display: flex; gap: 4px; margin-bottom: 16px; color: var(--status-wait); }
+.lp-testimonials .lp-role h3 { margin-top: 20px; }
+.lp-testimonials .lp-role p:last-child { margin-bottom: 0; }
