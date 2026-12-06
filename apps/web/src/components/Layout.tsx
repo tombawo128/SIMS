@@ -43,6 +43,7 @@ const iconMap: Record<NavIcon, LucideIcon> = {
   user: UserRound,
   school: GraduationCap,
   settings: Settings,
+  bell: Bell,
 };
 
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
