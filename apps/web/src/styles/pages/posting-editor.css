@@ -96,8 +96,8 @@
 /* space-y-6 lg:col-span-2 */
 :where(.posting-editor-space-y-6-1 > :not(:last-child)) {
 
-  margin-block-start: calc(1.5rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: 1.5rem;
 }
 
 @media (width >=64rem) {
@@ -109,8 +109,8 @@
 /* space-y-4 px-5 py-5 */
 :where(.posting-editor-space-y-4-1 > :not(:last-child)) {
 
-  margin-block-start: calc(1rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: 1rem;
 }
 
 .posting-editor-space-y-4-1 {
@@ -220,8 +220,8 @@
 /* space-y-6 */
 :where(.posting-editor-space-y-6-2 > :not(:last-child)) {
 
-  margin-block-start: calc(1.5rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: 1.5rem;
 }
 
 /* mb-1.5 text-sm font-medium text-slate-700 */
@@ -246,8 +246,8 @@
 /* space-y-2 rounded-xl border border-slate-200 p-3 */
 :where(.posting-editor-space-y-2-1 > :not(:last-child)) {
 
-  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
-  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-block-start: 0;
+  margin-block-end: 0.5rem;
 }
 
 .posting-editor-space-y-2-1 {
