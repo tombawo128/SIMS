@@ -1,7 +1,23 @@
-/* Signup page. Plain CSS, edit these rules directly. */
+/* Signup page, restyled to match the new landing page (deep teal + sunflower).
+ * Plain CSS, same class names as before. It no longer depends on Tailwind
+ * variables, so it works on its own. Edit the tokens below to retheme. */
+
+:root {
+  --su-teal-deep: #0a3d3a;
+  --su-teal: #11766c;
+  --su-teal-soft: #d7ebe6;
+  --su-sun: #f5b82e;
+  --su-ink: #12282a;
+  --su-muted: #4f6668;
+  --su-line: #cfe0db;
+  --su-bg: #f2f7f5;
+  --su-wait: #8a5200;
+  --su-wait-bg: #fdf3d6;
+  --su-gap: 4px;
+}
 
 .signup-mt-5-1 {
-  margin-top: calc(var(--spacing) * 5);
+  margin-top: calc(var(--su-gap) * 6);
   display: block;
 }
 
@@ -11,15 +27,15 @@
 
 .signup-space-y-4-1 {
   display: grid;
-  gap: calc(var(--spacing) * 4);
+  gap: calc(var(--su-gap) * 5);
 }
 
 .signup-grid-1 {
   display: grid;
-  gap: calc(var(--spacing) * 4);
+  gap: calc(var(--su-gap) * 5);
 }
 
-@media (width >=40rem) {
+@media (min-width: 40rem) {
   .signup-grid-1 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -31,107 +47,138 @@
 
 .signup-flex-1 {
   display: flex;
-  height: calc(var(--spacing) * 10);
+  height: 44px;
   align-items: center;
-  gap: calc(var(--spacing) * 2);
-  font-size: var(--text-sm);
-  line-height: var(--text-sm--line-height);
-  color: var(--color-slate-500);
+  gap: 10px;
+  font-size: .92rem;
+  line-height: 1.4;
+  color: var(--su-muted);
 }
 
 .signup-h-4-1 {
-  height: calc(var(--spacing) * 4);
-  width: calc(var(--spacing) * 4);
+  height: 18px;
+  width: 18px;
+  accent-color: var(--su-teal);
 }
 
 .signup-text-xs-1 {
-  font-size: var(--text-xs);
-  line-height: var(--leading-relaxed);
-  color: var(--color-slate-500);
+  font-size: .8rem;
+  line-height: 1.65;
+  color: var(--su-muted);
 }
 
 .signup-text-center-1 {
-  padding-top: calc(var(--spacing) * 4);
-  border-top: 1px solid var(--color-slate-200);
+  padding-top: 20px;
+  border-top: 2px dashed var(--su-line);
   text-align: center;
-  font-size: var(--text-sm);
-  line-height: var(--text-sm--line-height);
-  color: var(--color-slate-600);
+  font-size: .92rem;
+  line-height: 1.5;
+  color: var(--su-muted);
 }
 
 .signup-font-medium-1 {
-  font-weight: var(--font-weight-medium);
-  color: var(--color-indigo-600);
+  font-weight: 600;
+  color: var(--su-teal);
+  text-decoration: underline;
+  text-decoration-color: var(--su-sun);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 @media (hover: hover) {
   .signup-font-medium-1:hover {
-    color: var(--color-indigo-700);
-    text-decoration: underline;
+    color: var(--su-teal-deep);
+    text-decoration-color: var(--su-teal-deep);
   }
 }
 
-/* Student / Administrator switch: two plain tabs */
+.signup-font-medium-1:focus-visible {
+  outline: 3px solid var(--su-sun);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Student / Administrator switch: a pill track with a raised active segment */
 .signup-mode {
   display: flex;
-  gap: calc(var(--spacing) * 6);
-  margin-bottom: calc(var(--spacing) * 5);
-  border-bottom: 1px solid var(--color-slate-200);
+  gap: 4px;
+  margin-bottom: 24px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--su-teal-soft);
 }
 
 .signup-mode__btn {
-  margin-bottom: -1px;
-  padding: calc(var(--spacing) * 2) 0;
-  border-bottom: 2px solid transparent;
-  font-size: var(--text-sm);
-  line-height: var(--text-sm--line-height);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-slate-500);
+  flex: 1;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-family: inherit;
+  font-size: .92rem;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--su-muted);
   cursor: pointer;
-  transition: color 150ms ease, border-color 150ms ease;
+  transition: color 150ms ease, background-color 150ms ease;
 }
 
 @media (hover: hover) {
   .signup-mode__btn:hover {
-    color: var(--color-slate-900);
+    color: var(--su-teal-deep);
   }
 }
 
 .signup-mode__btn:focus-visible {
-  outline: 2px solid var(--color-indigo-500);
+  outline: 3px solid var(--su-sun);
   outline-offset: 2px;
 }
 
 .signup-mode__btn--active,
 .signup-mode__btn--active:hover {
-  border-bottom-color: var(--color-indigo-600);
-  color: var(--color-slate-900);
+  background: var(--su-teal-deep);
+  color: #fff;
 }
 
-/* Plain notes: administrator explainer and student approval notice */
+/* Notes: administrator explainer (neutral, sunflower edge) and approval notice (amber) */
 .signup-admin-note,
 .signup-approval {
-  padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
-  border: 1px solid var(--color-slate-200);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-slate-50);
+  padding: 14px 18px;
+  border-radius: 14px;
+}
+
+.signup-admin-note {
+  background: var(--su-bg);
+  border-left: 5px solid var(--su-sun);
+}
+
+.signup-approval {
+  background: var(--su-wait-bg);
+  border-left: 5px solid var(--su-wait);
 }
 
 .signup-admin-note__title {
-  font-size: var(--text-sm);
-  line-height: var(--text-sm--line-height);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-slate-900);
+  font-size: .95rem;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--su-teal-deep);
 }
 
 .signup-admin-note__body,
 .signup-approval__text {
-  margin-top: calc(var(--spacing) * 0.5);
-  font-size: var(--text-xs);
-  line-height: var(--leading-relaxed);
-  color: var(--color-slate-600);
+  margin-top: 4px;
+  font-size: .84rem;
+  line-height: 1.65;
+  color: var(--su-muted);
 }
 
 .signup-approval__text {
   margin-top: 0;
+  color: var(--su-wait);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signup-mode__btn {
+    transition: none;
+  }
 }
