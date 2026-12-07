@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
+  Archive,
   Bell,
   Briefcase,
   Building2,
@@ -13,7 +14,6 @@ import {
   Menu,
   UserRound,
   Users,
-  Archive,
   UsersRound,
   X,
   ChevronRight,
@@ -24,8 +24,6 @@ import { useAuth } from '@/context/AuthContext';
 import { Avatar, useToast } from '@/components/ui';
 import { cn } from '@/lib/utils';
 
-
-// Simple icon map
 const iconMap: Record<NavIcon, LucideIcon> = {
   dashboard: LayoutDashboard,
   briefcase: Briefcase,
@@ -39,52 +37,60 @@ const iconMap: Record<NavIcon, LucideIcon> = {
   settings: Settings,
 };
 
-function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
-  const { profile, signout } = useAuth();
-  if (!profile) return null;
+const ADMIN_GROUPS: { title: string; paths: string[] }[] = [
+  { title: 'Overview', paths: ['/dashboard'] },
+  { title: 'Directory', paths: ['/users', '/tenants'] },
+  { title: 'Communication', paths: ['/admin/broadcasts'] },
+  { title: 'Monitoring', paths: ['/admin/activity-logs', '/admin/system-alerts'] },
+  { title: 'Administration', paths: ['/admin/management', '/admin/analytics', '/recycle-bin'] },
+  { title: 'Account', paths: ['/profile', '/settings'] },
+];
 
-  const tenant = profile.university?.name ?? profile.company?.name ?? 'Platform administration';
-  const renderNavItem = (item: NavItem) => {
-    const Icon = iconMap[item.icon];
-    return (
-      <NavLink
-        key={item.to}
-        to={item.to}
-        end={item.to === '/dashboard'}
-        onClick={onNavigate}
-        className={({ isActive }) => cn('nav-link', isActive ? 'nav-link--active' : 'nav-link--inactive')}
-      >
-        <Icon className="nav-link__icon" />
-        <span>{item.label}</span>
-      </NavLink>
-    );
-  };
-
-  const adminGroups: { label: string; paths: string[] }[] = [
-    { label: 'Overview', paths: ['/dashboard'] },
-    { label: 'Directory', paths: ['/users', '/tenants'] },
-    { label: 'Communication', paths: ['/admin/broadcasts'] },
-    { label: 'Monitoring', paths: ['/admin/activity-logs', '/admin/system-alerts'] },
-    { label: 'Administration', paths: ['/admin/management', '/admin/analytics', '/recycle-bin'] },
-    { label: 'Your account', paths: ['/profile', '/settings'] },
-  ];
-
+function SidebarLink({ item, onNavigate }: { item: NavItem; onNavigate?: () => void }) {
+  const Icon = iconMap[item.icon];
   return (
-    <div className="sidebar">
-      <div className="sidebar__tenant">
-        <p className="sidebar__tenant-name">{tenant}</p>
-        <p className="sidebar__tenant-role">{ROLE_LABELS[profile.role]}</p>
+    <NavLink
+      to={item.to}
+      end={item.to === '/dashboard' || item.to === '/recycle-bin'}
+      onClick={onNavigate}
+      className={({ isActive }) => cn('nav-link', isActive ? 'nav-link--active' : 'nav-link--inactive')}
+    >
+      <Icon className="nav-link__icon" aria-hidden="true" />
+      <span>{item.label}</span>
+    </NavLink>
+  );
+}
+
+function AdminSidebar({ onNavigate, profile, signout }: {
+  onNavigate?: () => void;
+  profile: NonNullable<ReturnType<typeof useAuth>['profile']>;
+  signout: ReturnType<typeof useAuth>['signout'];
+}) {
+  const navigation = NAV_BY_ROLE.platform_admin;
+  return (
+    <div className="admin-sidebar">
+      <Link to="/dashboard" className="admin-sidebar__brand" onClick={onNavigate} aria-label="SIMS platform home">
+        <span className="admin-sidebar__brand-mark">S</span>
+        <span className="admin-sidebar__brand-copy">
+          <strong>SIMS</strong>
+          <small>Internship management</small>
+        </span>
+      </Link>
+
+      <div className="admin-sidebar__workspace">
+        <span className="admin-sidebar__workspace-label">WORKSPACE</span>
+        <strong>Platform administration</strong>
+        <span>{ROLE_LABELS[profile.role]}</span>
       </div>
-      <nav className={cn('sidebar__nav', profile.role === 'platform_admin' && 'sidebar__nav--grouped')} aria-label="Workspace navigation">
-        {profile.role === 'platform_admin' ? (
-          adminGroups.map((group) => {
-            const items = NAV_BY_ROLE[profile.role].filter((item) => group.paths.includes(item.to));
-            const groupItems = items;
-            if (!groupItems.length) return null;
-            return (
-              <div className="sidebar__nav-group" key={group.label}>
-                <p className="sidebar__nav-heading">{group.label}</p>
-                {groupItems.map(renderNavItem)}
+
+      <nav className="admin-sidebar__navigation" aria-label="Platform administration">
+        {ADMIN_GROUPS.map((group) => {
+          const items = navigation.filter((item) => group.paths.includes(item.to));
+          return (
+            <section className="admin-sidebar__group" key={group.title} aria-label={group.title}>
+              <h2 className="admin-sidebar__group-title">{group.title}</h2>
+              <div className="admin-sidebar__group-links">
+                {items.map((item) => <SidebarLink key={item.to} item={item} onNavigate={onNavigate} />)}
                 {group.paths.includes('/recycle-bin') && (
                   <NavLink
                     to="/recycle-bin"
@@ -92,16 +98,49 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
                     onClick={onNavigate}
                     className={({ isActive }) => cn('nav-link', isActive ? 'nav-link--active' : 'nav-link--inactive')}
                   >
-                    <Archive className="nav-link__icon" />
+                    <Archive className="nav-link__icon" aria-hidden="true" />
                     <span>Recycle Bin</span>
                   </NavLink>
                 )}
               </div>
-            );
-          })
-        ) : (
-          NAV_BY_ROLE[profile.role].map(renderNavItem)
-        )}
+            </section>
+          );
+        })}
+      </nav>
+
+      <div className="admin-sidebar__footer">
+        <div className="admin-sidebar__user">
+          <Avatar name={profile.full_name} className="avatar--sidebar" />
+          <div className="admin-sidebar__user-copy">
+            <strong>{profile.full_name}</strong>
+            <span>{profile.email}</span>
+          </div>
+          <button type="button" onClick={() => void signout()} className="admin-sidebar__signout" aria-label="Sign out" title="Sign out">
+            <LogOut size={17} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
+  const { profile, signout } = useAuth();
+  if (!profile) return null;
+
+  if (profile.role === 'platform_admin') {
+    return <AdminSidebar profile={profile} signout={signout} onNavigate={onNavigate} />;
+  }
+
+  const tenant = profile.university?.name ?? profile.company?.name ?? 'SIMS workspace';
+  return (
+    <div className="sidebar">
+      <div className="sidebar__tenant">
+        <p className="sidebar__tenant-name">{tenant}</p>
+        <p className="sidebar__tenant-role">{ROLE_LABELS[profile.role]}</p>
+      </div>
+      <nav className="sidebar__nav" aria-label="Workspace navigation">
+        {NAV_BY_ROLE[profile.role].map((item) => <SidebarLink key={item.to} item={item} onNavigate={onNavigate} />)}
       </nav>
       <div className="sidebar__footer">
         <div className="sidebar__user">
@@ -118,10 +157,9 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     </div>
   );
 }
-// Simplified notification bell component – placeholder implementation
+
 function NotificationBell() {
   const { toast } = useToast();
-  const unread = 0; // placeholder: real count logic omitted for brevity
   return (
     <div className="bell">
       <button
@@ -133,7 +171,6 @@ function NotificationBell() {
         onClick={() => toast({ title: 'Info', description: 'Notifications not implemented yet.' })}
       >
         <Bell className="icon" />
-        {unread ? <span className="bell__badge">{unread}</span> : null}
       </button>
     </div>
   );
@@ -145,6 +182,7 @@ export function Layout() {
   const location = useLocation();
 
   if (!profile) return null;
+  const isPlatformAdmin = profile.role === 'platform_admin';
 
   const routeLabels: Record<string, string> = {
     '/dashboard': 'Overview',
@@ -161,9 +199,9 @@ export function Layout() {
     '/recycle-bin': 'Recycle bin',
     '/admin/analytics': 'Platform analytics',
     '/admin/management': 'Administration',
-    '/admin/broadcasts': 'Broadcasts',
+    '/admin/broadcasts': 'System-wide announcements',
     '/admin/activity-logs': 'Activity logs',
-    '/admin/system-alerts': 'System alerts',
+    '/admin/system-alerts': 'Internal system alerts',
     '/manage/postings': 'Manage opportunities',
   };
   const currentLabel =
@@ -175,13 +213,13 @@ export function Layout() {
 
   return (
     <div className="app-shell workspace-shell">
-      <aside className="app-sidebar workspace-sidebar" aria-label="Primary navigation">
+      <aside className={cn('app-sidebar', 'workspace-sidebar', isPlatformAdmin && 'workspace-sidebar--admin')} aria-label="Primary navigation">
         <SidebarContent />
       </aside>
       {mobileOpen && (
         <div className="mobile-nav">
           <button type="button" className="mobile-nav__backdrop" onClick={() => setMobileOpen(false)} aria-label="Close navigation" />
-          <aside className="mobile-nav__panel" aria-label="Mobile navigation">
+          <aside className={cn('mobile-nav__panel', isPlatformAdmin && 'mobile-nav__panel--admin')} aria-label="Mobile navigation">
             <button type="button" onClick={() => setMobileOpen(false)} className="mobile-nav__close" aria-label="Close navigation">
               <X className="icon-lg" />
             </button>
@@ -189,14 +227,14 @@ export function Layout() {
           </aside>
         </div>
       )}
-      <div className="app-content workspace-content">
+      <div className={cn('app-content', 'workspace-content', isPlatformAdmin && 'workspace-content--admin')}>
         <header className="app-header workspace-topbar">
           <div className="workspace-topbar__left">
             <button type="button" onClick={() => setMobileOpen(true)} className="app-header__menu" aria-label="Open navigation">
               <Menu className="icon" />
             </button>
             <div className="layout-fill">
-              <p className="app-header__tenant">{profile.university?.name ?? profile.company?.name ?? 'Platform'}</p>
+              <p className="app-header__tenant">{profile.university?.name ?? profile.company?.name ?? 'SIMS Platform'}</p>
             </div>
             <div className="workspace-breadcrumb">
               <span className="workspace-breadcrumb__role">{ROLE_LABELS[profile.role]}</span>
@@ -214,9 +252,7 @@ export function Layout() {
           </div>
         </header>
         <main className="app-main workspace-main">
-          <div className="workspace-main__inner">
-            <Outlet />
-          </div>
+          <div className="workspace-main__inner"><Outlet /></div>
         </main>
         <footer className="workspace-footer">
           <span>{APP_NAME}</span>
