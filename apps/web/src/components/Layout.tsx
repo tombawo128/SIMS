@@ -17,10 +17,6 @@ import {
   UsersRound,
   X,
   ChevronRight,
-  Database,
-  LifeBuoy,
-  LockKeyhole,
-  Webhook,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { APP_NAME, NAV_BY_ROLE, ROLE_LABELS, type NavIcon } from '@sims/shared';
@@ -69,23 +65,13 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
           );
         })}
         {profile.role === 'platform_admin' && (
-          <>
-            <NavLink to="/admin/compliance" onClick={onNavigate} className={({ isActive }) => cn('nav-link', isActive ? 'nav-link--active' : 'nav-link--inactive')}>
-              <Database className="nav-link__icon" /> Compliance &amp; data
-            </NavLink>
-            <NavLink to="/admin/support" onClick={onNavigate} className={({ isActive }) => cn('nav-link', isActive ? 'nav-link--active' : 'nav-link--inactive')}>
-              <LifeBuoy className="nav-link__icon" /> Support &amp; moderation
-            </NavLink>
-            <NavLink to="/admin/security" onClick={onNavigate} className={({ isActive }) => cn('nav-link', isActive ? 'nav-link--active' : 'nav-link--inactive')}>
-              <LockKeyhole className="nav-link__icon" /> Security &amp; authentication
-            </NavLink>
-            <NavLink to="/admin/integrations" onClick={onNavigate} className={({ isActive }) => cn('nav-link', isActive ? 'nav-link--active' : 'nav-link--inactive')}>
-              <Webhook className="nav-link__icon" /> Integration Centre
-            </NavLink>
-            <NavLink to="/recycle-bin" onClick={onNavigate} className={({ isActive }) => cn('nav-link', isActive ? 'nav-link--active' : 'nav-link--inactive')}>
-              <Archive className="nav-link__icon" /> Recycle Bin
-            </NavLink>
-          </>
+          <NavLink
+            to="/recycle-bin"
+            onClick={onNavigate}
+            className={({ isActive }) => cn('nav-link', isActive ? 'nav-link--active' : 'nav-link--inactive')}
+          >
+            <Archive className="nav-link__icon" /> Recycle Bin
+          </NavLink>
         )}
       </nav>
       <div className="sidebar__footer">
