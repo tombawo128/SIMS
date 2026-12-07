@@ -174,32 +174,22 @@
 }
 .sidebar__nav { padding-bottom: 16px; }
 
-/* ---------- Admin sidebar section labels ---------- */
-.nav-link { position: relative; }
-.nav-link[href="/users"],
-.nav-link[href="/admin/broadcasts"],
-.nav-link[href="/admin/activity-logs"],
-.nav-link[href="/admin/management"],
-.nav-link[href="/profile"] { margin-top: 36px; }
-
-.nav-link[href="/users"]::after,
-.nav-link[href="/admin/broadcasts"]::after,
-.nav-link[href="/admin/activity-logs"]::after,
-.nav-link[href="/admin/management"]::after,
-.nav-link[href="/profile"]::after {
-  position: absolute;
-  top: -27px;
-  left: 16px;
+/* ---------- Platform admin navigation groups ---------- */
+.sidebar__nav--grouped { gap: 16px; padding-top: 4px; }
+.sidebar__nav-group { display: flex; flex-direction: column; gap: 5px; }
+.sidebar__nav-heading {
+  margin: 0;
+  padding: 8px 16px 3px;
   color: var(--sims-on-dark-faint);
-  font-size: .76rem;
-  font-weight: 600;
-  pointer-events: none;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1.3;
+  text-transform: uppercase;
 }
-.nav-link[href="/users"]::after { content: "Directory"; }
-.nav-link[href="/admin/broadcasts"]::after { content: "Communication"; }
-.nav-link[href="/admin/activity-logs"]::after { content: "Monitoring"; }
-.nav-link[href="/admin/management"]::after { content: "Administration"; }
-.nav-link[href="/profile"]::after { content: "Your account"; }
+.sidebar__nav-group + .sidebar__nav-group { padding-top: 2px; }
+.sidebar__nav .nav-link { margin-top: 0; }
+.sidebar__nav .nav-link::after { content: none; }
 
 /* Sidebar tenant card: keep the long platform label tidy */
 .sidebar__tenant-name { font-family: var(--sims-font-display); font-size: .95rem; }
