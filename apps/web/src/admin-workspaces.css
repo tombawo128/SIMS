@@ -1,0 +1,258 @@
+/* Platform-admin workspaces: page heroes, summary figures, tables, alerts, broadcasts,
+ * analytics, governance modules and the recycle bin. Replaces admin-workspaces.css.
+ * Also defines the .page-hero family that used to live in the legacy overhaul file. */
+
+/* ---------- Page frames ---------- */
+.admin-workspace-page, .admin-recycle-page, .admin-module-page, .admin-console,
+.users-page, .tenants-page, .notifications-page, .profile-page {
+  display: grid; 
+  align-content: start; 
+  gap: 24px; 
+  min-width: 0;
+}
+.admin-workspace-loading, .admin-console__loading { display: grid; min-height: 190px; place-items: center; }
+
+/* ---------- Heroes: one dark band per page ---------- */
+.page-hero, .admin-workspace-hero, .admin-module-hero, .admin-page-hero {
+  display: flex; align-items: center; justify-content: space-between; gap: 28px; margin: 0; padding: 32px 36px;
+  border-radius: 6px 32px 32px 32px; background: var(--sims-teal-deep); color: #fff;
+}
+.page-hero > div:first-child, .admin-workspace-hero > div:first-child { min-width: 0; }
+.page-hero__eyebrow { display: block; margin-bottom: 10px; color: var(--sims-sun); font-size: .88rem; font-weight: 600; letter-spacing: 0; text-transform: lowercase; }
+.page-hero__eyebrow::first-letter { text-transform: uppercase; }
+/* The governance pages open with the acronym "SIMS", so their label keeps its written case. */
+.admin-module-hero .page-hero__eyebrow { font-size: .8rem; text-transform: none; letter-spacing: .04em; }
+.admin-module-hero .page-hero__eyebrow::first-letter { text-transform: none; }
+.page-hero h1 { margin: 0; color: #fff; font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.08; text-wrap: balance; }
+.page-hero p { max-width: 42rem; margin: 12px 0 0; color: var(--sims-on-dark); font-size: .98rem; line-height: 1.65; }
+.page-hero__aside { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 4px; padding-left: 28px; border-left: 2px dashed rgba(255,255,255,.22); text-align: right; }
+.page-hero__aside strong { color: var(--sims-sun); font-family: var(--sims-font-display); font-size: 2.6rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.page-hero__aside > span { color: #fff; font-size: .9rem; font-weight: 600; }
+.page-hero__aside small { color: var(--sims-on-dark-faint); font-size: .8rem; }
+.page-hero__aside .btn { margin-top: 10px; }
+.page-hero .btn--secondary { border-color: var(--sims-on-dark-faint); color: #fff; }
+.page-hero .btn--secondary:hover:not(:disabled) { background: rgba(255,255,255,.12); }
+.admin-workspace-hero__icon, .admin-module-hero__icon { display: grid; width: 60px; height: 60px; flex: none; place-items: center; border-radius: 18px 18px 18px 5px; background: rgba(255,255,255,.1); color: var(--sims-sun); }
+
+/* Profile hero: identity on the left, role on the right */
+.profile-hero__identity { display: flex; min-width: 0; align-items: center; gap: 20px; }
+.profile-hero .avatar { width: 68px; height: 68px; background: var(--sims-sun); color: var(--sims-teal-deep); font-size: 1.35rem; }
+.profile-hero__identity h1 { overflow-wrap: anywhere; }
+.profile-hero__meta { display: grid; justify-items: end; gap: 8px; flex: none; color: var(--sims-on-dark); font-size: .86rem; }
+.profile-hero .badge { background: rgba(255,255,255,.14); color: #fff; }
+
+/* ---------- Toolbars ---------- */
+.admin-workspace-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.admin-workspace-toolbar > div:first-child { display: grid; gap: 2px; }
+.admin-workspace-toolbar strong { color: var(--sims-ink); font-family: var(--sims-font-display); font-size: 1.15rem; font-weight: 700; letter-spacing: -.02em; }
+.admin-workspace-toolbar span { color: var(--sims-muted); font-size: .86rem; }
+.admin-workspace-toolbar__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.admin-workspace-kicker { color: var(--sims-muted); font-size: .8rem; font-weight: 600; }
+
+/* ---------- Summary figures: one panel, dashed dividers ---------- */
+.admin-workspace-metrics { --cols: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); overflow: hidden; border: 1px solid var(--sims-line); border-radius: var(--radius-file); background: var(--sims-paper); }
+.admin-workspace-metrics:has(> :nth-child(4)) { --cols: 4; }
+.admin-workspace-metrics .stat-card { border: 0; border-radius: 0; background: transparent; }
+.admin-workspace-metrics .stat-card:not(:first-child) { border-left: 2px dashed var(--sims-line); }
+
+/* ---------- Main table panel (carries the sunflower file tab) ---------- */
+.admin-workspace-table-card, .users-panel, .notifications-page .notifications-overflow-hidden-1 { position: relative; margin-top: 16px; overflow: visible; box-shadow: var(--shadow-floating); }
+.admin-workspace-table-card::before, .users-panel::before, .notifications-page .notifications-overflow-hidden-1::before {
+  content: ""; position: absolute; left: -1px; top: -17px; width: 34%; height: 17px; border-radius: 12px 12px 0 0; background: var(--sims-sun);
+}
+.admin-workspace-table-toolbar { display: flex; align-items: center; gap: 12px; padding: 20px 24px; border-bottom: 2px dashed var(--sims-line); }
+.admin-workspace-table-toolbar > .input:first-child { flex: 1; min-width: 160px; }
+.admin-workspace-table-toolbar > .select { width: min(220px, 30%); }
+.admin-workspace-table-foot { padding: 14px 24px; border-top: 2px dashed var(--sims-line); border-radius: 0 0 24px 24px; color: var(--sims-muted); font-size: .82rem; }
+.admin-workspace-page .table { min-width: 640px; }
+.admin-workspace-page .table-wrap { max-height: 70vh; overflow: auto; }
+.admin-log-action { display: inline-block; padding: 4px 12px; border-radius: var(--radius-pill); background: var(--sims-teal-soft); color: var(--sims-teal-deep); font-size: .82rem; font-weight: 600; }
+.admin-log-action::first-letter { text-transform: uppercase; }
+
+/* ---------- Broadcasts ---------- */
+.admin-broadcast-list { display: grid; gap: 16px; }
+.admin-broadcast-card { padding: 24px 26px; }
+.admin-broadcast-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.admin-broadcast-card h2 { margin-top: 6px; font-size: 1.25rem; font-weight: 800; letter-spacing: -.025em; }
+.admin-broadcast-card > p { margin: 14px 0 18px; color: var(--sims-ink); font-size: .95rem; line-height: 1.7; white-space: pre-wrap; }
+.admin-broadcast-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-top: 16px; border-top: 2px dashed var(--sims-line); color: var(--sims-muted); font-size: .84rem; }
+.admin-broadcast-card__meta span { display: inline-flex; align-items: center; gap: 6px; }
+.admin-workspace-form { display: grid; gap: 18px; }
+.admin-workspace-textarea { display: block; width: 100%; min-height: 130px; padding: 14px 16px; border: 2px solid transparent; border-radius: var(--radius-input); background: var(--sims-bg); color: var(--sims-ink); font: inherit; font-size: .95rem; line-height: 1.6; resize: vertical; }
+.admin-workspace-textarea:hover { border-color: var(--sims-line); }
+.admin-workspace-textarea:focus { outline: none; border-color: var(--sims-teal); background: var(--sims-paper); box-shadow: 0 0 0 4px rgba(17,118,108,.16); }
+.admin-workspace-help { color: var(--sims-muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+
+/* ---------- System alerts: severity edge, resolved items fade ---------- */
+.admin-alert-list { display: grid; gap: 14px; }
+.admin-alert-card { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 18px; padding: 20px 24px; border-left: 5px solid var(--sims-teal); }
+.admin-alert-card--warning { border-left-color: var(--sims-status-wait); }
+.admin-alert-card--critical { border-left-color: var(--sims-status-danger); }
+.admin-alert-card:has(.admin-alert-resolved) { border-left-color: var(--sims-line); opacity: .75; }
+.admin-alert-card__icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 16px 16px 16px 4px; background: var(--sims-teal-soft); color: var(--sims-teal-deep); }
+.admin-alert-card--warning .admin-alert-card__icon { background: var(--sims-status-wait-bg); color: var(--sims-status-wait); }
+.admin-alert-card--critical .admin-alert-card__icon { background: var(--sims-status-danger-bg); color: var(--sims-status-danger); }
+.admin-alert-card__body { min-width: 0; }
+.admin-alert-card__heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.admin-alert-card__heading > div { display: flex; align-items: center; gap: 10px; }
+.admin-alert-card__heading > div > span, .admin-alert-card__heading time { color: var(--sims-muted); font-size: .8rem; }
+.admin-alert-card h2 { margin: 10px 0 4px; font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; }
+.admin-alert-card p { margin: 0 0 14px; color: var(--sims-ink); font-size: .92rem; line-height: 1.65; white-space: pre-wrap; }
+.admin-alert-resolved { display: inline-flex; align-items: center; gap: 6px; color: var(--sims-status-ok); font-size: .84rem; font-weight: 600; }
+
+/* ---------- Analytics ---------- */
+.admin-workspace-analytics-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+.admin-workspace-analytics-grid > .card { overflow: hidden; }
+.admin-analytics-roles { display: grid; gap: 20px; padding: 22px 24px 26px; }
+.admin-analytics-role > div:first-child { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 8px; color: var(--sims-muted); font-size: .88rem; }
+.admin-analytics-role strong { color: var(--sims-ink); font-family: var(--sims-font-display); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.admin-analytics-track { height: 12px; overflow: hidden; border-radius: var(--radius-pill); background: var(--sims-teal-soft); }
+.admin-analytics-track span { display: block; min-width: 4px; height: 100%; border-radius: inherit; background: var(--sims-teal); }
+.admin-analytics-role:nth-child(2) .admin-analytics-track span { background: var(--sims-sun); }
+.admin-analytics-workflow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.admin-analytics-workflow > div { display: grid; gap: 4px; padding: 24px; }
+.admin-analytics-workflow > div:nth-child(odd) { border-right: 2px dashed var(--sims-line); }
+.admin-analytics-workflow > div:nth-child(n+3) { border-top: 2px dashed var(--sims-line); }
+.admin-analytics-workflow span { color: var(--sims-muted); font-size: .88rem; }
+.admin-analytics-workflow strong { color: var(--sims-ink); font-family: var(--sims-font-display); font-size: 2.2rem; font-weight: 800; letter-spacing: -.035em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.admin-workspace-footnote, .admin-module-footnote { max-width: 56rem; color: var(--sims-muted); font-size: .84rem; line-height: 1.65; }
+
+/* ---------- Governance modules (compliance, support, security) ---------- */
+.admin-module-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: hidden; border: 1px solid var(--sims-line); border-radius: var(--radius-file); background: var(--sims-paper); }
+.admin-module-summary article { display: flex; align-items: flex-start; gap: 16px; padding: 22px 24px; }
+.admin-module-summary article + article { border-left: 2px dashed var(--sims-line); }
+.admin-module-summary__icon { display: grid; width: 44px; height: 44px; flex: none; place-items: center; border-radius: 14px 14px 14px 4px; background: var(--sims-teal-soft); color: var(--sims-teal-deep); }
+.admin-module-summary small { display: block; color: var(--sims-muted); font-size: .84rem; font-weight: 600; }
+.admin-module-summary strong { display: block; margin: 2px 0; color: var(--sims-ink); font-family: var(--sims-font-display); font-size: 1.4rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+.admin-module-summary p { font-size: .84rem; line-height: 1.5; }
+
+.admin-module-health-list { display: grid; }
+.admin-module-health-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto auto; align-items: center; gap: 14px; padding: 14px 24px; border-bottom: 1px dashed var(--sims-line); }
+.admin-module-health-row:last-child { border-bottom: 0; }
+.admin-module-health-row strong { display: block; color: var(--sims-ink); font-size: .95rem; }
+.admin-module-health-row small { display: block; margin-top: 2px; color: var(--sims-muted); font-size: .82rem; }
+.admin-module-health-row b { min-width: 3.5rem; color: var(--sims-ink); font-family: var(--sims-font-display); font-size: 1.1rem; text-align: right; font-variant-numeric: tabular-nums; }
+.admin-module-health-dot { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 50%; }
+.admin-module-health-dot.is-ok { background: var(--sims-status-ok-bg); color: var(--sims-status-ok); }
+.admin-module-health-dot.is-error { background: var(--sims-status-danger-bg); color: var(--sims-status-danger); }
+.admin-module-status { padding: 4px 12px; border-radius: var(--radius-pill); font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.admin-module-status.is-ok { background: var(--sims-status-ok-bg); color: var(--sims-status-ok); }
+.admin-module-status.is-error { background: var(--sims-status-danger-bg); color: var(--sims-status-danger); }
+
+.admin-module-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.admin-module-grid > .card { overflow: hidden; }
+.admin-module-action-list { display: grid; }
+.admin-module-action { display: flex; align-items: center; gap: 16px; padding: 16px 24px; border-bottom: 1px dashed var(--sims-line); color: var(--sims-ink); text-decoration: none; transition: background-color var(--motion-fast); }
+.admin-module-action:last-child { border-bottom: 0; }
+.admin-module-action:hover { background: var(--sims-bg); color: var(--sims-ink); }
+.admin-module-action:focus-visible { outline-offset: -3px; }
+.admin-module-action > span { display: grid; width: 42px; height: 42px; flex: none; place-items: center; border-radius: 14px 14px 14px 4px; background: var(--sims-teal-soft); color: var(--sims-teal-deep); }
+.admin-module-action > div { min-width: 0; flex: 1; }
+.admin-module-action strong { display: block; font-size: .96rem; }
+.admin-module-action small { display: block; margin-top: 2px; color: var(--sims-muted); font-size: .84rem; line-height: 1.5; }
+.admin-module-action > svg { flex: none; color: var(--sims-teal); }
+
+.admin-module-audit-list { display: grid; }
+.admin-module-audit-list > div { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 24px; border-bottom: 1px dashed var(--sims-line); }
+.admin-module-audit-list > div:last-child { border-bottom: 0; }
+.admin-module-audit-list > div > span { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: var(--sims-teal-soft); color: var(--sims-teal-deep); }
+.admin-module-audit-list strong { display: block; font-size: .92rem; }
+.admin-module-audit-list strong::first-letter { text-transform: uppercase; }
+.admin-module-audit-list small, .admin-module-audit-list time { color: var(--sims-muted); font-size: .8rem; }
+
+.admin-module-feature { display: grid; justify-items: start; gap: 12px; padding: 24px; }
+.admin-module-feature__icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 16px 16px 16px 4px; background: var(--sims-teal-soft); color: var(--sims-teal-deep); }
+.admin-module-feature h3 { font-size: 1.25rem; font-weight: 800; }
+.admin-module-feature p { font-size: .92rem; line-height: 1.65; }
+.admin-module-feature ul { display: grid; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; color: var(--sims-ink); font-size: .9rem; }
+.admin-module-feature li { position: relative; padding-left: 26px; }
+.admin-module-feature li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 11px; height: 6px; border-left: 2.5px solid var(--sims-teal); border-bottom: 2.5px solid var(--sims-teal); transform: rotate(-45deg); }
+.admin-module-feature__hint { padding: 12px 16px; border-left: 5px solid var(--sims-sun); border-radius: 12px; background: var(--sims-sun-soft); color: var(--sims-status-wait); font-size: .86rem; }
+.admin-module-external { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; margin-top: 4px; padding: 0 20px; border: 2px solid var(--sims-teal); border-radius: var(--radius-pill); color: var(--sims-teal-deep); font-size: .9rem; font-weight: 600; text-decoration: none; transition: background-color var(--motion-fast); }
+.admin-module-external:hover { background: var(--sims-teal-soft); color: var(--sims-teal-deep); }
+.admin-module-notice, .admin-recycle-notice { display: flex; align-items: flex-start; gap: 12px; padding: 14px 18px; border-left: 5px solid var(--sims-sun); border-radius: 14px; background: var(--sims-sun-soft); color: var(--sims-status-wait); }
+.admin-module-notice svg, .admin-recycle-notice svg { flex: none; margin-top: 3px; }
+.admin-module-notice p, .admin-recycle-notice p { color: inherit; font-size: .9rem; line-height: 1.6; }
+
+/* ---------- Recycle bin ---------- */
+.admin-recycle-search { display: flex; flex: 1; align-items: center; gap: 10px; min-width: 0; color: var(--sims-muted); }
+.admin-recycle-tabs { display: flex; width: fit-content; max-width: calc(100% - 48px); gap: 4px; margin: 18px 24px 8px; padding: 4px; overflow-x: auto; border-radius: var(--radius-pill); background: var(--sims-teal-soft); }
+.admin-recycle-tabs button { display: inline-flex; min-height: 40px; align-items: center; gap: 8px; padding: 0 16px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--sims-teal-deep); font-size: .88rem; font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color var(--motion-fast), color var(--motion-fast); }
+.admin-recycle-tabs button:hover { background: rgba(255,255,255,.6); }
+.admin-recycle-tabs button.is-active { background: var(--sims-teal-deep); color: #fff; }
+.admin-recycle-tabs button span { display: inline-grid; min-width: 22px; height: 22px; place-items: center; padding: 0 7px; border-radius: var(--radius-pill); background: var(--sims-paper); color: var(--sims-teal-deep); font-size: .74rem; font-weight: 700; }
+.admin-recycle-tabs button.is-active span { background: var(--sims-sun); }
+.admin-recycle-record { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.admin-recycle-record > span, .admin-recycle-confirm > span { display: grid; width: 40px; height: 40px; flex: none; place-items: center; border-radius: 14px 14px 14px 4px; background: var(--sims-teal-soft); color: var(--sims-teal-deep); }
+.admin-recycle-record strong { overflow: hidden; color: var(--sims-ink); text-overflow: ellipsis; white-space: nowrap; }
+.admin-recycle-desktop .table { min-width: 720px; }
+.admin-recycle-mobile { display: none; }
+.admin-recycle-confirm { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; background: var(--sims-bg); }
+.admin-recycle-confirm strong { color: var(--sims-ink); }
+.admin-recycle-confirm p { margin-top: 2px; font-size: .84rem; }
+
+/* ---------- Users, tenants, notifications refinements ---------- */
+.users-page .users-search { flex: 1 1 260px; min-width: 200px; }
+.users-page .users-filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.users-page .users-table { overflow-x: auto; }
+.users-page .users-filters .select { width: auto; min-width: 9rem; }
+.users-page .users-table table { min-width: 760px; }
+.users-page .users-table .th, .users-page .users-table .td { padding-inline: 12px; }
+.users-table tbody tr:has(input[type="checkbox"]:checked) { background: var(--sims-teal-soft); }
+.notifications-page .notifications-overflow-hidden-1 > div > :first-child { border-radius: 6px 24px 0 0; }
+.notifications-page .notifications-overflow-hidden-1 > div > :last-child { border-radius: 0 0 24px 24px; }
+.notifications-page .notifications-text-sm-1 { color: var(--sims-ink); font-weight: 600; }
+.notifications-page .notifications-bg-indigo-5040-1 { background: var(--sims-sun-soft); box-shadow: inset 4px 0 0 var(--sims-sun); }
+.notifications-page .notifications-bg-indigo-500-1 { background: var(--sims-teal); }
+.notifications-page .notifications-bg-slate-200-1 { background: var(--sims-line); }
+.notifications-page .notifications-flex-2:focus-visible { outline-offset: -3px; }
+.dashboard-overview { border-radius: 6px 32px 32px 32px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1023px) {
+  .admin-workspace-analytics-grid, .admin-module-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .admin-workspace-metrics, .admin-workspace-metrics:has(> :nth-child(4)) { --cols: 2; }
+  .admin-workspace-metrics .stat-card:nth-child(odd) { border-left: 0; }
+  .admin-workspace-metrics .stat-card:nth-child(n+3) { border-top: 2px dashed var(--sims-line); }
+  .admin-module-summary { grid-template-columns: minmax(0, 1fr); }
+  .admin-module-summary article + article { border-top: 2px dashed var(--sims-line); border-left: 0; }
+  .admin-workspace-table-toolbar { flex-wrap: wrap; }
+  .admin-workspace-table-toolbar > .input:first-child { flex-basis: 100%; }
+}
+@media (max-width: 720px) {
+  .admin-workspace-page, .admin-recycle-page, .admin-module-page, .admin-console, .users-page, .tenants-page, .notifications-page, .profile-page { gap: 18px; }
+  .page-hero, .admin-workspace-hero, .admin-module-hero, .admin-page-hero { flex-direction: column; align-items: flex-start; padding: 24px 22px; border-radius: 6px 28px 28px 28px; }
+  .page-hero__aside { align-items: flex-start; width: 100%; padding: 16px 0 0; border-left: 0; border-top: 2px dashed rgba(255,255,255,.22); text-align: left; }
+  .profile-hero__meta { justify-items: start; }
+  .admin-workspace-hero__icon, .admin-module-hero__icon { order: -1; width: 44px; height: 44px; border-radius: 14px 14px 14px 4px; }
+  .admin-workspace-toolbar { flex-direction: column; align-items: stretch; }
+  .admin-workspace-toolbar__actions .btn, .admin-workspace-toolbar > .btn { flex: 1; width: 100%; }
+  .admin-workspace-table-toolbar { padding: 16px; }
+  .admin-workspace-table-toolbar > .select { width: 100%; }
+  .admin-workspace-table-toolbar > .btn { justify-content: center; }
+  .admin-workspace-table-foot { padding: 12px 16px; }
+  .admin-workspace-table-card .table-wrap { max-height: 60vh; }
+  .admin-workspace-table-card .th:first-child, .admin-workspace-table-card .td:first-child { position: sticky; left: 0; z-index: 2; background: var(--sims-paper); }
+  .admin-alert-card { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px 18px; }
+  .admin-alert-card__heading { flex-direction: column; align-items: flex-start; }
+  .admin-broadcast-card { padding: 18px; }
+  .admin-analytics-workflow > div { padding: 18px; }
+  .admin-module-health-row { grid-template-columns: 36px minmax(0, 1fr) auto; padding: 12px 16px; }
+  .admin-module-health-row b { display: none; }
+  .admin-module-action, .admin-module-audit-list > div { padding-inline: 16px; }
+  .admin-recycle-tabs { max-width: calc(100% - 32px); margin-inline: 16px; }
+  .admin-recycle-desktop { display: none; }
+  .admin-recycle-mobile { display: grid; }
+  .admin-recycle-mobile article { display: grid; gap: 12px; padding: 16px; border-top: 1px dashed var(--sims-line); }
+  .admin-recycle-mobile article .admin-recycle-record { align-items: flex-start; }
+  .admin-recycle-mobile article .admin-recycle-record > div { display: grid; gap: 2px; min-width: 0; }
+  .admin-recycle-mobile article .admin-recycle-record small { color: var(--sims-muted); font-size: .8rem; }
+  .admin-recycle-mobile article .btn { justify-self: start; }
+  .users-page .users-filters { width: 100%; }
+  .users-page .users-filters .select { flex: 1; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-module-action, .admin-module-external, .admin-recycle-tabs button { transition: none; }
+}
