@@ -1148,3 +1148,65 @@ hr,
 .recycle-v2__mobile-record:hover {
    background: #F7FAFC
 }
+
+/* Student portal — responsive workspace patterns */
+.dashboard-overview,.page-hero,.profile-hero,.settings-hero{border:1px solid var(--sims-line)!important;border-radius:20px!important;background:linear-gradient(118deg,#102C4D 0%,#16395F 72%,#244565 100%)!important;color:#F7FAFC!important;box-shadow:0 14px 34px #102C4D12}
+.dashboard-overview h1,.dashboard-overview__title,.page-hero h1,.profile-hero h1,.settings-hero h1{color:#FFF!important;letter-spacing:-.035em}
+.dashboard-overview p,.dashboard-overview__description,.page-hero p,.profile-hero p,.settings-hero p{color:#D6E1EA!important}
+.dashboard-overview__eyebrow,.page-hero__eyebrow,.settings-eyebrow{color:var(--sims-lime)!important}
+.page-hero__aside{border-left-color:#FFFFFF30!important;color:#F7FAFC!important}
+.page-hero__aside strong,.page-hero__aside span,.page-hero__aside small{color:#F7FAFC!important}
+.dashboard-main-grid,.dashboard-main-grid>*{min-width:0}
+.dashboard-grid-1{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.applications-page,.placements-page,.postings-page,.posting-detail-page,.placement-detail-page,.profile-page,.notifications-page,.settings-page{width:100%;max-width:1240px;margin-inline:auto;min-width:0;color:var(--sims-navy)}
+.applications-page .page-hero,.placements-page .page-hero,.postings-page .page-hero,.posting-detail-page .page-hero{margin-bottom:22px}
+.student-application-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.student-application-card{min-width:0;padding:20px;border:1px solid var(--sims-line);border-radius:16px;background:#FFF;box-shadow:0 5px 20px #102C4D08;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.student-application-card:hover{border-color:#AFC2D2;box-shadow:0 10px 26px #102C4D12;transform:translateY(-1px)}
+.student-application-card__top,.student-application-card__identity,.student-application-card__meta,.student-application-card__actions{display:flex;align-items:center}
+.student-application-card__top{justify-content:space-between;gap:14px}
+.student-application-card__identity{gap:12px;min-width:0}
+.student-application-card__identity>div{min-width:0}
+.student-application-card__identity h2{margin:0;color:var(--sims-navy);font-size:15px;font-weight:750;line-height:1.35;overflow-wrap:anywhere}
+.student-application-card__identity p{margin:4px 0 0;color:var(--sims-muted);font-size:13px}
+.student-application-card__meta{flex-wrap:wrap;gap:8px 18px;margin-top:18px;padding-top:14px;border-top:1px solid var(--sims-line);color:var(--sims-muted);font-size:12px}
+.student-application-card__actions{justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:16px}
+.placements-student-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.placements-student-grid>a{min-width:0;padding:20px;border:1px solid var(--sims-line);border-radius:16px;background:#FFF;color:var(--sims-navy);box-shadow:0 5px 20px #102C4D08;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.placements-student-grid>a:hover{border-color:#AFC2D2;box-shadow:0 10px 26px #102C4D12;transform:translateY(-1px)}
+.placements-student-grid h2{color:var(--sims-navy);font-size:17px;line-height:1.35}
+.opportunities-grid>a{min-width:0;border:1px solid var(--sims-line);border-radius:16px;background:#FFF;box-shadow:0 5px 20px #102C4D08}
+.opportunities-grid>a:hover{border-color:#AFC2D2;box-shadow:0 10px 26px #102C4D12}
+.profile-hero__meta,.profile-hero__identity{position:relative;z-index:1}
+.profile-hero__meta span{color:#D6E1EA!important}
+.settings-page .settings-hero{padding:30px 32px}
+.settings-page .settings-hero p{color:#D6E1EA!important}
+.settings-page .settings-eyebrow{color:var(--sims-lime)!important}
+.notifications-page .notifications-flex-3{gap:12px}
+.notifications-page button{min-width:0;text-align:left}
+.placement-detail-page .page-hero,.posting-detail-page .page-hero{align-items:flex-start}
+.placement-detail-page .page-hero__actions,.posting-detail-page .page-hero__actions{display:flex;flex-wrap:wrap;gap:10px}
+.placement-detail-page .tabs,.placement-detail-page [role=tablist]{max-width:100%;overflow-x:auto}
+@media(max-width:1024px){.dashboard-grid-1{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-main-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:768px){
+.dashboard-overview,.page-hero,.profile-hero,.settings-page .settings-hero{align-items:flex-start;flex-direction:column;gap:18px;padding:22px!important;border-radius:16px!important}
+.page-hero__aside{width:100%;border-left:0!important;border-top:1px solid #FFFFFF30;padding:14px 0 0!important}
+.dashboard-overview__actions{width:100%}
+.dashboard-overview__actions>a,.dashboard-overview__actions .btn,.dashboard-overview__actions button{width:100%;justify-content:center}
+.dashboard-grid-1,.student-application-list,.placements-student-grid{grid-template-columns:minmax(0,1fr)}
+.student-application-card{padding:16px}
+.student-application-card__top{align-items:flex-start}
+.student-application-card__actions{justify-content:stretch}
+.student-application-card__actions>button{flex:1 1 auto}
+.applications-page .tabs,.placements-page .tabs{max-width:100%;overflow-x:auto}
+.placements-toolbar{align-items:stretch;flex-direction:column}
+.placements-toolbar>div:last-child{width:100%}
+.profile-grid-2,.settings-layout{grid-template-columns:minmax(0,1fr)!important}
+.settings-card{padding:18px!important}
+}
+@media(max-width:480px){
+.dashboard-grid-1{grid-template-columns:minmax(0,1fr)}
+.student-application-card__top{flex-direction:column;align-items:flex-start}
+.student-application-card__actions>button{width:100%}
+.page-hero h1,.dashboard-overview__title{font-size:clamp(24px,7vw,32px)!important}
+}
