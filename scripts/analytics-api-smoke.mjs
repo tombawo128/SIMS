@@ -1,3 +1,4 @@
+import { queryAll } from './analytics-pagination.mjs';
 const apiUrl = process.env.API_URL;
 const anonKey = process.env.ANON_KEY;
 if (!apiUrl || !anonKey) throw new Error('API_URL and ANON_KEY are required');
@@ -49,6 +50,7 @@ async function signIn(email, password) {
   return body.access_token;
 }
 
+
 function assertTenantRows(label, rows, tenantField, tenantId) {
   const unexpected = rows.filter(row => row[tenantField] !== tenantId);
   if (unexpected.length) {
@@ -58,10 +60,11 @@ function assertTenantRows(label, rows, tenantField, tenantId) {
 
 for (const tenant of tenants) {
   const token = await signIn(tenant.email, tenant.password);
-  const query = async path => request(`/rest/v1/${path}`, token);
+  // Preserve pagination headers while consistently applying the PostgREST API prefix.
+  const query = (path, _token, options = {}) => request(`/rest/v1/${path}`, token, options);
 
-  const placements = await query(
-    'placements?select=id,university_id,company_id,student:profiles!placements_student_id_fkey(id,department,student_profile:student_profiles(program)),site_supervisor:profiles!placements_site_supervisor_id_fkey(id,full_name),faculty_supervisor:profiles!placements_faculty_supervisor_id_fkey(id,full_name),posting:job_postings(id,title,type)&order=created_at.desc&limit=1000',
+  const placements = await queryAll(
+    'placements?select=id,university_id,company_id,student:profiles!placements_student_id_fkey(id,department,student_profile:student_profiles(program)),site_supervisor:profiles!placements_site_supervisor_id_fkey(id,full_name),faculty_supervisor:profiles!placements_faculty_supervisor_id_fkey(id,full_name),posting:job_postings(id,title,type)&order=created_at.desc', token, query,
   );
   if (!Array.isArray(placements) || placements.length === 0) {
     throw new Error(`${tenant.label} analytics query returned no seeded placements`);
@@ -69,14 +72,14 @@ for (const tenant of tenants) {
   assertTenantRows(`${tenant.label} placements`, placements, tenant.tenantField, tenant.tenantId);
   const visiblePlacementIds = new Set(placements.map(row => row.id));
 
-  const applications = await query(
-    'applications?select=id,university_id,company_id,status,student:profiles!applications_student_id_fkey(id,department,student_profile:student_profiles(program)),posting:job_postings(id,title,type,status)&order=created_at.desc&limit=1000',
+  const applications = await queryAll(
+    'applications?select=id,university_id,company_id,status,student:profiles!applications_student_id_fkey(id,department,student_profile:student_profiles(program)),posting:job_postings(id,title,type,status)&order=created_at.desc', token, query,
   );
   assertTenantRows(`${tenant.label} applications`, applications, tenant.tenantField, tenant.tenantId);
 
-  const weekly = await query('weekly_logs?select=id,placement_id,week_number,status,submitted_at&limit=1000');
-  const daily = await query('daily_reports?select=id,placement_id,report_date,week_number,status&limit=1000');
-  const evaluations = await query('evaluations?select=id,placement_id,type,overall_score&limit=1000');
+  const weekly = await queryAll('weekly_logs?select=id,placement_id,week_number,status,submitted_at', token, query);
+  const daily = await queryAll('daily_reports?select=id,placement_id,report_date,week_number,status', token, query);
+  const evaluations = await queryAll('evaluations?select=id,placement_id,type,overall_score', token, query);
   for (const [name, rows] of [['weekly reports', weekly], ['daily reports', daily], ['evaluations', evaluations]]) {
     const foreign = rows.filter(row => !visiblePlacementIds.has(row.placement_id));
     if (foreign.length) throw new Error(`${tenant.label} can see ${foreign.length} ${name} linked to an inaccessible placement`);
@@ -104,4 +107,3 @@ if (studentStatsResponse.ok) {
   throw new Error('Student account unexpectedly accessed coordinator-only university analytics');
 }
 console.log('PASS: student account is denied coordinator-only analytics RPC access');
-

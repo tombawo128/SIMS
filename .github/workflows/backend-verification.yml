@@ -26,6 +26,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Test analytics pagination beyond 1000 rows
+        run: node --test scripts/analytics-pagination.test.mjs
+
       - name: Install Supabase CLI
         uses: supabase/setup-cli@v3
         with:
@@ -86,8 +89,8 @@ jobs:
         with:
           deno-version: v2.x
 
-      - name: Test webhook IP screening
-        run: deno test --no-lock --node-modules-dir=auto supabase/functions/_shared/webhook-ip.test.ts
+      - name: Test webhook IP screening, audit helper and delivery lease guards
+        run: deno test --no-lock --node-modules-dir=auto supabase/functions/_shared/webhook-ip.test.ts supabase/functions/_shared/integration-audit.test.ts supabase/functions/_shared/webhook-delivery-lease.test.ts supabase/functions/_shared/embed-security.test.ts
 
       - name: Type-check Edge Functions
         run: |
