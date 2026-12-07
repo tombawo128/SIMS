@@ -302,7 +302,7 @@ export function Tenants() {
         <>
         <div className='tenants-search'>
           <Search size={18} aria-hidden="true" />
-          <Input aria-label={tab === 'university' ? 'Search universities by name' : 'Search companies by name'} value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} aria-label={tab === 'university' ? 'Search universities' : 'Search companies'} />
+          <Input value={searchTerm} onChange={(event) => setSearchTerm(event.target.value)} aria-label={tab === 'university' ? 'Search universities' : 'Search companies'} />
           {searchTerm ? <Button size="sm" variant="ghost" onClick={() => setSearchTerm('')}>Clear</Button> : null}
           <span>{filteredList.length} of {list.length}</span>
         </div>
