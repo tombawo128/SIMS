@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Archive, Building2, CheckCircle2, GraduationCap, RotateCcw, Search, ShieldAlert, Users } from 'lucide-react';
+import { Archive, Building2, GraduationCap, RotateCcw, Search, ShieldAlert, Users } from 'lucide-react';
 import { formatDateTime } from '@sims/shared';
 import { useAuth } from '@/context/AuthContext';
 import { useDeletedEntities, useRestoreDeletedEntity, type DeletedEntity } from '@/hooks/useAdminConsole';
@@ -15,7 +15,7 @@ const ENTITY_LABEL: Record<DeletedEntity['entity_type'], string> = {
 export function RecycleBin() {
   const { profile } = useAuth();
   const { toast } = useToast();
-  const deleted = useDeletedEntities();
+  const deleted = useDeletedEntities(profile?.role === 'platform_admin');
   const restore = useRestoreDeletedEntity();
   const [filter, setFilter] = useState<EntityFilter>('all');
   const [search, setSearch] = useState('');
