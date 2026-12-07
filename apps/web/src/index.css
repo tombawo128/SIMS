@@ -5,6 +5,7 @@
 @import './styles/base.css';
 @import './styles/components.css';
 @import './styles/layout.css';
+@import './styles/admin-sidebar.css';
 @import './components/auth-shell.css';
 
 @import './styles/pages/landing.css';
