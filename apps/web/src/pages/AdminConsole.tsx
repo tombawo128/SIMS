@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Activity, AlertTriangle, BellRing, CheckCircle2, Clock3, Download,
@@ -35,7 +35,7 @@ const dateLabel = (value: string) => formatDateTime(value);
 const shortId = (value: string | null) => value ? value.slice(0, 8) : 'System';
 
 function PageHero({ eyebrow, title, description, aside }: {
-  eyebrow: string; title: string; description: string; aside?: React.ReactNode;
+  eyebrow: string; title: string; description: string; aside?: ReactNode;
 }) {
   return <section className="admin-workspace-hero admin-console-hero">
     <div><span className="page-hero__eyebrow">{eyebrow}</span><h1>{title}</h1><p>{description}</p></div>
@@ -44,7 +44,7 @@ function PageHero({ eyebrow, title, description, aside }: {
 }
 
 function QueryState({ loading, error, retry, children }: {
-  loading: boolean; error: unknown; retry: () => void; children: React.ReactNode;
+  loading: boolean; error: unknown; retry: () => void; children: ReactNode;
 }) {
   if (loading) return <div className="admin-console-loading"><Spinner /></div>;
   if (error) return <Alert tone="danger" title="Could not load this workspace">
