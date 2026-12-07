@@ -181,14 +181,12 @@
 .nav-link[href="/admin/broadcasts"],
 .nav-link[href="/admin/activity-logs"],
 .nav-link[href="/admin/management"],
-.nav-link[href="/profile"],
-.nav-link[href="/admin/compliance"] { margin-top: 36px; }
+.nav-link[href="/profile"] { margin-top: 36px; }
 .nav-link[href="/users"]::after,
 .nav-link[href="/admin/broadcasts"]::after,
 .nav-link[href="/admin/activity-logs"]::after,
 .nav-link[href="/admin/management"]::after,
-.nav-link[href="/profile"]::after,
-.nav-link[href="/admin/compliance"]::after {
+.nav-link[href="/profile"]::after::after {
   position: absolute;
   top: -27px;
   left: 16px;
@@ -202,7 +200,7 @@
 .nav-link[href="/admin/activity-logs"]::after { content: "Monitoring"; }
 .nav-link[href="/admin/management"]::after { content: "Administration"; }
 .nav-link[href="/profile"]::after { content: "Your account"; }
-.nav-link[href="/admin/compliance"]::after { content: "Governance"; }
+ content: "Governance"; }
 
 /* Sidebar tenant card: keep the long platform label tidy */
 .sidebar__tenant-name { font-family: var(--sims-font-display); font-size: .95rem; }
