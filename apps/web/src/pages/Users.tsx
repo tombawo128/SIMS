@@ -371,7 +371,6 @@ export function Users() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               aria-label="Search users"
-              aria-label="Search users"
             />
           </div>
           <div className='users-filters'>
