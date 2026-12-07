@@ -104,3 +104,138 @@
 @media (prefers-reduced-motion: reduce) {
   .nav-link, .sidebar__signout, .bell__button, .bell__item, .app-header__profile { transition: none; }
 }
+
+
+/* Workspace header alignment migrated from the legacy theme. */
+.workspace-topbar__left,
+.workspace-topbar__right {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 16px;
+}
+
+.workspace-topbar__left {
+  flex: 1;
+}
+
+.workspace-topbar__right {
+  justify-content: flex-end;
+}
+
+.workspace-breadcrumb__role {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--teal-soft);
+  color: var(--teal-deep);
+  font-size: .78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.workspace-breadcrumb__divider {
+  color: var(--faint);
+}
+
+@media (max-width: 720px) {
+  .workspace-topbar__left,
+  .workspace-topbar__right {
+    gap: 8px;
+  }
+
+  .workspace-breadcrumb__role {
+    min-height: 28px;
+    padding-inline: 8px;
+    font-size: .72rem;
+  }
+}
+
+.icon { width: 18px; height: 18px; flex: 0 0 auto; }
+
+/* ---------- Added: sidebar brand mark ----------
+ * Layout.tsx renders no brand block, so the mark is drawn with a pseudo-element. */
+.sidebar::before {
+  content: "SIMS";
+  align-self: flex-start;
+  margin: 24px 20px 20px;
+  padding: 8px 18px;
+  border-radius: 12px 12px 12px 3px;
+  background: var(--sims-sun);
+  color: var(--sims-teal-deep);
+  font-family: var(--sims-font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+}
+.sidebar__nav { padding-bottom: 16px; }
+
+/* ---------- Added: sidebar group labels ----------
+ * Labels are attached to the first link of each group by href, so the markup stays untouched. */
+.nav-link { position: relative; }
+.nav-link[href="/users"],
+.nav-link[href="/admin/broadcasts"],
+.nav-link[href="/admin/activity-logs"],
+.nav-link[href="/admin/management"],
+.nav-link[href="/profile"],
+.nav-link[href="/admin/compliance"] { margin-top: 36px; }
+.nav-link[href="/users"]::after,
+.nav-link[href="/admin/broadcasts"]::after,
+.nav-link[href="/admin/activity-logs"]::after,
+.nav-link[href="/admin/management"]::after,
+.nav-link[href="/profile"]::after,
+.nav-link[href="/admin/compliance"]::after {
+  position: absolute;
+  top: -27px;
+  left: 16px;
+  color: var(--sims-on-dark-faint);
+  font-size: .76rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+.nav-link[href="/users"]::after { content: "Directory"; }
+.nav-link[href="/admin/broadcasts"]::after { content: "Communication"; }
+.nav-link[href="/admin/activity-logs"]::after { content: "Monitoring"; }
+.nav-link[href="/admin/management"]::after { content: "Administration"; }
+.nav-link[href="/profile"]::after { content: "Your account"; }
+.nav-link[href="/admin/compliance"]::after { content: "Governance"; }
+
+/* Sidebar tenant card: keep the long platform label tidy */
+.sidebar__tenant-name { font-family: var(--sims-font-display); font-size: .95rem; }
+
+/* Header: sticky with a hairline, readable on scroll */
+.workspace-topbar { background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.workspace-breadcrumb strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.workspace-account { transition: background-color var(--motion-fast); }
+.workspace-account:hover { background: var(--sims-teal-soft); }
+.workspace-account, .workspace-account:hover { text-decoration: none; }
+.workspace-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+/* Route loading fallback from App.tsx */
+.app-route-loading { background: var(--sims-bg); }
+
+/* ---------- Added: print view for audit and analytics pages ---------- */
+@media print {
+  .workspace-sidebar, .app-sidebar, .mobile-nav, .workspace-topbar, .workspace-footer, .bell, .toast-region,
+  .admin-workspace-toolbar, .admin-workspace-table-toolbar, .btn { display: none !important; }
+  .workspace-content, .app-content { padding-left: 0 !important; }
+  .workspace-main, .app-main { max-width: none; padding: 0; }
+  .workspace-shell, body { background: #fff; }
+  .card, .admin-workspace-hero { break-inside: avoid; box-shadow: none; }
+  .admin-workspace-hero { border: 2px solid var(--sims-teal-deep); background: #fff; color: var(--sims-ink); }
+  .admin-workspace-hero h1, .admin-workspace-hero p, .admin-workspace-hero .page-hero__eyebrow { color: var(--sims-ink); }
+  .th { position: static; }
+}
+
+/* Account chip: name above the "Account" caption, avatar stays visible on phones */
+.workspace-account > span:not(.avatar) { display: grid; line-height: 1.25; }
+.workspace-account strong, .workspace-account small { display: block; }
+@media (max-width: 720px) {
+  .workspace-account { padding: 4px; background: transparent; }
+  .workspace-account > .avatar { display: grid; }
+  .workspace-account > span:not(.avatar), .workspace-account > svg { display: none; }
+}
