@@ -6,6 +6,7 @@ import {
   Eye,
   FileText,
   Mail,
+  Search,
   UserRound,
   X,
 } from 'lucide-react';
@@ -79,6 +80,7 @@ export function Applications() {
   const team = useCompanyTeam(profile?.company_id);
 
   const [tab, setTab] = useState<ApplicationStatus | 'all'>('all');
+  const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<Application | null>(null);
   const [accepting, setAccepting] = useState<Application | null>(null);
   const [rejecting, setRejecting] = useState<Application | null>(null);
@@ -100,7 +102,19 @@ export function Applications() {
     return result;
   }, [items]);
 
-  const filtered = tab === 'all' ? items : items.filter((application) => application.status === tab);
+  const filtered = items.filter((application) => {
+    if (tab !== 'all' && application.status !== tab) return false;
+    const term = search.trim().toLowerCase();
+    if (!term) return true;
+    return [
+      application.student?.full_name,
+      application.student?.email,
+      application.student?.student_profile?.student_id,
+      application.posting?.title,
+      application.company?.name,
+      application.university?.name,
+    ].filter(Boolean).some((value) => String(value).toLowerCase().includes(term));
+  });
 
   const openAccept = (application: Application) => {
     const supervisors = (team.data ?? []).filter(
@@ -195,16 +209,27 @@ export function Applications() {
         <div className="page-hero__aside"><strong>{items.length}</strong><span>{items.length === 1 ? 'application' : 'applications'}</span><small>{counts.submitted ?? 0} awaiting first review</small>{isCoordinator ? <Button size="sm" variant="secondary" onClick={exportCsv} disabled={!items.length}><Download size={15}/> Export CSV</Button> : null}</div>
       </section>
 
-      <Tabs
-        className='applications-mb-5-1'
-        options={STATUS_TABS.map((option) => ({
-          key: option.key,
-          label: option.label,
-          count: counts[option.key] ?? 0,
-        }))}
-        value={tab}
-        onChange={(key) => setTab(key as ApplicationStatus | 'all')}
-      />
+      <div className="applications-toolbar">
+        <Tabs
+          className='applications-status-tabs'
+          options={STATUS_TABS.map((option) => ({
+            key: option.key,
+            label: option.label,
+            count: counts[option.key] ?? 0,
+          }))}
+          value={tab}
+          onChange={(key) => setTab(key as ApplicationStatus | 'all')}
+        />
+        <label className="applications-search" aria-label="Search applications">
+          <Search aria-hidden="true" />
+          <Input
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            aria-label="Search applications"
+          />
+        </label>
+      </div>
 
       {applications.isLoading ? (
         <div className='applications-flex-1'>
