@@ -19,7 +19,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { APP_NAME, NAV_BY_ROLE, ROLE_LABELS, type NavIcon } from '@sims/shared';
+import { APP_NAME, NAV_BY_ROLE, ROLE_LABELS, type NavIcon, type NavItem } from '@sims/shared';
 import { useAuth } from '@/context/AuthContext';
 import { Avatar, useToast } from '@/components/ui';
 import { cn } from '@/lib/utils';
@@ -42,36 +42,57 @@ const iconMap: Record<NavIcon, LucideIcon> = {
 function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const { profile, signout } = useAuth();
   if (!profile) return null;
+
   const tenant = profile.university?.name ?? profile.company?.name ?? 'Platform administration';
+  const renderNavItem = (item: NavItem) => {
+    const Icon = iconMap[item.icon];
+    return (
+      <NavLink
+        key={item.to}
+        to={item.to}
+        end={item.to === '/dashboard'}
+        onClick={onNavigate}
+        className={({ isActive }) => cn('nav-link', isActive ? 'nav-link--active' : 'nav-link--inactive')}
+      >
+        <Icon className="nav-link__icon" />
+        <span>{item.label}</span>
+      </NavLink>
+    );
+  };
+
+  const adminGroups: { label: string; paths: string[] }[] = [
+    { label: 'Overview', paths: ['/dashboard'] },
+    { label: 'Directory', paths: ['/users', '/tenants'] },
+    { label: 'Communication', paths: ['/admin/broadcasts'] },
+    { label: 'Monitoring', paths: ['/admin/activity-logs', '/admin/system-alerts'] },
+    { label: 'Administration', paths: ['/admin/management', '/admin/analytics', '/recycle-bin'] },
+    { label: 'Your account', paths: ['/profile', '/settings'] },
+  ];
+
   return (
     <div className="sidebar">
       <div className="sidebar__tenant">
         <p className="sidebar__tenant-name">{tenant}</p>
         <p className="sidebar__tenant-role">{ROLE_LABELS[profile.role]}</p>
       </div>
-      <nav className="sidebar__nav">
-        {NAV_BY_ROLE[profile.role].map((item) => {
-          const Icon = iconMap[item.icon];
-          return (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              onClick={onNavigate}
-              className={({ isActive }) => cn('nav-link', isActive ? 'nav-link--active' : 'nav-link--inactive')}
-            >
-              <Icon className="nav-link__icon" />
-              {item.label}
-            </NavLink>
-          );
-        })}
-        {profile.role === 'platform_admin' && (
-          <NavLink
-            to="/recycle-bin"
-            onClick={onNavigate}
-            className={({ isActive }) => cn('nav-link', isActive ? 'nav-link--active' : 'nav-link--inactive')}
-          >
-            <Archive className="nav-link__icon" /> Recycle Bin
-          </NavLink>
+      <nav className={cn('sidebar__nav', profile.role === 'platform_admin' && 'sidebar__nav--grouped')} aria-label="Workspace navigation">
+        {profile.role === 'platform_admin' ? (
+          adminGroups.map((group) => {
+            const items = NAV_BY_ROLE[profile.role].filter((item) => group.paths.includes(item.to));
+            const extraItems: NavItem[] = group.paths.includes('/recycle-bin')
+              ? [{ label: 'Recycle Bin', to: '/recycle-bin', icon: 'building' }]
+              : [];
+            const groupItems = [...items, ...extraItems];
+            if (!groupItems.length) return null;
+            return (
+              <div className="sidebar__nav-group" key={group.label}>
+                <p className="sidebar__nav-heading">{group.label}</p>
+                {groupItems.map(renderNavItem)}
+              </div>
+            );
+          })
+        ) : (
+          NAV_BY_ROLE[profile.role].map(renderNavItem)
         )}
       </nav>
       <div className="sidebar__footer">
@@ -89,7 +110,6 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
     </div>
   );
 }
-
 // Simplified notification bell component – placeholder implementation
 function NotificationBell() {
   const { toast } = useToast();
