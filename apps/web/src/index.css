@@ -33,3 +33,4 @@
 @import './styles/admin-console-pages.css';
 @import '../../../packages/shared/src/settings.css';
 @import './styles/pages/integration-centre.css';
+@import './styles/mobile-responsive-overrides.css';
