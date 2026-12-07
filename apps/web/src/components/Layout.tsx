@@ -136,10 +136,6 @@ export function Layout() {
     '/admin/broadcasts': 'Broadcasts',
     '/admin/activity-logs': 'Activity logs',
     '/admin/system-alerts': 'System alerts',
-    '/admin/compliance': 'Compliance & data management',
-    '/admin/support': 'Support & moderation',
-    '/admin/security': 'Security & authentication',
-    '/admin/integrations': 'Integration Centre',
     '/manage/postings': 'Manage opportunities',
   };
   const currentLabel =
