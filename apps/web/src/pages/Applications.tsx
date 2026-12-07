@@ -229,8 +229,7 @@ export function Applications() {
             ) : undefined
           }
         />
-      ) : (
-        {isStudent ? (
+      ) : isStudent ? (
           <div className="student-application-list" aria-label="Your applications">
             {filtered.map((application) => (
               <article key={application.id} className="student-application-card">
@@ -369,7 +368,6 @@ export function Applications() {
               </tbody>
             </Table>
           </Card>
-        )}
       )}
 
       <Modal
