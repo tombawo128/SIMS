@@ -690,3 +690,38 @@
   .placements-page .placements-rounded-2xl-1 { padding: 18px; }
   .placements-page .placements-mt-4-1 { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* Full placements workspace remake */
+.placements-page { display:grid; gap:20px; min-width:0; color:#102C4D; }
+.placements-heading__copy { min-width:0; }
+.placements-heading h1 { margin:8px 0 0; color:#102C4D; font-size:clamp(1.8rem,3vw,2.5rem); font-weight:800; letter-spacing:-.045em; line-height:1.08; }
+.placements-heading p { max-width:680px; margin:12px 0 0; color:#62788D; font-size:.94rem; line-height:1.65; }
+.placements-workspace { display:grid; gap:18px; min-width:0; padding:20px; border:1px solid #DCE5ED; border-radius:18px; background:#fff; box-shadow:0 5px 22px #102C4D07; }
+.placements-workspace__top { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.placements-workspace__top h2 { margin:0; color:#102C4D; font-size:1.05rem; font-weight:800; letter-spacing:-.02em; }
+.placements-workspace__top p { margin:5px 0 0; color:#7B8D9E; font-size:.8rem; line-height:1.5; }
+.placements-workspace__top > span { flex:0 0 auto; padding:6px 10px; border-radius:999px; background:#F0F5F8; color:#49657F; font-size:.72rem; font-weight:750; font-variant-numeric:tabular-nums; }
+.placements-page .placements-toolbar { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,300px); align-items:center; gap:14px; margin:0; }
+.placements-page .placements-toolbar .tabs { min-width:0; max-width:100%; overflow-x:auto; }
+.placements-page .placements-relative-1 { width:100%; min-width:0; }
+.placements-page .placements-relative-1 input { min-height:43px; border-radius:10px; }
+.placements-page .card.placements-overflow-hidden-1 { border:1px solid #E1E9EF; border-radius:13px; box-shadow:none; }
+.placements-page .placements-border-0-1 { min-width:1050px; }
+.placements-page .placements-border-0-1 th { background:#F5F8FA; padding:14px 16px; color:#73879A; font-size:.68rem; letter-spacing:.07em; }
+.placements-page .placements-border-0-1 td { padding:15px 16px; border-bottom-color:#EDF1F4; }
+.placements-page .placements-rounded-2xl-1 { border-color:#E1E9EF; border-radius:15px; box-shadow:0 4px 16px #102C4D07; }
+.placements-page .placements-rounded-2xl-1:hover { border-color:#B9C9D7; box-shadow:0 10px 24px #102C4D10; }
+.placements-page .placements-grid-1 { grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:16px; }
+@media(max-width:900px) { .placements-page .placements-toolbar { grid-template-columns:1fr; } }
+@media(max-width:640px) {
+ .placements-page { gap:14px; }
+ .placements-heading { align-items:flex-start; flex-direction:column; gap:20px; padding:22px; }
+ .placements-heading__actions { width:100%; justify-content:space-between; flex-wrap:wrap; }
+ .placements-total { padding-left:0; border-left:0; }
+ .placements-workspace { padding:14px; gap:14px; }
+ .placements-workspace__top { align-items:flex-start; }
+ .placements-workspace__top p { max-width:240px; }
+ .placements-page .placements-grid-1 { grid-template-columns:1fr; }
+ .placements-page .placements-rounded-2xl-1 { padding:18px; }
+}
