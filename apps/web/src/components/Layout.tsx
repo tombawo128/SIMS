@@ -254,10 +254,6 @@ export function Layout() {
         <main className="app-main workspace-main">
           <div className="workspace-main__inner"><Outlet /></div>
         </main>
-        <footer className="workspace-footer">
-          <span>{APP_NAME}</span>
-          <span>Internship management workspace</span>
-        </footer>
       </div>
     </div>
   );
