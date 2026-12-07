@@ -370,7 +370,7 @@ export function Users() {
               className='users-search__input'
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search by name, email, or organization"
+              aria-label="Search users"
               aria-label="Search users"
             />
           </div>
