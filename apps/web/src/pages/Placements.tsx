@@ -82,11 +82,29 @@ export function Placements() {
 
   return (
     <section className="placements-page">
-      <section className="page-hero page-hero--placements">
-        <div><span className="page-hero__eyebrow">PLACEMENT MANAGEMENT</span><h1>{isStudent ? 'Your internship journey' : 'Placement overview'}</h1><p>{isStudent ? 'Your placement details, supervisors, weekly logs and evaluations in one view.' : 'Follow active placements, supervision assignments and assessment progress.'}</p></div>
-        <div className="page-hero__aside"><strong>{items.length}</strong><span>{items.length === 1 ? 'placement record' : 'placement records'}</span><small>{counts.active ?? 0} currently active</small>{isCoordinator ? <Button size="sm" variant="secondary" onClick={exportCsv} disabled={!items.length}><Download size={15}/> Export records</Button> : null}</div>
+      <section className="placements-heading">
+        <div className="placements-heading__copy">
+          <span className="page-hero__eyebrow">{isStudent ? 'STUDENT PORTAL' : 'INTERNSHIP MANAGEMENT'}</span>
+          <h1>{isStudent ? 'Your placement journey' : 'Placements'}</h1>
+          <p>{isStudent ? 'Everything about your internship, from supervisors and dates to assessment progress.' : 'Manage internship records, supervision and completion progress in one place.'}</p>
+        </div>
+        <div className="placements-heading__actions">
+          <div className="placements-total"><strong>{items.length}</strong><span>{items.length === 1 ? 'placement' : 'placements'} in total</span></div>
+          {isCoordinator ? <Button size="sm" variant="secondary" onClick={exportCsv} disabled={!items.length}><Download size={15}/> Export records</Button> : null}
+        </div>
+      </section>
+      <section className="placements-metrics" aria-label="Placement summary">
+        <article className="placements-metric"><span>Total placements</span><strong>{items.length}</strong><small>All records</small></article>
+        <article className="placements-metric"><span>Active</span><strong>{counts.active ?? 0}</strong><small>Currently underway</small></article>
+        <article className="placements-metric"><span>Completed</span><strong>{counts.completed ?? 0}</strong><small>Finished internships</small></article>
+        <article className="placements-metric"><span>Cancelled</span><strong>{counts.cancelled ?? 0}</strong><small>Closed records</small></article>
       </section>
 
+      <section className='placements-workspace'>
+        <div className='placements-workspace__top'>
+          <div><h2>Placement records</h2><p>Review placement status, internship details and assigned supervisors.</p></div>
+          <span>{filtered.length} shown</span>
+        </div>
       <div className='placements-mb-4-1 placements-toolbar'>
         <Tabs
           options={TABS.map((option) => ({ key: option.key, label: option.label, count: counts[option.key] ?? 0 }))}
@@ -228,6 +246,7 @@ export function Placements() {
           </Table>
         </Card>
       )}
+      </section>
     </section>
   );
 }
