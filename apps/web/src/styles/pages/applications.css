@@ -341,3 +341,173 @@
 .applications-h-35-2 {
     color: var(--faint);
   }
+
+
+/* Applications workspace layout */
+.applications-page {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+  color: #102C4D;
+}
+.applications-page .page-hero--applications {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid #DCE5ED;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #FFFFFF, #F0F5F9);
+  box-shadow: 0 8px 26px #102C4D0A;
+}
+.applications-page .page-hero--applications h1 {
+  margin: 0;
+  color: #102C4D;
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -.04em;
+  line-height: 1.12;
+}
+.applications-page .page-hero--applications p {
+  max-width: 650px;
+  margin-top: 10px;
+  color: #64778A;
+  line-height: 1.65;
+}
+.applications-page .page-hero__aside {
+  display: grid;
+  flex: 0 0 auto;
+  justify-items: end;
+  gap: 4px;
+  min-width: 150px;
+  padding-left: 22px;
+  border-left: 1px solid #DCE5ED;
+}
+.applications-page .page-hero__aside strong {
+  color: #102C4D;
+  font-size: 2rem;
+  font-weight: 850;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.applications-page .page-hero__aside span {
+  color: #304D68;
+  font-size: .84rem;
+  font-weight: 700;
+}
+.applications-page .page-hero__aside small {
+  margin-bottom: 10px;
+  color: #74879A;
+  font-size: .76rem;
+}
+.applications-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.applications-toolbar .applications-status-tabs {
+  min-width: 0;
+  margin: 0;
+}
+.applications-toolbar .tabs {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.applications-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.applications-search > svg {
+  position: absolute;
+  left: 14px;
+  z-index: 1;
+  width: 17px;
+  height: 17px;
+  color: #71869A;
+  pointer-events: none;
+}
+.applications-search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px 0 42px;
+  border: 1px solid #DCE5ED;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #102C4D;
+  box-shadow: 0 2px 8px #102C4D06;
+}
+.applications-search input:focus {
+  border-color: #7892AA;
+  box-shadow: 0 0 0 3px #102C4D12;
+}
+.applications-page .card.applications-overflow-hidden-1 {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #DCE5ED;
+  border-radius: 16px;
+  background: #FFFFFF;
+  box-shadow: 0 5px 20px #102C4D08;
+}
+.applications-page .applications-border-0-1 {
+  min-width: 820px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.applications-page .applications-border-0-1 thead { background: #F3F7FA; }
+.applications-page .applications-border-0-1 th {
+  padding: 14px 18px;
+  border-bottom: 1px solid #DCE5ED;
+  color: #60758A;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.applications-page .applications-border-0-1 td {
+  padding: 15px 18px;
+  border-bottom: 1px solid #E8EEF3;
+  color: #304D68;
+  font-size: .84rem;
+  vertical-align: middle;
+}
+.applications-page .applications-border-0-1 tbody tr:last-child td { border-bottom: 0; }
+.applications-page .applications-border-0-1 tbody tr:hover { background: #F7FAFC; }
+.applications-page .applications-flex-3 {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 6px;
+}
+.applications-page .applications-flex-2 { min-width: 210px; gap: 11px; }
+.applications-page .applications-truncate-1 { color: #102C4D; font-weight: 750; }
+.applications-page .applications-truncate-2 { color: #718397; overflow-wrap: anywhere; }
+.applications-page .applications-grid-1,
+.applications-page .applications-grid-2 { min-width: 0; }
+@media (max-width: 900px) {
+  .applications-toolbar { grid-template-columns: minmax(0, 1fr); }
+  .applications-toolbar .tabs { width: 100%; }
+}
+@media (max-width: 680px) {
+  .applications-page { gap: 16px; }
+  .applications-page .page-hero--applications {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px;
+  }
+  .applications-page .page-hero__aside {
+    width: 100%;
+    justify-items: start;
+    min-width: 0;
+    padding: 14px 0 0;
+    border-top: 1px solid #DCE5ED;
+    border-left: 0;
+  }
+  .applications-toolbar .tabs { display: flex; overflow-x: auto; }
+  .applications-toolbar .tabs > * { flex: 0 0 auto; }
+}
