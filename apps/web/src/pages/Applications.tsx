@@ -204,11 +204,32 @@ export function Applications() {
 
   return (
     <section className="applications-page">
-      <section className="page-hero page-hero--applications">
-        <div><span className="page-hero__eyebrow">APPLICATION WORKSPACE</span><h1>{isStudent ? 'Your applications' : 'Application review'}</h1><p>{isStudent ? 'Follow your submissions and see where each opportunity stands.' : isCoordinator ? 'Review applications submitted by students at your university.' : 'Assess candidates and move applications through your hiring process.'}</p></div>
-        <div className="page-hero__aside"><strong>{items.length}</strong><span>{items.length === 1 ? 'application' : 'applications'}</span><small>{counts.submitted ?? 0} awaiting first review</small>{isCoordinator ? <Button size="sm" variant="secondary" onClick={exportCsv} disabled={!items.length}><Download size={15}/> Export CSV</Button> : null}</div>
+      <section className="applications-heading">
+        <div className="applications-heading__copy">
+          <span className="page-hero__eyebrow">{isStudent ? 'STUDENT PORTAL' : 'HIRING WORKSPACE'}</span>
+          <h1>{isStudent ? 'Your applications' : 'Applications'}</h1>
+          <p>{isStudent ? 'Track every opportunity you have applied for and follow each decision.' : isCoordinator ? 'Monitor student submissions and review application progress across your university.' : 'Review candidates, make decisions and move successful applications into placements.'}</p>
+        </div>
+        <div className="applications-heading__actions">
+          <div className="applications-total">
+            <strong>{items.length}</strong>
+            <span>{items.length === 1 ? 'application' : 'applications'} in total</span>
+          </div>
+          {isCoordinator ? <Button size="sm" variant="secondary" onClick={exportCsv} disabled={!items.length}><Download size={15}/> Export CSV</Button> : null}
+        </div>
+      </section>
+      <section className="applications-metrics" aria-label="Application summary">
+        <article className="applications-metric"><span>Total applications</span><strong>{items.length}</strong><small>All submissions</small></article>
+        <article className="applications-metric"><span>Awaiting review</span><strong>{counts.submitted ?? 0}</strong><small>New submissions</small></article>
+        <article className="applications-metric"><span>Under review</span><strong>{counts.under_review ?? 0}</strong><small>Being assessed</small></article>
+        <article className="applications-metric"><span>Successful</span><strong>{counts.accepted ?? 0}</strong><small>Accepted applications</small></article>
       </section>
 
+      <section className="applications-workspace">
+        <div className="applications-workspace__top">
+          <div><h2>Application records</h2><p>Filter by progress or search across applicant and opportunity details.</p></div>
+          <span>{filtered.length} shown</span>
+        </div>
       <div className="applications-toolbar">
         <Tabs
           className='applications-status-tabs'
@@ -355,6 +376,8 @@ export function Applications() {
           </Table>
         </Card>
       )}
+
+      </section>
 
       <Modal
         open={Boolean(selected)}
