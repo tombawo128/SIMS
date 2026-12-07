@@ -79,15 +79,23 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
         {profile.role === 'platform_admin' ? (
           adminGroups.map((group) => {
             const items = NAV_BY_ROLE[profile.role].filter((item) => group.paths.includes(item.to));
-            const extraItems: NavItem[] = group.paths.includes('/recycle-bin')
-              ? [{ label: 'Recycle Bin', to: '/recycle-bin', icon: 'building' }]
-              : [];
-            const groupItems = [...items, ...extraItems];
+            const groupItems = items;
             if (!groupItems.length) return null;
             return (
               <div className="sidebar__nav-group" key={group.label}>
                 <p className="sidebar__nav-heading">{group.label}</p>
                 {groupItems.map(renderNavItem)}
+                {group.paths.includes('/recycle-bin') && (
+                  <NavLink
+                    to="/recycle-bin"
+                    end
+                    onClick={onNavigate}
+                    className={({ isActive }) => cn('nav-link', isActive ? 'nav-link--active' : 'nav-link--inactive')}
+                  >
+                    <Archive className="nav-link__icon" />
+                    <span>Recycle Bin</span>
+                  </NavLink>
+                )}
               </div>
             );
           })
