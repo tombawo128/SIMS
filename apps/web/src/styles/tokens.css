@@ -41,3 +41,38 @@
 @media (min-width: 768px) {
   :root { --page-gutter: 32px; }
 }
+
+/*
+ * Compatibility aliases for existing component/page styles.
+ * New styles should use the canonical tokens above; these aliases keep older
+ * SIMS-prefixed selectors on exactly the same palette instead of falling back
+ * to invalid or browser-default colours.
+ */
+:root {
+  --sims-teal-deep: var(--teal-deep);
+  --sims-teal: var(--teal);
+  --sims-teal-soft: var(--teal-soft);
+  --sims-sun: var(--sun);
+  --sims-sun-soft: var(--sun-soft);
+  --sims-ink: var(--ink);
+  --sims-muted: var(--muted);
+  --sims-faint: var(--faint);
+  --sims-line: var(--line);
+  --sims-bg: var(--bg);
+  --sims-paper: var(--paper);
+  --sims-on-dark: var(--on-dark);
+  --sims-on-dark-faint: var(--on-dark-faint);
+
+  --sims-status-ok: var(--status-ok);
+  --sims-status-ok-bg: var(--status-ok-bg);
+  --sims-status-wait: var(--status-wait);
+  --sims-status-wait-bg: var(--status-wait-bg);
+  --sims-status-info: var(--status-info);
+  --sims-status-info-bg: var(--status-info-bg);
+  --sims-status-danger: var(--status-danger);
+  --sims-status-danger-bg: var(--status-danger-bg);
+
+  --sims-font-display: var(--font-display);
+  --sims-font-body: var(--font-body);
+  --sims-font-mono: var(--font-mono);
+}
