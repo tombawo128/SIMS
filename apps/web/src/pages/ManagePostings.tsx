@@ -111,7 +111,7 @@ export function ManagePostings() {
             className='manage-postings-pl-9-1'
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search postings"
+            aria-label="Search postings"
           />
         </div>
       </div>
