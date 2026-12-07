@@ -19,7 +19,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { APP_NAME, NAV_BY_ROLE, ROLE_LABELS, type NavIcon, type NavItem } from '@sims/shared';
+import { NAV_BY_ROLE, ROLE_LABELS, type NavIcon, type NavItem } from '@sims/shared';
 import { useAuth } from '@/context/AuthContext';
 import { Avatar, useToast } from '@/components/ui';
 import { cn } from '@/lib/utils';
