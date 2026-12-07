@@ -23,6 +23,7 @@ type SystemAlert = {
 type AuditLog = {
   id: number; actor_id: string | null; entity: string; entity_id: string | null;
   action: string; metadata: Record<string, unknown>; created_at: string;
+  actor_name?: string | null; actor_email?: string | null;
 };
 type PlatformAnalytics = {
   users_total: number; students: number; university_staff: number; company_staff: number;
@@ -134,7 +135,12 @@ export function ActivityLogs() {
         .select('id,actor_id,entity,entity_id,action,metadata,created_at')
         .order('created_at', { ascending: false }).limit(250);
       if (error) throw error;
-      return (data ?? []) as AuditLog[];
+      const records = (data ?? []) as AuditLog[];
+      const actorIds = [...new Set(records.map((row) => row.actor_id).filter((id): id is string => Boolean(id)))];
+      if (!actorIds.length) return records;
+      const { data: actors } = await supabase.from('profiles').select('id,full_name,email').in('id', actorIds);
+      const actorMap = new Map((actors ?? []).map((actor) => [actor.id, actor]));
+      return records.map((row) => ({ ...row, actor_name: actorMap.get(row.actor_id ?? '')?.full_name ?? null, actor_email: actorMap.get(row.actor_id ?? '')?.email ?? null }));
     },
     enabled: profile?.role === 'platform_admin',
   });
@@ -146,8 +152,8 @@ export function ActivityLogs() {
       (!term || [row.action, row.entity, row.entity_id ?? '', shortId(row.actor_id), JSON.stringify(row.metadata ?? {})].join(' ').toLowerCase().includes(term)));
   }, [rows, search, entity]);
   const exportRows = () => downloadCsv('sims-activity-logs.csv', toCsv(
-    ['Timestamp', 'Actor ID', 'Action', 'Entity', 'Entity ID', 'Metadata'],
-    filtered.map((row) => [dateLabel(row.created_at), row.actor_id ?? 'System', row.action, row.entity, row.entity_id ?? '', JSON.stringify(row.metadata ?? {})]),
+    ['Timestamp', 'Actor', 'Actor email', 'Action', 'Entity', 'Entity ID', 'Metadata'],
+    filtered.map((row) => [dateLabel(row.created_at), row.actor_name ?? row.actor_id ?? 'System', row.actor_email ?? '', row.action, row.entity, row.entity_id ?? '', JSON.stringify(row.metadata ?? {})]),
   ));
   const today = rows.filter((row) => new Date(row.created_at).toDateString() === new Date().toDateString()).length;
 
@@ -168,7 +174,7 @@ export function ActivityLogs() {
       <QueryState loading={logs.isLoading} error={logs.error} retry={() => void logs.refetch()}>
         {filtered.length === 0 ? <EmptyState icon={<Activity />} title="No matching activity" description={rows.length ? "Change the search or entity filter to see more events." : "Audited platform actions will appear here."} /> :
           <div className="admin-console-table-wrap"><table className="admin-console-table"><thead><tr><th>Event</th><th>Actor</th><th>Entity</th><th>Record</th><th>When</th></tr></thead><tbody>
-            {filtered.map((row) => <tr key={row.id}><td><strong>{row.action.replaceAll('_', ' ')}</strong><small>{row.metadata && Object.keys(row.metadata).length ? JSON.stringify(row.metadata) : 'No additional metadata'}</small></td><td><code>{shortId(row.actor_id)}</code></td><td>{row.entity.replaceAll('_', ' ')}</td><td><code>{row.entity_id ? shortId(row.entity_id) : '—'}</code></td><td>{dateLabel(row.created_at)}</td></tr>)}
+            {filtered.map((row) => <tr key={row.id}><td><strong>{row.action.replaceAll('_', ' ')}</strong><small>{row.metadata && Object.keys(row.metadata).length ? JSON.stringify(row.metadata) : 'No additional metadata'}</small></td><td><strong>{row.actor_name ?? 'System / unavailable'}</strong><small>{row.actor_email ?? shortId(row.actor_id)}</small></td><td>{row.entity.replaceAll('_', ' ')}</td><td><code>{row.entity_id ? shortId(row.entity_id) : '—'}</code></td><td>{dateLabel(row.created_at)}</td></tr>)}
           </tbody></table></div>}
       </QueryState>
     </Card>
