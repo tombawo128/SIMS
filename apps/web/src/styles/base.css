@@ -44,3 +44,12 @@ table { border-collapse: collapse; border-spacing: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Search fields: keep the control visually clean; accessible names remain on inputs. */
+[class*="search"] input::placeholder,
+[class*="toolbar"] input[type="search"]::placeholder,
+[class*="relative"] > svg + input::placeholder {
+  color: transparent;
+  opacity: 0;
+}
