@@ -230,105 +230,146 @@ export function Applications() {
           }
         />
       ) : (
-        <Card className='applications-overflow-hidden-1'>
-          <Table className='applications-border-0-1'>
-            <thead>
-              <tr>
-                <Th>{isStudent ? 'Opportunity' : 'Applicant'}</Th>
-                <Th>Context</Th>
-                <Th>Status</Th>
-                <Th>Applied</Th>
-                <Th className='applications-text-right-1'>Actions</Th>
-              </tr>
-            </thead>
-            <tbody className='applications-divide-y-1'>
-              {filtered.map((application) => (
-                <tr key={application.id} className='applications-bg-slate-5070-1'>
-                  <Td>
-                    <div className='applications-flex-2'>
-                      <Avatar name={isStudent ? application.posting?.title ?? 'Role' : application.student?.full_name ?? 'Applicant'} />
-                      <div className='applications-min-w-0-1'>
-                        <p className='applications-truncate-1'>
-                          {isStudent ? application.posting?.title ?? 'Opportunity' : application.student?.full_name ?? 'Applicant'}
-                        </p>
-                        <p className='applications-truncate-2'>
-                          {isStudent ? application.company?.name : application.student?.email}
-                        </p>
-                      </div>
+        {isStudent ? (
+          <div className="student-application-list" aria-label="Your applications">
+            {filtered.map((application) => (
+              <article key={application.id} className="student-application-card">
+                <div className="student-application-card__top">
+                  <div className="student-application-card__identity">
+                    <Avatar name={application.posting?.title ?? 'Opportunity'} />
+                    <div>
+                      <h2>{application.posting?.title ?? 'Opportunity'}</h2>
+                      <p>{application.company?.name ?? 'Company'}</p>
                     </div>
-                  </Td>
-                  <Td>
-                    <p className='applications-text-xs-1'>
-                      {isStudent ? application.university?.name : application.posting?.title}
-                    </p>
-                    <p className='applications-text-11px-1'>
-                      {application.posting ? POSTING_TYPE_LABELS[application.posting.type] : ''}
-                    </p>
-                  </Td>
-                  <Td>
-                    <StatusBadge status={application.status} label={APPLICATION_STATUS_LABELS[application.status]} />
-                  </Td>
-                  <Td className='applications-text-xs-2'>{formatDate(application.created_at)}</Td>
-                  <Td>
-                    <div className='applications-flex-3'>
-                      <Button size="sm" variant="ghost" onClick={() => setSelected(application)}>
-                        <Eye className='applications-h-35-1' /> View
-                      </Button>
-
-                      {isStudent && ACTIVE_STATUSES.includes(application.status) ? (
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          loading={withdraw.isPending}
-                          disabled={withdraw.isPending}
-                          onClick={async () => {
-                            try {
-                              await withdraw.mutateAsync(application.id);
-                              toast({ title: 'Application withdrawn', tone: 'info' });
-                            } catch (caught) {
-                              toast({ title: 'Could not withdraw', description: errorMessage(caught), tone: 'error' });
-                            }
-                          }}
-                        >
-                          Withdraw
+                  </div>
+                  <StatusBadge status={application.status} label={APPLICATION_STATUS_LABELS[application.status]} />
+                </div>
+                <div className="student-application-card__meta">
+                  <span>{application.posting ? POSTING_TYPE_LABELS[application.posting.type] : 'Internship'}</span>
+                  <span>Applied {formatDate(application.created_at)}</span>
+                </div>
+                <div className="student-application-card__actions">
+                  <Button size="sm" variant="secondary" onClick={() => setSelected(application)}>
+                    <Eye className='applications-h-35-1' /> View details
+                  </Button>
+                  {ACTIVE_STATUSES.includes(application.status) ? (
+                    <Button size="sm" variant="ghost" loading={withdraw.isPending} disabled={withdraw.isPending}
+                      onClick={async () => {
+                        try {
+                          await withdraw.mutateAsync(application.id);
+                          toast({ title: 'Application withdrawn', tone: 'info' });
+                        } catch (caught) {
+                          toast({ title: 'Could not withdraw', description: errorMessage(caught), tone: 'error' });
+                        }
+                      }}>
+                      Withdraw
+                    </Button>
+                  ) : null}
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <Card className='applications-overflow-hidden-1'>
+            <Table className='applications-border-0-1'>
+              <thead>
+                <tr>
+                  <Th>{isStudent ? 'Opportunity' : 'Applicant'}</Th>
+                  <Th>Context</Th>
+                  <Th>Status</Th>
+                  <Th>Applied</Th>
+                  <Th className='applications-text-right-1'>Actions</Th>
+                </tr>
+              </thead>
+              <tbody className='applications-divide-y-1'>
+                {filtered.map((application) => (
+                  <tr key={application.id} className='applications-bg-slate-5070-1'>
+                    <Td>
+                      <div className='applications-flex-2'>
+                        <Avatar name={isStudent ? application.posting?.title ?? 'Role' : application.student?.full_name ?? 'Applicant'} />
+                        <div className='applications-min-w-0-1'>
+                          <p className='applications-truncate-1'>
+                            {isStudent ? application.posting?.title ?? 'Opportunity' : application.student?.full_name ?? 'Applicant'}
+                          </p>
+                          <p className='applications-truncate-2'>
+                            {isStudent ? application.company?.name : application.student?.email}
+                          </p>
+                        </div>
+                      </div>
+                    </Td>
+                    <Td>
+                      <p className='applications-text-xs-1'>
+                        {isStudent ? application.university?.name : application.posting?.title}
+                      </p>
+                      <p className='applications-text-11px-1'>
+                        {application.posting ? POSTING_TYPE_LABELS[application.posting.type] : ''}
+                      </p>
+                    </Td>
+                    <Td>
+                      <StatusBadge status={application.status} label={APPLICATION_STATUS_LABELS[application.status]} />
+                    </Td>
+                    <Td className='applications-text-xs-2'>{formatDate(application.created_at)}</Td>
+                    <Td>
+                      <div className='applications-flex-3'>
+                        <Button size="sm" variant="ghost" onClick={() => setSelected(application)}>
+                          <Eye className='applications-h-35-1' /> View
                         </Button>
-                      ) : null}
 
-                      {isCompany && ACTIVE_STATUSES.includes(application.status) ? (
-                        <>
-                          {application.status === 'submitted' ? (
-                            <Button size="sm" variant="secondary" loading={review.isPending} disabled={review.isPending} onClick={() => doReview(application, 'under_review')}>
-                              Review
-                            </Button>
-                          ) : null}
-                          {application.status !== 'shortlisted' ? (
-                            <Button size="sm" variant="secondary" loading={review.isPending} disabled={review.isPending} onClick={() => doReview(application, 'shortlisted')}>
-                              Shortlist
-                            </Button>
-                          ) : null}
-                          <Button size="sm" variant="outline" onClick={() => openAccept(application)}>
-                            <Check className='applications-h-35-1' /> Accept
-                          </Button>
+                        {isStudent && ACTIVE_STATUSES.includes(application.status) ? (
                           <Button
                             size="sm"
-                            variant="danger"
-                            onClick={() => {
-                              setRejecting(application);
-                              setRejectReason('');
-                              setActionError('');
+                            variant="secondary"
+                            loading={withdraw.isPending}
+                            disabled={withdraw.isPending}
+                            onClick={async () => {
+                              try {
+                                await withdraw.mutateAsync(application.id);
+                                toast({ title: 'Application withdrawn', tone: 'info' });
+                              } catch (caught) {
+                                toast({ title: 'Could not withdraw', description: errorMessage(caught), tone: 'error' });
+                              }
                             }}
                           >
-                            <X className='applications-h-35-1' /> Reject
+                            Withdraw
                           </Button>
-                        </>
-                      ) : null}
-                    </div>
-                  </Td>
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-        </Card>
+                        ) : null}
+
+                        {isCompany && ACTIVE_STATUSES.includes(application.status) ? (
+                          <>
+                            {application.status === 'submitted' ? (
+                              <Button size="sm" variant="secondary" loading={review.isPending} disabled={review.isPending} onClick={() => doReview(application, 'under_review')}>
+                                Review
+                              </Button>
+                            ) : null}
+                            {application.status !== 'shortlisted' ? (
+                              <Button size="sm" variant="secondary" loading={review.isPending} disabled={review.isPending} onClick={() => doReview(application, 'shortlisted')}>
+                                Shortlist
+                              </Button>
+                            ) : null}
+                            <Button size="sm" variant="outline" onClick={() => openAccept(application)}>
+                              <Check className='applications-h-35-1' /> Accept
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="danger"
+                              onClick={() => {
+                                setRejecting(application);
+                                setRejectReason('');
+                                setActionError('');
+                              }}
+                            >
+                              <X className='applications-h-35-1' /> Reject
+                            </Button>
+                          </>
+                        ) : null}
+                      </div>
+                    </Td>
+                  </tr>
+                ))}
+              </tbody>
+            </Table>
+          </Card>
+        )}
       )}
 
       <Modal
