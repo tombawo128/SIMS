@@ -1,7 +1,6 @@
-/* SIMS stylesheet entry. Legacy visual overrides load first; the design foundation and page styles take precedence. */
-@import './styles/product-overhaul.css';
-@import './styles/sims-midnight-theme.css';
-
+/* SIMS stylesheet entry. The teal design foundation is authoritative.
+ * product-overhaul.css is no longer imported: its navy gradients and !important rules overrode the teal system.
+ * If a non-admin page still needs a rule from it, migrate that rule into the page's own stylesheet instead of re-importing the file. */
 @import './styles/tokens.css';
 @import './styles/base.css';
 @import './styles/components.css';
@@ -29,4 +28,6 @@
 @import './styles/pages/not-found.css';
 @import './styles/pages/users.css';
 @import './styles/pages/admin-polish.css';
+@import './styles/pages/admin-workspaces.css';
+@import './styles/pages/settings.css';
 @import './styles/pages/integration-centre.css';
