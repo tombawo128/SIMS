@@ -74,7 +74,7 @@ export function Postings() {
                 className='postings-pl-9-1'
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Title, keywords, or description"
+                aria-label="Search opportunities by title or keywords"
               />
             </div>
           </Field>
