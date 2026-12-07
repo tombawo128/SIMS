@@ -30,5 +30,6 @@
 @import './styles/pages/users.css';
 @import './styles/pages/admin-polish.css';
 @import './admin-workspaces.css';
+@import './styles/admin-console-pages.css';
 @import '../../../packages/shared/src/settings.css';
 @import './styles/pages/integration-centre.css';
