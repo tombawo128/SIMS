@@ -1,14 +1,14 @@
-import { createWebhookEgressClient } from './webhook-egress.ts';
+import { validateWebhookEgressProxyUrl } from './webhook-egress.ts';
 
-Deno.test('webhook egress client requires a configured proxy', () => {
+Deno.test('webhook egress proxy URL is required', () => {
   let threw = false;
-  try { createWebhookEgressClient(undefined); } catch (error) {
+  try { validateWebhookEgressProxyUrl(undefined); } catch (error) {
     threw = error instanceof Error && error.message.includes('not configured');
   }
   if (!threw) throw new Error('Missing proxy must fail closed');
 });
 
-Deno.test('webhook egress client rejects insecure or ambiguous proxy URLs', () => {
+Deno.test('webhook egress proxy URL rejects insecure or ambiguous values', () => {
   for (const value of [
     'http://proxy.example.com',
     'https://user:pass@proxy.example.com',
@@ -18,13 +18,12 @@ Deno.test('webhook egress client rejects insecure or ambiguous proxy URLs', () =
     'not-a-url',
   ]) {
     let threw = false;
-    try { createWebhookEgressClient(value); } catch { threw = true; }
+    try { validateWebhookEgressProxyUrl(value); } catch { threw = true; }
     if (!threw) throw new Error('Unsafe proxy URL was accepted: ' + value);
   }
 });
 
-Deno.test('webhook egress client creates a proxy-only HTTP client', () => {
-  const client = createWebhookEgressClient('https://egress-proxy.example.com');
-  if (!client || typeof client.close !== 'function') throw new Error('Expected a Deno HTTP client');
-  client.close();
+Deno.test('webhook egress proxy URL accepts only a bare HTTPS origin', () => {
+  const result = validateWebhookEgressProxyUrl('https://egress-proxy.example.com');
+  if (result !== 'https://egress-proxy.example.com') throw new Error('Unexpected normalized proxy URL');
 });
