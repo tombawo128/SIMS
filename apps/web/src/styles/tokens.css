@@ -1,68 +1,67 @@
-/* SIMS design tokens — the single source of truth for colour, type and shape. */
+/* SIMS design tokens — Navy / Cloud / Lime. */
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap");
 :root {
-  --teal-deep: #0a3d3a;
-  --teal: #11766c;
-  --teal-soft: #d7ebe6;
-  --sun: #f5b82e;
-  --sun-soft: #fff4d1;
-  --ink: #12282a;
-  --muted: #4f6668;
-  --faint: #7b9193;
-  --line: #cfe0db;
-  --bg: #f2f7f5;
-  --paper: #ffffff;
-  --on-dark: #b8d6d1;
-  --on-dark-faint: #8fb5af;
-
-  --status-ok: #17703f;
-  --status-ok-bg: #dcf2e5;
-  --status-wait: #8a5200;
-  --status-wait-bg: #fdecc4;
-  --status-info: #2349a8;
-  --status-info-bg: #dfe8fb;
-  --status-danger: #b3261e;
-  --status-danger-bg: #fdf0ef;
-
+  --brand-navy: #102C4D;
+  --brand-cloud: #F7FAFC;
+  --brand-lime: #DBFF00;
+  --teal-deep: var(--brand-navy);
+  --teal: var(--brand-navy);
+  --teal-soft: #E9EDF0;
+  --sun: var(--brand-lime);
+  --sun-soft: #F4F9D7;
+  --ink: var(--brand-navy);
+  --muted: #617080;
+  --faint: #7D8994;
+  --line: #DCE2E7;
+  --bg: var(--brand-cloud);
+  --paper: #FFFFFF;
+  --on-dark: #E8EDF1;
+  --on-dark-faint: #C5CED6;
+  --status-ok: #17703F;
+  --status-ok-bg: #DCF2E5;
+  --status-wait: #8A5200;
+  --status-wait-bg: #FDECC4;
+  --status-info: #102C4D;
+  --status-info-bg: #E9EDF0;
+  --status-danger: #B3261E;
+  --status-danger-bg: #FDF0EF;
   --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --font-body: "Instrument Sans", "Trebuchet MS", system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
   --radius-pill: 999px;
   --radius-panel: 24px;
   --radius-input: 14px;
   --radius-file: 6px 24px 24px 24px;
-  --shadow-floating: 0 28px 48px -16px rgba(10, 61, 58, .35);
+  --shadow-floating: 0 28px 48px -16px rgba(16, 44, 77, .22);
   --content-width: 80rem;
   --page-gutter: 24px;
   --motion-fast: 150ms ease;
-}
-
-@media (min-width: 768px) {
-  :root { --page-gutter: 32px; }
-}
-
-/*
- * Compatibility aliases for existing component/page styles.
- * New styles should use the canonical tokens above; these aliases keep older
- * SIMS-prefixed selectors on exactly the same palette instead of falling back
- * to invalid or browser-default colours.
- */
-:root {
+  --sims-navy: var(--brand-navy);
+  --sims-white: var(--brand-cloud);
+  --sims-lime: var(--brand-lime);
+  --sims-navy-strong: #0B2039;
+  --sims-navy-soft: #1C3C5D;
+  --sims-line: var(--line);
+  --sims-muted: var(--muted);
+  --sims-surface: #FFFFFF;
+  --canvas: var(--brand-cloud);
+  --surface: #FFFFFF;
+  --brand-900: var(--brand-navy);
+  --brand-800: #1A3B5C;
+  --brand-700: var(--brand-navy);
+  --brand-600: #244565;
+  --brand-100: #EEF1F3;
   --sims-teal-deep: var(--teal-deep);
   --sims-teal: var(--teal);
   --sims-teal-soft: var(--teal-soft);
   --sims-sun: var(--sun);
   --sims-sun-soft: var(--sun-soft);
   --sims-ink: var(--ink);
-  --sims-muted: var(--muted);
   --sims-faint: var(--faint);
-  --sims-line: var(--line);
   --sims-bg: var(--bg);
   --sims-paper: var(--paper);
   --sims-on-dark: var(--on-dark);
   --sims-on-dark-faint: var(--on-dark-faint);
-
   --sims-status-ok: var(--status-ok);
   --sims-status-ok-bg: var(--status-ok-bg);
   --sims-status-wait: var(--status-wait);
@@ -71,8 +70,8 @@
   --sims-status-info-bg: var(--status-info-bg);
   --sims-status-danger: var(--status-danger);
   --sims-status-danger-bg: var(--status-danger-bg);
-
   --sims-font-display: var(--font-display);
   --sims-font-body: var(--font-body);
   --sims-font-mono: var(--font-mono);
 }
+@media (min-width: 768px) { :root { --page-gutter: 32px; } }
