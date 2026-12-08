@@ -904,3 +904,245 @@
 @media(max-width:720px){.student-dashboard{gap:16px}.student-dashboard__welcome{min-height:0;padding:25px 23px}.student-dashboard__welcome-art{display:none}.student-dashboard__stats{gap:10px}.student-dashboard__stat{padding:14px;grid-template-columns:36px minmax(0,1fr);column-gap:9px}.student-dashboard__stat-icon{width:36px;height:36px}.student-dashboard__stat strong{font-size:23px}.student-dashboard__main{gap:15px}.student-dashboard__side-column{grid-template-columns:minmax(0,1fr)}.student-dashboard__panel{padding:18px}.student-dashboard__placement-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:440px){.student-dashboard__stats{grid-template-columns:repeat(2,minmax(0,1fr))}.student-dashboard__stat{padding:12px}.student-dashboard__stat small{white-space:normal}.student-dashboard__welcome-actions{align-items:stretch;flex-direction:column}.student-dashboard__welcome-actions a{width:100%}.student-dashboard__panel-heading{flex-direction:column}.student-dashboard__placement-summary{flex-wrap:wrap}.student-dashboard__placement-summary .student-dashboard__text-link{margin-left:60px}.student-dashboard__placement-meta{grid-template-columns:minmax(0,1fr)}.student-dashboard__application{align-items:flex-start;flex-wrap:wrap}.student-dashboard__application .badge{margin-left:53px}}
 @media(prefers-reduced-motion:reduce){.student-dashboard *{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+
+
+/* Student workspace parity: use the same page frame, palette and surfaces as admin. */
+.student-portal-page,
+.student-dashboard.student-portal-page {
+  display:grid;
+  align-content:start;
+  gap:24px;
+  width:100%;
+  min-width:0;
+  max-width:var(--content-width);
+  margin-inline:auto;
+  color:var(--sims-ink);
+  font-family:var(--sims-font-body);
+}
+.student-portal-page :where(h1,h2,h3,h4,strong,.card-header__title) { color:var(--sims-ink); }
+.student-portal-page :where(p,small,.muted) { overflow-wrap:anywhere; }
+.student-portal-page :where(.page-hero,.settings-hero,.dashboard-overview,.profile-hero,.student-dashboard__welcome) {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+  min-width:0;
+  margin:0;
+  padding:32px 36px!important;
+  border:1px solid var(--sims-teal-deep)!important;
+  border-radius:6px 32px 32px 32px!important;
+  background:var(--sims-teal-deep)!important;
+  color:#fff!important;
+  box-shadow:none!important;
+}
+.student-portal-page :where(.page-hero h1,.settings-hero h1,.dashboard-overview h1,.profile-hero h1,.student-dashboard__welcome h1) {
+  margin:0;
+  color:#fff!important;
+  font:800 clamp(1.7rem,3.4vw,2.4rem)/1.08 var(--sims-font-display);
+  letter-spacing:-.035em;
+}
+.student-portal-page :where(.page-hero p,.settings-hero p,.dashboard-overview p,.profile-hero p,.student-dashboard__welcome p) {
+  max-width:42rem;
+  margin:12px 0 0;
+  color:var(--sims-on-dark)!important;
+  font-size:.96rem;
+  line-height:1.65;
+}
+.student-portal-page :where(.page-hero__eyebrow,.settings-eyebrow,.student-dashboard__eyebrow) {
+  display:block;
+  margin:0 0 10px;
+  color:var(--sims-sun)!important;
+  font-size:.78rem;
+  font-weight:750;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.student-portal-page .page-hero__aside,
+.student-portal-page .profile-hero__meta {
+  display:flex;
+  flex:none;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:5px;
+  padding-left:26px;
+  border-left:2px dashed rgba(255,255,255,.22);
+  color:var(--sims-on-dark);
+  text-align:right;
+}
+.student-portal-page .page-hero__aside strong {
+  color:var(--sims-sun)!important;
+  font:800 2.45rem/1 var(--sims-font-display);
+  letter-spacing:-.045em;
+  font-variant-numeric:tabular-nums;
+}
+.student-portal-page .page-hero__aside span { color:#fff; font-size:.88rem; font-weight:650; }
+.student-portal-page .page-hero__aside small { color:var(--sims-on-dark-faint); font-size:.75rem; }
+.student-portal-page :where(.card,.settings-card,.settings-aside-card,.student-application-card,.opportunities-grid>a,.placements-student-grid>a,.student-dashboard__panel) {
+  min-width:0;
+  border:1px solid var(--sims-line);
+  border-radius:var(--radius-file);
+  background:var(--sims-paper);
+  box-shadow:var(--shadow-floating);
+}
+.student-portal-page :where(.student-dashboard__stat,.student-dashboard__panel) { color:var(--sims-ink); }
+.student-portal-page :where(.btn-primary,.btn:not(.btn-secondary):not(.btn-ghost):not(.btn-outline):not(.btn-danger)) {
+  border-color:var(--sims-sun);
+  background:var(--sims-sun);
+  color:var(--sims-teal-deep);
+  font-weight:750;
+}
+.student-portal-page :where(.btn-primary,.btn:not(.btn-secondary):not(.btn-ghost):not(.btn-outline):not(.btn-danger)):hover {
+  border-color:#e6a91d;
+  background:#e6a91d;
+  color:var(--sims-teal-deep);
+}
+.student-portal-page :where(.btn-secondary,.btn-outline) {
+  border-color:var(--sims-line);
+  background:var(--sims-paper);
+  color:var(--sims-teal-deep);
+}
+.student-portal-page :where(.btn-secondary,.btn-outline):hover { border-color:var(--sims-teal); background:var(--sims-bg); color:var(--sims-teal-deep); }
+.student-portal-page :where(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+  border-color:var(--sims-line);
+  border-radius:var(--radius-input);
+  background:var(--sims-paper);
+  color:var(--sims-ink);
+}
+.student-portal-page :where(input,select,textarea):focus-visible,
+.student-portal-page :where(button,a):focus-visible {
+  outline:3px solid var(--sims-sun);
+  outline-offset:3px;
+}
+.student-portal-page :where(.tabs,[role=tablist]) { max-width:100%; border-color:var(--sims-line); }
+.student-portal-page :where(.tabs button[aria-selected=true],[role=tab][aria-selected=true]) {
+  background:var(--sims-teal-deep);
+  color:#fff;
+}
+.student-portal-page :where(a:not(.btn)) { color:var(--sims-teal); }
+.student-portal-page :where(a:not(.btn)):hover { color:var(--sims-teal-deep); }
+.student-portal-page .student-dashboard__welcome { min-height:176px; }
+.student-portal-page .student-dashboard__welcome-copy { max-width:650px; }
+.student-portal-page .student-dashboard__welcome h1 { margin:0; }
+.student-portal-page .student-dashboard__welcome p { max-width:42rem; }
+.student-portal-page .student-dashboard__welcome-art { opacity:.9; }
+.student-portal-page .student-dashboard__art-orbit { border-color:rgba(245,184,46,.42); }
+.student-portal-page .student-dashboard__art-card { color:var(--sims-sun); border-radius:14px 14px 14px 4px; }
+.student-portal-page .student-dashboard__art-card span { color:var(--sims-on-dark); }
+.student-portal-page .student-dashboard__art-card strong { color:#fff; }
+.student-portal-page .student-dashboard__primary-action {
+  border:1px solid var(--sims-sun);
+  background:var(--sims-sun);
+  color:var(--sims-teal-deep)!important;
+}
+.student-portal-page .student-dashboard__primary-action:hover { background:#e6a91d; }
+.student-portal-page .student-dashboard__secondary-action { border-color:rgba(255,255,255,.35); color:#fff!important; }
+.student-portal-page .student-dashboard__stats {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  overflow:hidden;
+  gap:0;
+  border:1px solid var(--sims-line);
+  border-radius:var(--radius-file);
+  background:var(--sims-paper);
+}
+.student-portal-page .student-dashboard__stat {
+  display:grid;
+  min-width:0;
+  grid-template-columns:42px minmax(0,1fr);
+  column-gap:12px;
+  padding:21px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.student-portal-page .student-dashboard__stat:not(:first-child) { border-left:2px dashed var(--sims-line); }
+.student-portal-page .student-dashboard__stat-icon,
+.student-portal-page .student-dashboard__company-mark,
+.student-portal-page .student-dashboard__empty-icon,
+.student-portal-page .student-dashboard__opportunity-icon,
+.student-portal-page .student-dashboard__application-mark {
+  background:var(--sims-teal-soft);
+  color:var(--sims-teal-deep);
+}
+.student-portal-page .student-dashboard__stat-label,
+.student-portal-page .student-dashboard__panel-heading p,
+.student-portal-page .student-dashboard__placement-title p,
+.student-portal-page .student-dashboard__placement-meta small,
+.student-portal-page .student-dashboard__opportunity-copy small,
+.student-portal-page .student-dashboard__application-copy small,
+.student-portal-page .student-dashboard__notification small,
+.student-portal-page .student-dashboard__muted,
+.student-portal-page .student-dashboard__state { color:var(--sims-muted); }
+.student-portal-page .student-dashboard__stat strong,
+.student-portal-page .student-dashboard__panel-heading h2,
+.student-portal-page .student-dashboard__placement-title h3,
+.student-portal-page .student-dashboard__placement-meta strong,
+.student-portal-page .student-dashboard__opportunity-copy strong,
+.student-portal-page .student-dashboard__application-copy strong,
+.student-portal-page .student-dashboard__notification strong { color:var(--sims-ink); }
+.student-portal-page .student-dashboard__eyebrow--dark { color:var(--sims-teal)!important; }
+.student-portal-page .student-dashboard__text-link,
+.student-portal-page .student-dashboard__tip a { color:var(--sims-teal)!important; }
+.student-portal-page .student-dashboard__current-placement { border-top:3px solid var(--sims-sun); }
+.student-portal-page .student-dashboard__quick-links>a {
+  border-color:var(--sims-line);
+  border-radius:var(--radius-input);
+  background:var(--sims-bg);
+  color:var(--sims-teal-deep)!important;
+}
+.student-portal-page .student-dashboard__quick-links>a:hover { border-color:var(--sims-teal); background:var(--sims-teal-soft); }
+.student-portal-page .student-dashboard__notification-dot { background:var(--sims-sun); box-shadow:0 0 0 3px var(--sims-sun-soft); }
+.student-portal-page .student-dashboard__progress-track { background:var(--sims-teal-soft); }
+.student-portal-page .student-dashboard__progress-track span { background:var(--sims-teal); }
+.student-portal-page .student-dashboard__tip { border-color:var(--sims-line); border-radius:var(--radius-file); background:var(--sims-bg); }
+.student-portal-page .student-dashboard__tip>span { background:var(--sims-teal-deep); color:var(--sims-sun); }
+.student-portal-page .opportunities-grid>a:hover,
+.student-portal-page .placements-student-grid>a:hover { border-color:var(--sims-teal); box-shadow:var(--shadow-floating); }
+.student-portal-page .student-application-card__meta,
+.student-portal-page .placements-student-grid>a>div:last-of-type { border-color:var(--sims-line); color:var(--sims-muted); }
+.student-portal-page.settings-page .settings-icon,
+.student-portal-page.settings-page .settings-row-icon.blue,
+.student-portal-page.settings-page .settings-row-icon.violet,
+.student-portal-page.settings-page .settings-role { background:var(--sims-teal-soft); color:var(--sims-teal-deep); }
+.student-portal-page.settings-page .settings-master-symbol { background:var(--sims-sun); color:var(--sims-teal-deep); }
+.student-portal-page.settings-page .settings-switch input:checked+span { background:var(--sims-teal); }
+.student-portal-page.settings-page .settings-switch input:focus-visible+span { outline-color:var(--sims-sun); }
+.student-portal-page.settings-page .settings-avatar { background:var(--sims-teal-deep); color:var(--sims-sun); }
+.student-portal-page.notifications-page .notifications-overflow-hidden-1::before { background:var(--sims-sun); }
+.student-portal-page.notifications-page .notifications-bg-indigo-5040-1 { background:var(--sims-teal-soft); }
+.student-portal-page.notifications-page .notifications-bg-indigo-500-1 { background:var(--sims-teal); }
+@media(max-width:1080px) {
+  .student-portal-page .student-dashboard__stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .student-portal-page .student-dashboard__stat:nth-child(3) { border-left:0; border-top:2px dashed var(--sims-line); }
+  .student-portal-page .student-dashboard__stat:nth-child(4) { border-top:2px dashed var(--sims-line); }
+}
+@media(max-width:760px) {
+  .student-portal-page :where(.page-hero,.settings-hero,.dashboard-overview,.profile-hero,.student-dashboard__welcome) {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:17px;
+    padding:23px!important;
+  }
+  .student-portal-page .page-hero__aside,
+  .student-portal-page .profile-hero__meta {
+    width:100%;
+    align-items:flex-start;
+    padding:14px 0 0;
+    border-top:2px dashed rgba(255,255,255,.22);
+    border-left:0;
+    text-align:left;
+  }
+  .student-portal-page .student-dashboard__welcome-art { display:none; }
+  .student-portal-page .student-dashboard__stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .student-portal-page .student-dashboard__stat { padding:16px; }
+}
+@media(max-width:480px) {
+  .student-portal-page { gap:18px; }
+  .student-portal-page :where(.page-hero,.settings-hero,.dashboard-overview,.profile-hero,.student-dashboard__welcome) { padding:19px!important; border-radius:6px 22px 22px 22px!important; }
+  .student-portal-page .student-dashboard__stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .student-portal-page .student-dashboard__stat { grid-template-columns:34px minmax(0,1fr); gap:8px; padding:13px 10px; }
+  .student-portal-page .student-dashboard__stat-icon { width:34px; height:34px; }
+  .student-portal-page .student-dashboard__stat strong { font-size:1.35rem; }
+}
