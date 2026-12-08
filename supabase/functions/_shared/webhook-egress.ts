@@ -1,7 +1,7 @@
 // Every webhook request must traverse an explicitly configured HTTPS egress proxy.
 // The proxy is the connection-time enforcement point: it must resolve the target itself,
 // reject private/reserved IPs on the actual outbound connection, and allow CONNECT only to :443.
-export function createWebhookEgressClient(proxyUrl: string | undefined): Deno.HttpClient {
+export function validateWebhookEgressProxyUrl(proxyUrl: string | undefined): string {
   if (!proxyUrl) throw new Error('Webhook egress proxy is not configured');
 
   let parsed: URL;
@@ -16,5 +16,10 @@ export function createWebhookEgressClient(proxyUrl: string | undefined): Deno.Ht
     throw new Error('Webhook egress proxy must be an HTTPS origin on port 443 without credentials or a path');
   }
 
-  return Deno.createHttpClient({ proxy: { url: parsed.origin } });
+  return parsed.origin;
+}
+
+export function createWebhookEgressClient(proxyUrl: string | undefined): Deno.HttpClient {
+  const validatedProxyUrl = validateWebhookEgressProxyUrl(proxyUrl);
+  return Deno.createHttpClient({ proxy: { url: validatedProxyUrl } });
 }
