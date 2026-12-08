@@ -253,6 +253,79 @@ export function Dashboard() {
                 },
               ];
 
+  if (role === 'student') {
+    const completedPlacements = (placements.data ?? []).filter((placement) => placement.status === 'completed').length;
+    const applicationProgress = applications.data?.length
+      ? Math.round((activeApplications.length / applications.data.length) * 100)
+      : 0;
+
+    return (
+      <main className="student-dashboard">
+        <section className="student-dashboard__welcome">
+          <div className="student-dashboard__welcome-copy">
+            <span className="student-dashboard__eyebrow">STUDENT WORKSPACE</span>
+            <h1>Welcome back, {firstName}</h1>
+            <p>Your internship journey, applications and weekly progress — all in one place.</p>
+            <div className="student-dashboard__welcome-actions">
+              <Link to="/postings" className="student-dashboard__primary-action">Explore opportunities <ArrowRight size={17} /></Link>
+              <Link to="/applications" className="student-dashboard__secondary-action">Track applications</Link>
+            </div>
+          </div>
+          <div className="student-dashboard__welcome-art" aria-hidden="true">
+            <div className="student-dashboard__art-orbit student-dashboard__art-orbit--one" />
+            <div className="student-dashboard__art-orbit student-dashboard__art-orbit--two" />
+            <div className="student-dashboard__art-card"><GraduationCap size={34} /><span>Build your future</span><strong>One step at a time.</strong></div>
+          </div>
+        </section>
+
+        <section className="student-dashboard__stats" aria-label="Your internship summary">
+          <article className="student-dashboard__stat"><span className="student-dashboard__stat-icon"><FileCheck2 size={19}/></span><span className="student-dashboard__stat-label">Applications sent</span><strong>{applications.isLoading || applications.isError ? '—' : applications.data?.length ?? 0}</strong><small>{applications.isLoading ? 'Loading…' : applications.isError ? 'Unable to load' : `${activeApplications.length} currently in progress`}</small></article>
+          <article className="student-dashboard__stat"><span className="student-dashboard__stat-icon"><Briefcase size={19}/></span><span className="student-dashboard__stat-label">Active placement</span><strong>{placements.isLoading || placements.isError ? '—' : activePlacement ? '01' : '00'}</strong><small>{placements.isLoading ? 'Loading…' : placements.isError ? 'Unable to load' : activePlacement?.company?.name ?? 'Your placement will appear here'}</small></article>
+          <article className="student-dashboard__stat"><span className="student-dashboard__stat-icon"><BellIcon /></span><span className="student-dashboard__stat-label">Unread updates</span><strong>{notifications.isLoading || notifications.isError ? '—' : unreadNotifications}</strong><small>Notifications waiting for you</small></article>
+          <article className="student-dashboard__stat"><span className="student-dashboard__stat-icon"><GraduationCap size={19}/></span><span className="student-dashboard__stat-label">Completed placements</span><strong>{placements.isLoading || placements.isError ? '—' : completedPlacements}</strong><small>Successfully completed</small></article>
+        </section>
+
+        <div className="student-dashboard__main">
+          <div className="student-dashboard__primary-column">
+            {placements.isError ? <Alert tone="danger" title="Placement information could not be loaded"><Button size="sm" variant="secondary" onClick={() => void placements.refetch()}>Retry</Button></Alert> : null}
+            {activePlacement ? (
+              <section className="student-dashboard__panel student-dashboard__current-placement">
+                <div className="student-dashboard__panel-heading"><div><span className="student-dashboard__eyebrow student-dashboard__eyebrow--dark">YOUR CURRENT JOURNEY</span><h2>Active placement</h2><p>Keep track of your internship and supervision.</p></div><Badge tone="green">In progress</Badge></div>
+                <div className="student-dashboard__placement-summary"><div className="student-dashboard__company-mark"><Building2 size={25}/></div><div className="student-dashboard__placement-title"><h3>{activePlacement.posting?.title ?? 'Internship placement'}</h3><p>{activePlacement.company?.name ?? 'Company'}</p></div><Link to={`/placements/${activePlacement.id}`} className="student-dashboard__text-link">View placement <ArrowRight size={15}/></Link></div>
+                <div className="student-dashboard__placement-meta"><div><small>Start date</small><strong>{formatDate(activePlacement.start_date)}</strong></div><div><small>End date</small><strong>{formatDate(activePlacement.end_date)}</strong></div><div><small>Faculty supervisor</small><strong>{activePlacement.faculty_supervisor?.full_name ?? 'Not assigned'}</strong></div></div>
+              </section>
+            ) : !placements.isLoading && !placements.isError ? (
+              <section className="student-dashboard__panel student-dashboard__placement-empty"><div className="student-dashboard__empty-icon"><Briefcase size={25}/></div><div><h2>Your placement starts here</h2><p>Once you accept an internship placement, its details and progress will appear in this space.</p><Link to="/postings" className="student-dashboard__text-link">Find an opportunity <ArrowRight size={15}/></Link></div></section>
+            ) : null}
+
+            <section className="student-dashboard__panel">
+              <div className="student-dashboard__panel-heading"><div><span className="student-dashboard__eyebrow student-dashboard__eyebrow--dark">MATCH YOUR NEXT STEP</span><h2>Recommended opportunities</h2><p>Explore internships available to your university.</p></div><Link to="/postings" className="student-dashboard__text-link">View all <ArrowRight size={15}/></Link></div>
+              {recommended.isLoading ? <p className="student-dashboard__state" role="status">Finding opportunities for you…</p> : recommended.isError ? <div className="student-dashboard__state"><p>Opportunities could not be loaded.</p><Button size="sm" variant="secondary" onClick={() => void recommended.refetch()}>Try again</Button></div> : studentPostings.length === 0 ? <EmptyState title="No opportunities available yet" description="Check back soon. New internship opportunities will appear here." action={<Link to="/postings"><Button size="sm" variant="secondary">Browse opportunities</Button></Link>} /> : (
+                <div className="student-dashboard__opportunity-list">{studentPostings.map((posting) => <Link to={`/postings/${posting.id}`} key={posting.id} className="student-dashboard__opportunity"><span className="student-dashboard__opportunity-icon"><Briefcase size={19}/></span><span className="student-dashboard__opportunity-copy"><strong>{posting.title}</strong><small>{posting.company?.name ?? 'Company'} · {POSTING_TYPE_LABELS[posting.type]}</small><small>{posting.is_remote ? 'Remote' : posting.location || 'Location not specified'}</small></span><span className="student-dashboard__opportunity-arrow"><ArrowRight size={17}/></span></Link>)}</div>
+              )}
+            </section>
+
+            <section className="student-dashboard__panel">
+              <div className="student-dashboard__panel-heading"><div><span className="student-dashboard__eyebrow student-dashboard__eyebrow--dark">KEEP AN EYE ON IT</span><h2>Recent applications</h2><p>Follow the progress of your internship applications.</p></div><Link to="/applications" className="student-dashboard__text-link">All applications <ArrowRight size={15}/></Link></div>
+              {applications.isLoading ? <p className="student-dashboard__state" role="status">Loading your applications…</p> : applications.isError ? <div className="student-dashboard__state"><p>Your applications could not be loaded.</p><Button size="sm" variant="secondary" onClick={() => void applications.refetch()}>Try again</Button></div> : recentApplications.length === 0 ? <EmptyState title="No applications yet" description="When you apply for an opportunity, you can follow its progress here." action={<Link to="/postings"><Button size="sm" variant="secondary">Explore opportunities</Button></Link>} /> : (
+                <div className="student-dashboard__application-list">{recentApplications.slice(0,4).map((application) => <Link to="/applications" key={application.id} className="student-dashboard__application"><span className="student-dashboard__application-mark"><FileCheck2 size={18}/></span><span className="student-dashboard__application-copy"><strong>{application.posting?.title ?? 'Internship application'}</strong><small>{application.company?.name ?? 'Company'} · Applied {formatDate(application.applied_at ?? application.created_at)}</small></span><Badge tone="slate">{APPLICATION_STATUS_LABELS[application.status]}</Badge></Link>)}</div>
+              )}
+              <div className="student-dashboard__progress"><div><span>Applications in progress</span><strong>{applications.isLoading || applications.isError ? '—' : `${activeApplications.length} of ${applications.data?.length ?? 0}`}</strong></div><div className="student-dashboard__progress-track"><span style={{width:`${applicationProgress}%`}}/></div></div>
+            </section>
+          </div>
+
+          <aside className="student-dashboard__side-column">
+            <section className="student-dashboard__panel student-dashboard__quick-panel"><div className="student-dashboard__panel-heading"><div><span className="student-dashboard__eyebrow student-dashboard__eyebrow--dark">SHORTCUTS</span><h2>Quick actions</h2></div></div><div className="student-dashboard__quick-links"><QuickLink to="/postings" icon={<Briefcase size={18}/>} label="Browse opportunities"/><QuickLink to="/applications" icon={<FileCheck2 size={18}/>} label="My applications"/><QuickLink to="/placements" icon={<ClipboardList size={18}/>} label="My placements"/><QuickLink to="/profile" icon={<Users size={18}/>} label="My profile"/></div></section>
+            <section className="student-dashboard__panel student-dashboard__notifications"><div className="student-dashboard__panel-heading"><div><span className="student-dashboard__eyebrow student-dashboard__eyebrow--dark">STAY INFORMED</span><h2>Latest updates</h2></div><Link to="/notifications" className="student-dashboard__text-link">See all</Link></div>
+              {notifications.isLoading ? <p className="student-dashboard__state" role="status">Loading updates…</p> : notifications.isError ? <div className="student-dashboard__state"><p>Updates could not be loaded.</p><Button size="sm" variant="secondary" onClick={() => void notifications.refetch()}>Try again</Button></div> : (notifications.data ?? []).length === 0 ? <p className="student-dashboard__muted">You’re all caught up. New updates will appear here.</p> : <div className="student-dashboard__notification-list">{(notifications.data ?? []).slice(0,4).map((notification) => <Link to={notification.link ?? '/notifications'} key={notification.id} className="student-dashboard__notification"><span className={notification.read_at ? 'student-dashboard__notification-dot is-read' : 'student-dashboard__notification-dot'}/><span><strong>{notification.title}</strong><small>{notification.body}</small></span></Link>)}</div>}
+            </section>
+            <section className="student-dashboard__tip"><span><GraduationCap size={20}/></span><div><strong>Make your profile stand out</strong><p>Keep your profile details current so supervisors and placement teams have the right information.</p><Link to="/profile">Review your profile <ArrowRight size={14}/></Link></div></section>
+          </aside>
+        </div>
+      </main>
+    );
+  }
+
   if (String(role) === 'platform_admin') {
     const tenantRows = [
       { label: 'Universities', count: universities.data?.length ?? 0, loading: universities.isLoading, error: universities.isError, to: '/tenants', icon: <GraduationCap className="platform-dashboard__tenant-icon" /> },
