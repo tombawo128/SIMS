@@ -210,11 +210,35 @@ export function SettingsPage() {
         .account-settings-page .settings-display-option strong{display:block;color:#183b36;font-size:14px}
         .account-settings-page .settings-display-option small{display:block;margin-top:5px;color:#647875;font-size:12px;line-height:1.5}
         .account-settings-page .settings-local-note{margin:14px 0 0;color:#647875;font-size:12px}
+        .student-portal-page .settings-notifications-card{padding:32px}
+        .student-portal-page .settings-notifications-head{align-items:flex-start;margin-bottom:28px}
+        .student-portal-page .settings-notifications-heading{min-width:0}
+        .student-portal-page .settings-section-kicker{display:block;margin:0 0 7px;color:#11766c;font-size:10px;font-weight:800;letter-spacing:.13em}
+        .student-portal-page .settings-notifications-heading h2{margin:0 0 7px;font-size:22px;line-height:1.25}
+        .student-portal-page .settings-notifications-heading p{max-width:650px;font-size:14px;line-height:1.65}
+        .student-portal-page .settings-notifications-master{align-items:center;min-height:100px;margin-bottom:28px;padding:22px 24px;background:#f2f8f5;border-color:#d6e8df}
+        .student-portal-page .settings-notifications-master .settings-master-copy{align-items:flex-start;max-width:calc(100% - 64px)}
+        .student-portal-page .settings-notifications-master .settings-master-copy>div:last-child{min-width:0}
+        .student-portal-page .settings-notifications-master .settings-master-copy small{max-width:560px;line-height:1.6}
+        .student-portal-page .settings-notification-group-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:13px}
+        .student-portal-page .settings-notification-group-head strong{display:block;color:#183b36;font-size:15px;font-weight:750}
+        .student-portal-page .settings-notification-group-head small{display:block;margin-top:4px;color:#647875;font-size:12px}
+        .student-portal-page .settings-notification-group-head>span{flex:0 0 auto;padding:6px 10px;border-radius:999px;background:#e8f2ef;color:#0a5149;font-size:11px;font-weight:750}
+        .student-portal-page .settings-notification-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+        .student-portal-page .settings-notification-option{display:flex;min-width:0;min-height:205px;flex-direction:column;align-items:flex-start;padding:18px;border:1px solid #dce8e3;border-radius:15px;background:#fff;transition:border-color .18s,background .18s}
+        .student-portal-page .settings-notification-option:hover{border-color:#9dc9ba;background:#fbfdfc}
+        .student-portal-page .settings-notification-option-top{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+        .student-portal-page .settings-notification-option>strong{color:#183b36;font-size:14px;line-height:1.4}
+        .student-portal-page .settings-notification-option>small{display:block;margin-top:7px;color:#647875;font-size:12px;line-height:1.6}
+        .student-portal-page .settings-notification-state{margin-top:auto;padding-top:16px;color:#8a9692;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+        .student-portal-page .settings-notification-state.is-on{color:#0b7668}
+        .student-portal-page .settings-notification-option[data-disabled="true"]{opacity:.55;background:#f7f9f8}
+        .student-portal-page .settings-notification-footer{display:flex;justify-content:flex-end;margin-top:16px;color:#647875;font-size:11px}
         .account-settings-page.is-compact .settings-card{padding:22px}
         .account-settings-page.is-compact .settings-row{padding:12px 4px}
         .account-settings-page.is-reduced-motion *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
         @media(max-width:900px){.account-settings-page .settings-layout{grid-template-columns:1fr}.account-settings-page .settings-aside{grid-template-columns:repeat(2,minmax(0,1fr))}}
-        @media(max-width:620px){.account-settings-page .settings-hero{min-height:0;padding:27px 23px}.account-settings-page .settings-hero-mark{width:52px;height:52px;flex-basis:52px}.account-settings-page .settings-card{padding:20px}.account-settings-page .settings-aside{grid-template-columns:1fr}.account-settings-page .settings-display-options{grid-template-columns:1fr}}
+        @media(max-width:620px){.account-settings-page .settings-hero{min-height:0;padding:27px 23px}.account-settings-page .settings-hero-mark{width:52px;height:52px;flex-basis:52px}.account-settings-page .settings-card{padding:20px}.account-settings-page .settings-aside{grid-template-columns:1fr}.account-settings-page .settings-display-options{grid-template-columns:1fr}.student-portal-page .settings-notifications-card{padding:20px}.student-portal-page .settings-notifications-head{gap:12px;margin-bottom:20px}.student-portal-page .settings-notifications-heading h2{font-size:19px}.student-portal-page .settings-notifications-master{align-items:flex-start;padding:17px}.student-portal-page .settings-notification-group-head{align-items:flex-start;flex-direction:column;gap:9px}.student-portal-page .settings-notification-grid{grid-template-columns:1fr}.student-portal-page .settings-notification-option{min-height:0}.student-portal-page .settings-notification-option-top{margin-bottom:12px}.student-portal-page .settings-notification-state{padding-top:12px}.student-portal-page .settings-notification-footer{justify-content:flex-start}}
       `}</style>
 
       <header className="settings-hero">
@@ -228,25 +252,42 @@ export function SettingsPage() {
 
       <div className="settings-layout">
         <section className="settings-main">
-          <section className="settings-card" aria-labelledby="settings-notifications-title">
-            <div className="settings-card-head">
+          <section className="settings-card settings-notifications-card" aria-labelledby="settings-notifications-title">
+            <div className="settings-card-head settings-notifications-head">
               <div className="settings-icon"><Bell size={20} /></div>
-              <div><h2 id="settings-notifications-title">Notification preferences</h2><p>Choose the updates that appear in your SIMS notification centre.</p></div>
+              <div className="settings-notifications-heading">
+                <span className="settings-section-kicker">STAY INFORMED</span>
+                <h2 id="settings-notifications-title">Notification preferences</h2>
+                <p>Choose which updates SIMS sends to your notification centre. You can change these preferences at any time.</p>
+              </div>
             </div>
             {preferencesError ? <Alert tone="danger">{preferencesError}</Alert> : null}
             {loadingPreferences ? <p role="status">Loading your notification preferences…</p> : <>
-              <div className="settings-master">
-                <div className="settings-master-copy"><div className="settings-master-symbol"><BellRing size={18} /></div><div><strong>In-app notifications</strong><small>Master control for optional SIMS updates.</small></div></div>
+              <div className="settings-master settings-notifications-master">
+                <div className="settings-master-copy"><div className="settings-master-symbol"><BellRing size={18} /></div><div><strong>In-app notifications</strong><small>Turn optional SIMS notifications on or off. Essential account and security messages may still be delivered.</small></div></div>
                 <label className="settings-switch"><input type="checkbox" aria-label="Enable all in-app notifications" checked={preferences.in_app_notifications} disabled={savingPreference} onChange={(event) => void savePreferences({ ...preferences, in_app_notifications: event.target.checked })} /><span /></label>
               </div>
-              {preferenceOptions.map((option) => {
-                const Icon = option.icon;
-                return <div className="settings-row" key={option.key} style={{ opacity: preferences.in_app_notifications ? 1 : .52 }}>
-                  <div className="settings-row-copy"><div className={`settings-row-icon ${option.tone}`}><Icon size={17} /></div><div><strong>{option.title}</strong><small>{option.description}</small></div></div>
-                  <label className="settings-switch"><input type="checkbox" aria-label={`Enable ${option.title.toLowerCase()}`} checked={preferences[option.key]} disabled={savingPreference || !preferences.in_app_notifications} onChange={(event) => void savePreferences({ ...preferences, [option.key]: event.target.checked })} /><span /></label>
-                </div>;
-              })}
-              {savingPreference ? <p style={{ margin: '12px 0 0', color: 'var(--muted,#64748b)', fontSize: 11 }}>Saving your changes…</p> : null}
+              <div className="settings-notification-group-head">
+                <div><strong>Choose your updates</strong><small>Manage each type of notification separately.</small></div>
+                <span>{preferenceOptions.filter((option) => preferences[option.key]).length} of {preferenceOptions.length} enabled</span>
+              </div>
+              <div className="settings-notification-grid" aria-label="Notification types">
+                {preferenceOptions.map((option) => {
+                  const Icon = option.icon;
+                  return <div className="settings-notification-option" key={option.key} data-disabled={!preferences.in_app_notifications}>
+                    <div className="settings-notification-option-top">
+                      <div className={`settings-row-icon ${option.tone}`}><Icon size={18} /></div>
+                      <label className="settings-switch"><input type="checkbox" aria-label={`Enable ${option.title.toLowerCase()}`} checked={preferences[option.key]} disabled={savingPreference || !preferences.in_app_notifications} onChange={(event) => void savePreferences({ ...preferences, [option.key]: event.target.checked })} /><span /></label>
+                    </div>
+                    <strong>{option.title}</strong>
+                    <small>{option.description}</small>
+                    <span className={`settings-notification-state${preferences[option.key] && preferences.in_app_notifications ? ' is-on' : ''}`}>{preferences[option.key] && preferences.in_app_notifications ? 'Enabled' : 'Paused'}</span>
+                  </div>;
+                })}
+              </div>
+              <div className="settings-notification-footer" aria-live="polite">
+                {savingPreference ? <span>Saving your changes…</span> : <span>Changes are saved to your SIMS account automatically.</span>}
+              </div>
             </>}
           </section>
 
