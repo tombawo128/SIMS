@@ -253,7 +253,7 @@ export function Dashboard() {
                 },
               ];
 
-  if (role === 'platform_admin') {
+  if (String(role) === 'platform_admin') {
     const tenantRows = [
       { label: 'Universities', count: universities.data?.length ?? 0, loading: universities.isLoading, error: universities.isError, to: '/tenants', icon: <GraduationCap className="platform-dashboard__tenant-icon" /> },
       { label: 'Companies', count: companies.data?.length ?? 0, loading: companies.isLoading, error: companies.isError, to: '/tenants', icon: <Building2 className="platform-dashboard__tenant-icon" /> },
