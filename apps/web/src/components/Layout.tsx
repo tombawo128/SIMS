@@ -12,6 +12,8 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
   UserRound,
   Users,
   UsersRound,
@@ -19,7 +21,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { NAV_BY_ROLE, ROLE_LABELS, type NavIcon, type NavItem } from '@sims/shared';
+import { APP_NAME, NAV_BY_ROLE, ROLE_LABELS, type NavIcon, type NavItem } from '@sims/shared';
 import { useAuth } from '@/context/AuthContext';
 import { Avatar, useToast } from '@/components/ui';
 import { cn } from '@/lib/utils';
@@ -51,6 +53,8 @@ function SidebarLink({ item, onNavigate }: { item: NavItem; onNavigate?: () => v
   return (
     <NavLink
       to={item.to}
+      title={item.label}
+      aria-label={item.label}
       end={item.to === '/dashboard' || item.to === '/recycle-bin'}
       onClick={onNavigate}
       className={({ isActive }) => cn('nav-link', isActive ? 'nav-link--active' : 'nav-link--inactive')}
@@ -179,6 +183,7 @@ function NotificationBell() {
 export function Layout() {
   const { profile } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const location = useLocation();
 
   if (!profile) return null;
@@ -212,7 +217,7 @@ export function Layout() {
           'Workspace');
 
   return (
-    <div className="app-shell workspace-shell">
+    <div className={cn("app-shell workspace-shell", sidebarCollapsed && "workspace-shell--sidebar-collapsed")}>
       <aside className={cn('app-sidebar', 'workspace-sidebar', isPlatformAdmin && 'workspace-sidebar--admin')} aria-label="Primary navigation">
         <SidebarContent />
       </aside>
@@ -230,6 +235,9 @@ export function Layout() {
       <div className={cn('app-content', 'workspace-content', isPlatformAdmin && 'workspace-content--admin')}>
         <header className="app-header workspace-topbar">
           <div className="workspace-topbar__left">
+            <button type="button" onClick={() => setSidebarCollapsed((current) => !current)} className="workspace-sidebar-toggle" aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!sidebarCollapsed} title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}>
+              {sidebarCollapsed ? <PanelLeftOpen className="icon" /> : <PanelLeftClose className="icon" />}
+            </button>
             <button type="button" onClick={() => setMobileOpen(true)} className="app-header__menu" aria-label="Open navigation">
               <Menu className="icon" />
             </button>
@@ -254,6 +262,7 @@ export function Layout() {
         <main className="app-main workspace-main">
           <div className="workspace-main__inner"><Outlet /></div>
         </main>
+        <footer className="workspace-footer"><span>{APP_NAME}</span><span>Internship management workspace</span></footer>
       </div>
     </div>
   );
