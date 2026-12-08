@@ -1227,3 +1227,5 @@ hr,
 .btn:disabled,.btn[aria-disabled=true]{opacity:.58!important}
 .btn:focus-visible{outline:3px solid #DBFF00!important;outline-offset:3px!important}
 
+
+.profile-page.profile-workspace{width:100%;max-width:none!important;margin-inline:0!important}
