@@ -1,6 +1,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { isPublicIpv4, isPublicIpv6 } from '../_shared/webhook-ip.ts';
 import { updateClaimedWebhookDelivery } from '../_shared/webhook-delivery-lease.ts';
+import { createWebhookEgressClient } from '../_shared/webhook-egress.ts';
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -85,6 +86,8 @@ Deno.serve(async (req: Request) => {
     return json({ error: 'Unauthorized' }, 401);
   }
   if (!encryptionKey) return json({ error: 'Webhook encryption is not configured' }, 503);
+  const egressProxyUrl = Deno.env.get('INTEGRATION_WEBHOOK_EGRESS_PROXY_URL');
+  if (!egressProxyUrl) return json({ error: 'Connection-time webhook egress proxy is not configured' }, 503);
   const configuredHosts = Deno.env.get('INTEGRATION_WEBHOOK_ALLOWED_HOSTS') ?? '';
   const allowedHosts = new Set(configuredHosts.split(',').map(host => host.trim().toLowerCase()).filter(Boolean));
   if (allowedHosts.size === 0) return json({ error: 'Webhook outbound host allowlist is not configured' }, 503);
@@ -99,9 +102,17 @@ Deno.serve(async (req: Request) => {
   const { data: deliveries, error } = await admin.rpc('claim_integration_webhook_deliveries', { p_limit: limit });
   if (error) return json({ error: 'Could not claim webhook deliveries' }, 500);
 
+  let egressClient: Deno.HttpClient;
+  try {
+    egressClient = createWebhookEgressClient(egressProxyUrl);
+  } catch {
+    return json({ error: 'Connection-time webhook egress proxy configuration is invalid' }, 503);
+  }
+
   let delivered = 0;
   let retrying = 0;
   let failed = 0;
+  try {
   for (const delivery of deliveries ?? []) {
     let statusCode: number | null = null;
     let errorMessage: string | null = null;
@@ -119,6 +130,7 @@ Deno.serve(async (req: Request) => {
         method: 'POST',
         redirect: 'manual',
         signal: AbortSignal.timeout(10000),
+        client: egressClient,
         headers: {
           'content-type': 'application/json',
           'user-agent': 'SIMS-Webhooks/1.0',
@@ -159,6 +171,10 @@ Deno.serve(async (req: Request) => {
       retrying += 1;
     } else if (terminal) failed += 1;
     else retrying += 1;
+  }
+
+  } finally {
+    egressClient.close();
   }
 
   return json({ processed: (deliveries ?? []).length, delivered, retrying, failed });
