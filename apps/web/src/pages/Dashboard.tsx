@@ -261,7 +261,7 @@ export function Dashboard() {
       : 0;
 
     return (
-      <main className="student-dashboard">
+      <main className="student-dashboard student-portal-page student-dashboard-page">
         <section className="student-dashboard__welcome">
           <div className="student-dashboard__welcome-copy">
             <span className="student-dashboard__eyebrow">STUDENT WORKSPACE</span>
