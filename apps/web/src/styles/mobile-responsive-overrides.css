@@ -1146,3 +1146,90 @@
   .student-portal-page .student-dashboard__stat-icon { width:34px; height:34px; }
   .student-portal-page .student-dashboard__stat strong { font-size:1.35rem; }
 }
+
+
+/* Student portal: use the available workspace canvas and improve content scale. */
+.student-portal-page,
+.student-dashboard.student-portal-page {
+  width:100%;
+  max-width:none;
+  min-height:calc(100vh - 150px);
+  margin:0;
+  gap:30px;
+}
+.student-portal-page :where(.page-hero,.settings-hero,.dashboard-overview,.profile-hero,.student-dashboard__welcome) {
+  width:100%;
+  min-height:210px;
+  padding:42px 48px!important;
+}
+.student-portal-page :where(.card,.settings-card,.settings-aside-card,.student-application-card,.opportunities-grid>a,.placements-student-grid>a,.student-dashboard__panel) {
+  padding:28px;
+}
+.student-portal-page :where(.card-header__title,.student-dashboard__panel-heading h2,.settings-card h2,.settings-card h3) {
+  font-size:1.2rem;
+}
+.student-portal-page :where(p,li,label,.form-hint,.muted) {
+  font-size:1rem;
+  line-height:1.65;
+}
+.student-portal-page :where(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+  min-height:48px;
+  padding:11px 14px;
+  font-size:1rem;
+}
+.student-portal-page :where(button,.btn) {
+  min-height:44px;
+  font-size:.95rem;
+}
+.student-portal-page .student-dashboard__welcome { min-height:220px; }
+.student-portal-page .student-dashboard__stats { min-height:132px; }
+.student-portal-page .student-dashboard__stat { padding:26px; }
+.student-portal-page .student-dashboard__stat strong { font-size:2rem; }
+.student-portal-page .student-dashboard__main { gap:26px; }
+.student-portal-page .student-dashboard__panel { padding:28px; }
+.student-portal-page .student-dashboard__opportunity,
+.student-portal-page .student-dashboard__application { padding:18px 4px; gap:16px; }
+.student-portal-page .student-dashboard__opportunity-copy strong,
+.student-portal-page .student-dashboard__application-copy strong { font-size:.98rem; }
+.student-portal-page .student-dashboard__opportunity-copy small,
+.student-portal-page .student-dashboard__application-copy small { font-size:.86rem; }
+.student-portal-page .opportunities-grid,
+.student-portal-page .placements-student-grid {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
+  gap:22px;
+}
+.student-portal-page .opportunities-grid>a,
+.student-portal-page .placements-student-grid>a {
+  min-height:230px;
+  padding:26px;
+}
+.student-portal-page .student-application-card {
+  padding:26px;
+}
+.student-portal-page .student-application-card :where(h2,h3) { font-size:1.12rem; }
+.student-portal-page .settings-layout,
+.student-portal-page .settings-content,
+.student-portal-page .profile-layout {
+  width:100%;
+  max-width:none;
+}
+@media(max-width:1080px) {
+  .student-portal-page { gap:24px; }
+  .student-portal-page :where(.card,.settings-card,.settings-aside-card,.student-application-card,.opportunities-grid>a,.placements-student-grid>a,.student-dashboard__panel) { padding:22px; }
+}
+@media(max-width:760px) {
+  .student-portal-page { min-height:0; gap:20px; }
+  .student-portal-page :where(.page-hero,.settings-hero,.dashboard-overview,.profile-hero,.student-dashboard__welcome) {
+    min-height:0;
+    padding:26px!important;
+  }
+  .student-portal-page :where(.card,.settings-card,.settings-aside-card,.student-application-card,.opportunities-grid>a,.placements-student-grid>a,.student-dashboard__panel) { padding:20px; }
+  .student-portal-page .student-dashboard__stat { padding:18px; }
+  .student-portal-page .opportunities-grid,
+  .student-portal-page .placements-student-grid { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:480px) {
+  .student-portal-page { gap:16px; }
+  .student-portal-page :where(.card,.settings-card,.settings-aside-card,.student-application-card,.opportunities-grid>a,.placements-student-grid>a,.student-dashboard__panel) { padding:16px; }
+  .student-portal-page :where(p,li,label,.form-hint,.muted) { font-size:.92rem; }
+}
