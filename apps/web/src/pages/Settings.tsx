@@ -90,7 +90,7 @@ export function SettingsPage() {
   const initials = (profile.full_name || profile.email || 'S').split(/[\\s@._-]+/).filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join('');
 
   return (
-    <div className="settings-page">
+    <div className={profile.role === "student" ? "settings-page student-portal-page" : "settings-page"}>
       <style>{`
         .settings-page{max-width:1160px;margin:0 auto;padding-bottom:36px;color:var(--text,#172033)}
         .settings-hero{position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:30px 32px;margin-bottom:24px;border:1px solid var(--border,#e2e8f0);border-radius:22px;background:linear-gradient(115deg,#f7faff,#f2f6ff 58%,#f8f5ff)}
