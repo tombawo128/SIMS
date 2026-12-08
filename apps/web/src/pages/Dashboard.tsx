@@ -253,6 +253,96 @@ export function Dashboard() {
                 },
               ];
 
+  if (role === 'platform_admin') {
+    const tenantRows = [
+      { label: 'Universities', count: universities.data?.length ?? 0, loading: universities.isLoading, error: universities.isError, to: '/tenants', icon: <GraduationCap className="platform-dashboard__tenant-icon" /> },
+      { label: 'Companies', count: companies.data?.length ?? 0, loading: companies.isLoading, error: companies.isError, to: '/tenants', icon: <Building2 className="platform-dashboard__tenant-icon" /> },
+    ];
+
+    return (
+      <div className="platform-dashboard">
+        <section className="platform-dashboard__hero">
+          <div>
+            <span className="platform-dashboard__eyebrow">SIMS · PLATFORM CONTROL CENTER</span>
+            <h1>Platform overview</h1>
+            <p>Monitor organisations, internship activity and the health of the SIMS platform from one workspace.</p>
+          </div>
+          <Link to="/tenants" className="platform-dashboard__hero-action">
+            Manage organisations <ArrowRight size={17} />
+          </Link>
+        </section>
+
+        {platformStats.isError ? (
+          <Alert tone="danger" title="Platform metrics could not be loaded">
+            <Button size="sm" variant="secondary" onClick={() => void platformStats.refetch()}>Retry metrics</Button>
+          </Alert>
+        ) : null}
+
+        <section className="platform-dashboard__metrics" aria-label="Platform metrics">
+          <StatCard label="Universities" value={platformStats.isLoading ? '—' : platformStats.data?.universities ?? 0} hint="Registered university tenants" icon={<GraduationCap />} />
+          <StatCard label="Companies" value={platformStats.isLoading ? '—' : platformStats.data?.companies ?? 0} hint="Employer organisations" icon={<Building2 />} />
+          <StatCard label="Active placements" value={platformStats.isLoading ? '—' : platformStats.data?.active_placements ?? 0} hint="Currently in progress" icon={<ClipboardList />} />
+          <StatCard label="Published postings" value={platformStats.isLoading ? '—' : platformStats.data?.published_postings ?? 0} hint="Live opportunities" icon={<Briefcase />} />
+        </section>
+
+        <div className="platform-dashboard__content">
+          <section className="platform-dashboard__tenants">
+            <div className="platform-dashboard__section-heading">
+              <div><span>DIRECTORY</span><h2>Organisation workspaces</h2><p>Quick visibility into active tenant organisations.</p></div>
+              <Link to="/tenants">Open directory <ArrowRight size={15} /></Link>
+            </div>
+            <div className="platform-dashboard__tenant-grid">
+              <Card className="platform-dashboard__panel">
+                <div className="platform-dashboard__panel-heading">
+                  <span className="platform-dashboard__panel-icon">{tenantRows[0].icon}</span>
+                  <div><h3>Universities</h3><p>{universities.isLoading ? 'Loading organisations…' : universities.isError ? 'Unable to load universities' : `${universities.data?.length ?? 0} active workspaces`}</p></div>
+                </div>
+                {universities.isLoading ? <p className="platform-dashboard__state" role="status">Loading universities…</p> :
+                  universities.isError ? <div className="platform-dashboard__state"><p>University directory is unavailable.</p><Button size="sm" variant="secondary" onClick={() => void universities.refetch()}>Try again</Button></div> :
+                  (universities.data ?? []).length === 0 ? <EmptyState title="No active universities" description="New university workspaces will appear here." /> :
+                  <div className="platform-dashboard__tenant-list">{(universities.data ?? []).slice(0, 5).map((university) => <div className="platform-dashboard__tenant-row" key={university.id}><div><strong>{university.name}</strong><small>{university.domain ?? university.slug}</small></div><StatusBadge status={university.status} /></div>)}</div>}
+                <Link className="platform-dashboard__panel-link" to="/tenants">View university directory <ArrowRight size={15} /></Link>
+              </Card>
+
+              <Card className="platform-dashboard__panel">
+                <div className="platform-dashboard__panel-heading">
+                  <span className="platform-dashboard__panel-icon platform-dashboard__panel-icon--lime"><Building2 /></span>
+                  <div><h3>Companies</h3><p>{companies.isLoading ? 'Loading organisations…' : companies.isError ? 'Unable to load companies' : `${companies.data?.length ?? 0} registered workspaces`}</p></div>
+                </div>
+                {companies.isLoading ? <p className="platform-dashboard__state" role="status">Loading companies…</p> :
+                  companies.isError ? <div className="platform-dashboard__state"><p>Company directory is unavailable.</p><Button size="sm" variant="secondary" onClick={() => void companies.refetch()}>Try again</Button></div> :
+                  (companies.data ?? []).length === 0 ? <EmptyState title="No companies yet" description="Registered employer workspaces will appear here." /> :
+                  <div className="platform-dashboard__tenant-list">{(companies.data ?? []).slice(0, 5).map((company) => <div className="platform-dashboard__tenant-row" key={company.id}><div><strong>{company.name}</strong><small>{company.industry ?? company.slug}</small></div><StatusBadge status={company.status} /></div>)}</div>}
+                <Link className="platform-dashboard__panel-link" to="/tenants">View company directory <ArrowRight size={15} /></Link>
+              </Card>
+            </div>
+          </section>
+
+          <aside className="platform-dashboard__aside">
+            <Card className="platform-dashboard__panel platform-dashboard__totals">
+              <div className="platform-dashboard__section-heading"><div><span>PLATFORM ACTIVITY</span><h2>At a glance</h2></div></div>
+              <div className="platform-dashboard__total-row"><span>Students</span><strong>{platformStats.isLoading ? '—' : platformStats.data?.students ?? 0}</strong></div>
+              <div className="platform-dashboard__total-row"><span>Applications</span><strong>{platformStats.isLoading ? '—' : platformStats.data?.applications ?? 0}</strong></div>
+              <div className="platform-dashboard__total-row"><span>All placements</span><strong>{platformStats.isLoading ? '—' : platformStats.data?.placements ?? 0}</strong></div>
+              <div className="platform-dashboard__total-row"><span>Completed placements</span><strong>{platformStats.isLoading ? '—' : platformStats.data?.completed_placements ?? 0}</strong></div>
+            </Card>
+            <Card className="platform-dashboard__panel platform-dashboard__quick-panel">
+              <div className="platform-dashboard__section-heading"><div><span>WORKSPACE TOOLS</span><h2>Quick access</h2></div></div>
+              <div className="platform-dashboard__quick-links">
+                <QuickLink to="/users" icon={<Users className="dashboard-h-4-1" />} label="Manage platform users" />
+                <QuickLink to="/admin/analytics" icon={<GraduationCap className="dashboard-h-4-1" />} label="Platform analytics" />
+                <QuickLink to="/admin/broadcasts" icon={<Briefcase className="dashboard-h-4-1" />} label="System announcements" />
+                <QuickLink to="/admin/activity-logs" icon={<ClipboardList className="dashboard-h-4-1" />} label="Activity logs" />
+                <QuickLink to="/admin/system-alerts" icon={<Building2 className="dashboard-h-4-1" />} label="Internal system alerts" />
+                <QuickLink to="/admin/management" icon={<UserCheck className="dashboard-h-4-1" />} label="Admin management" />
+              </div>
+            </Card>
+          </aside>
+        </div>
+      </div>
+    );
+  }
+
   const primaryAction =
     role === 'company_admin' || role === 'site_supervisor' ? (
       <Link to="/manage/postings/new">
