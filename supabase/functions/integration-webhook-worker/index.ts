@@ -146,7 +146,7 @@ Deno.serve(async (req: Request) => {
       } catch (error) {
         errorMessage = error instanceof Error ? error.message.slice(0, 1000) : 'Webhook delivery failed';
       }
-  
+
       if (!errorMessage) {
         const updateResult = await updateClaimedWebhookDelivery(admin, delivery.id, delivery.attempts, {
           status: 'delivered', delivered_at: new Date().toISOString(), last_status_code: statusCode, last_error: null,
@@ -157,7 +157,7 @@ Deno.serve(async (req: Request) => {
         } else delivered += 1;
         continue;
       }
-  
+
       const terminal = delivery.attempts >= 8;
       const delaySeconds = Math.min(3600, 15 * (2 ** Math.max(0, delivery.attempts - 1)));
       const updateResult = await updateClaimedWebhookDelivery(admin, delivery.id, delivery.attempts, {
@@ -172,7 +172,7 @@ Deno.serve(async (req: Request) => {
       } else if (terminal) failed += 1;
       else retrying += 1;
     }
-  
+
   } finally {
     egressClient.close();
   }
