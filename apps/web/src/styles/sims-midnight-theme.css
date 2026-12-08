@@ -1210,3 +1210,20 @@ hr,
 .student-application-card__actions>button{width:100%}
 .page-hero h1,.dashboard-overview__title{font-size:clamp(24px,7vw,32px)!important}
 }
+
+
+/* Enforce the shared Navy / Cloud / Lime button system across every portal. */
+.btn{border:1px solid transparent!important;font-weight:700!important;box-shadow:none!important}
+.btn--primary{background:#DBFF00!important;border-color:#DBFF00!important;color:#102C4D!important}
+.btn--primary:hover:not(:disabled){background:#C8EA00!important;border-color:#C8EA00!important;color:#102C4D!important}
+.btn--secondary{background:#102C4D!important;border-color:#102C4D!important;color:#F7FAFC!important}
+.btn--secondary:hover:not(:disabled){background:#1C3C5D!important;border-color:#1C3C5D!important;color:#FFFFFF!important}
+.btn--outline{background:#EEF1F3!important;border-color:#C8D0D7!important;color:#102C4D!important}
+.btn--outline:hover:not(:disabled){background:#E3E8EC!important;border-color:#102C4D!important;color:#102C4D!important}
+.btn--ghost{background:#EEF1F3!important;border-color:#EEF1F3!important;color:#102C4D!important}
+.btn--ghost:hover:not(:disabled){background:#DBFF00!important;border-color:#DBFF00!important;color:#102C4D!important}
+.btn--danger{background:#B3261E!important;border-color:#B3261E!important;color:#FFFFFF!important}
+.btn--danger:hover:not(:disabled){background:#8F1E19!important;border-color:#8F1E19!important;color:#FFFFFF!important}
+.btn:disabled,.btn[aria-disabled=true]{opacity:.58!important}
+.btn:focus-visible{outline:3px solid #DBFF00!important;outline-offset:3px!important}
+
