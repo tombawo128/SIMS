@@ -117,7 +117,7 @@ export function SettingsPage() {
   const initials = (profile.full_name || profile.email || 'S').split(/[\\s@._-]+/).filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join('');
 
   return (
-    <div className={`${profile.role === "student" ? "settings-page account-settings-page student-portal-page" : "settings-page account-settings-page"}${displayPreferences.compact ? " is-compact" : ""}${displayPreferences.reduceMotion ? " is-reduced-motion" : ""}`}>
+    <div className={`${profile.role === "student" ? "settings-page account-settings-page student-portal-page" : "settings-page account-settings-page admin-settings-page"}${displayPreferences.compact ? " is-compact" : ""}${displayPreferences.reduceMotion ? " is-reduced-motion" : ""}`}>
       <style>{`
         .settings-page{max-width:1160px;margin:0 auto;padding-bottom:36px;color:var(--text,#172033)}
         .settings-hero{position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:30px 32px;margin-bottom:24px;border:1px solid var(--border,#e2e8f0);border-radius:22px;background:linear-gradient(115deg,#f7faff,#f2f6ff 58%,#f8f5ff)}
@@ -210,35 +210,35 @@ export function SettingsPage() {
         .account-settings-page .settings-display-option strong{display:block;color:#183b36;font-size:14px}
         .account-settings-page .settings-display-option small{display:block;margin-top:5px;color:#647875;font-size:12px;line-height:1.5}
         .account-settings-page .settings-local-note{margin:14px 0 0;color:#647875;font-size:12px}
-        .student-portal-page .settings-notifications-card{padding:32px}
-        .student-portal-page .settings-notifications-head{align-items:flex-start;margin-bottom:28px}
-        .student-portal-page .settings-notifications-heading{min-width:0}
-        .student-portal-page .settings-section-kicker{display:block;margin:0 0 7px;color:#11766c;font-size:10px;font-weight:800;letter-spacing:.13em}
-        .student-portal-page .settings-notifications-heading h2{margin:0 0 7px;font-size:22px;line-height:1.25}
-        .student-portal-page .settings-notifications-heading p{max-width:650px;font-size:14px;line-height:1.65}
-        .student-portal-page .settings-notifications-master{align-items:center;min-height:100px;margin-bottom:28px;padding:22px 24px;background:#f2f8f5;border-color:#d6e8df}
-        .student-portal-page .settings-notifications-master .settings-master-copy{align-items:flex-start;max-width:calc(100% - 64px)}
-        .student-portal-page .settings-notifications-master .settings-master-copy>div:last-child{min-width:0}
-        .student-portal-page .settings-notifications-master .settings-master-copy small{max-width:560px;line-height:1.6}
-        .student-portal-page .settings-notification-group-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:13px}
-        .student-portal-page .settings-notification-group-head strong{display:block;color:#183b36;font-size:15px;font-weight:750}
-        .student-portal-page .settings-notification-group-head small{display:block;margin-top:4px;color:#647875;font-size:12px}
-        .student-portal-page .settings-notification-group-head>span{flex:0 0 auto;padding:6px 10px;border-radius:999px;background:#e8f2ef;color:#0a5149;font-size:11px;font-weight:750}
-        .student-portal-page .settings-notification-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-        .student-portal-page .settings-notification-option{display:flex;min-width:0;min-height:205px;flex-direction:column;align-items:flex-start;padding:18px;border:1px solid #dce8e3;border-radius:15px;background:#fff;transition:border-color .18s,background .18s}
-        .student-portal-page .settings-notification-option:hover{border-color:#9dc9ba;background:#fbfdfc}
-        .student-portal-page .settings-notification-option-top{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
-        .student-portal-page .settings-notification-option>strong{color:#183b36;font-size:14px;line-height:1.4}
-        .student-portal-page .settings-notification-option>small{display:block;margin-top:7px;color:#647875;font-size:12px;line-height:1.6}
-        .student-portal-page .settings-notification-state{margin-top:auto;padding-top:16px;color:#8a9692;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
-        .student-portal-page .settings-notification-state.is-on{color:#0b7668}
-        .student-portal-page .settings-notification-option[data-disabled="true"]{opacity:.55;background:#f7f9f8}
-        .student-portal-page .settings-notification-footer{display:flex;justify-content:flex-end;margin-top:16px;color:#647875;font-size:11px}
+        .account-settings-page .settings-notifications-card{padding:32px}
+        .account-settings-page .settings-notifications-head{align-items:flex-start;margin-bottom:28px}
+        .account-settings-page .settings-notifications-heading{min-width:0}
+        .account-settings-page .settings-section-kicker{display:block;margin:0 0 7px;color:#11766c;font-size:10px;font-weight:800;letter-spacing:.13em}
+        .account-settings-page .settings-notifications-heading h2{margin:0 0 7px;font-size:22px;line-height:1.25}
+        .account-settings-page .settings-notifications-heading p{max-width:650px;font-size:14px;line-height:1.65}
+        .account-settings-page .settings-notifications-master{align-items:center;min-height:100px;margin-bottom:28px;padding:22px 24px;background:#f2f8f5;border-color:#d6e8df}
+        .account-settings-page .settings-notifications-master .settings-master-copy{align-items:flex-start;max-width:calc(100% - 64px)}
+        .account-settings-page .settings-notifications-master .settings-master-copy>div:last-child{min-width:0}
+        .account-settings-page .settings-notifications-master .settings-master-copy small{max-width:560px;line-height:1.6}
+        .account-settings-page .settings-notification-group-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:13px}
+        .account-settings-page .settings-notification-group-head strong{display:block;color:#183b36;font-size:15px;font-weight:750}
+        .account-settings-page .settings-notification-group-head small{display:block;margin-top:4px;color:#647875;font-size:12px}
+        .account-settings-page .settings-notification-group-head>span{flex:0 0 auto;padding:6px 10px;border-radius:999px;background:#e8f2ef;color:#0a5149;font-size:11px;font-weight:750}
+        .account-settings-page .settings-notification-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+        .account-settings-page .settings-notification-option{display:flex;min-width:0;min-height:205px;flex-direction:column;align-items:flex-start;padding:18px;border:1px solid #dce8e3;border-radius:15px;background:#fff;transition:border-color .18s,background .18s}
+        .account-settings-page .settings-notification-option:hover{border-color:#9dc9ba;background:#fbfdfc}
+        .account-settings-page .settings-notification-option-top{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+        .account-settings-page .settings-notification-option>strong{color:#183b36;font-size:14px;line-height:1.4}
+        .account-settings-page .settings-notification-option>small{display:block;margin-top:7px;color:#647875;font-size:12px;line-height:1.6}
+        .account-settings-page .settings-notification-state{margin-top:auto;padding-top:16px;color:#8a9692;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+        .account-settings-page .settings-notification-state.is-on{color:#0b7668}
+        .account-settings-page .settings-notification-option[data-disabled="true"]{opacity:.55;background:#f7f9f8}
+        .account-settings-page .settings-notification-footer{display:flex;justify-content:flex-end;margin-top:16px;color:#647875;font-size:11px}
         .account-settings-page.is-compact .settings-card{padding:22px}
         .account-settings-page.is-compact .settings-row{padding:12px 4px}
         .account-settings-page.is-reduced-motion *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
         @media(max-width:900px){.account-settings-page .settings-layout{grid-template-columns:1fr}.account-settings-page .settings-aside{grid-template-columns:repeat(2,minmax(0,1fr))}}
-        @media(max-width:620px){.account-settings-page .settings-hero{min-height:0;padding:27px 23px}.account-settings-page .settings-hero-mark{width:52px;height:52px;flex-basis:52px}.account-settings-page .settings-card{padding:20px}.account-settings-page .settings-aside{grid-template-columns:1fr}.account-settings-page .settings-display-options{grid-template-columns:1fr}.student-portal-page .settings-notifications-card{padding:20px}.student-portal-page .settings-notifications-head{gap:12px;margin-bottom:20px}.student-portal-page .settings-notifications-heading h2{font-size:19px}.student-portal-page .settings-notifications-master{align-items:flex-start;padding:17px}.student-portal-page .settings-notification-group-head{align-items:flex-start;flex-direction:column;gap:9px}.student-portal-page .settings-notification-grid{grid-template-columns:1fr}.student-portal-page .settings-notification-option{min-height:0}.student-portal-page .settings-notification-option-top{margin-bottom:12px}.student-portal-page .settings-notification-state{padding-top:12px}.student-portal-page .settings-notification-footer{justify-content:flex-start}}
+        @media(max-width:620px){.account-settings-page .settings-hero{min-height:0;padding:27px 23px}.account-settings-page .settings-hero-mark{width:52px;height:52px;flex-basis:52px}.account-settings-page .settings-card{padding:20px}.account-settings-page .settings-aside{grid-template-columns:1fr}.account-settings-page .settings-display-options{grid-template-columns:1fr}.account-settings-page .settings-notifications-card{padding:20px}.account-settings-page .settings-notifications-head{gap:12px;margin-bottom:20px}.account-settings-page .settings-notifications-heading h2{font-size:19px}.account-settings-page .settings-notifications-master{align-items:flex-start;padding:17px}.account-settings-page .settings-notification-group-head{align-items:flex-start;flex-direction:column;gap:9px}.account-settings-page .settings-notification-grid{grid-template-columns:1fr}.account-settings-page .settings-notification-option{min-height:0}.account-settings-page .settings-notification-option-top{margin-bottom:12px}.account-settings-page .settings-notification-state{padding-top:12px}.account-settings-page .settings-notification-footer{justify-content:flex-start}}
       `}</style>
 
       <header className="settings-hero">
