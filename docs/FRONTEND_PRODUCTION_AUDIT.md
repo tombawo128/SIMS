@@ -100,5 +100,5 @@ Severity labels: **Confirmed** means directly visible in source. **Verify** mean
 - Route/component inventory: complete from source.
 - Shared stylesheet and component review: complete at static-source level.
 - Page-specific visual/workflow audit: pending authenticated browser verification.
-- Foundation fixes: not yet applied in this audit commit.
+- Foundation fixes: partial changes applied on the audit branch — canonical button entry point, shared control palette corrections and stylesheet ownership note. Full shell/CSS consolidation remains pending.
 - Production deployment: not performed.
