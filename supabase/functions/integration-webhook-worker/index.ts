@@ -113,66 +113,66 @@ Deno.serve(async (req: Request) => {
   let retrying = 0;
   let failed = 0;
   try {
-  for (const delivery of deliveries ?? []) {
-    let statusCode: number | null = null;
-    let errorMessage: string | null = null;
-    try {
-      await assertSafeTarget(delivery.endpoint_url, allowedHosts);
-      const secret = await decryptSecret(delivery.secret_ciphertext, encryptionKey);
-      const payload = JSON.stringify({
-        id: delivery.id,
-        event: delivery.event_type,
-        data: delivery.payload,
-        sent_at: new Date().toISOString(),
-      });
-      const signature = await signPayload(secret, payload);
-      const response = await fetch(delivery.endpoint_url, {
-        method: 'POST',
-        redirect: 'manual',
-        signal: AbortSignal.timeout(10000),
-        client: egressClient,
-        headers: {
-          'content-type': 'application/json',
-          'user-agent': 'SIMS-Webhooks/1.0',
-          'x-sims-event': delivery.event_type,
-          'x-sims-delivery': delivery.id,
-          'x-sims-signature': signature,
-        },
-        body: payload,
-      });
-      statusCode = response.status;
-      await response.body?.cancel().catch(() => undefined);
-      if (!response.ok) throw new Error(`Webhook endpoint returned HTTP ${response.status}`);
-    } catch (error) {
-      errorMessage = error instanceof Error ? error.message.slice(0, 1000) : 'Webhook delivery failed';
-    }
-
-    if (!errorMessage) {
+    for (const delivery of deliveries ?? []) {
+      let statusCode: number | null = null;
+      let errorMessage: string | null = null;
+      try {
+        await assertSafeTarget(delivery.endpoint_url, allowedHosts);
+        const secret = await decryptSecret(delivery.secret_ciphertext, encryptionKey);
+        const payload = JSON.stringify({
+          id: delivery.id,
+          event: delivery.event_type,
+          data: delivery.payload,
+          sent_at: new Date().toISOString(),
+        });
+        const signature = await signPayload(secret, payload);
+        const response = await fetch(delivery.endpoint_url, {
+          method: 'POST',
+          redirect: 'manual',
+          signal: AbortSignal.timeout(10000),
+          client: egressClient,
+          headers: {
+            'content-type': 'application/json',
+            'user-agent': 'SIMS-Webhooks/1.0',
+            'x-sims-event': delivery.event_type,
+            'x-sims-delivery': delivery.id,
+            'x-sims-signature': signature,
+          },
+          body: payload,
+        });
+        statusCode = response.status;
+        await response.body?.cancel().catch(() => undefined);
+        if (!response.ok) throw new Error(`Webhook endpoint returned HTTP ${response.status}`);
+      } catch (error) {
+        errorMessage = error instanceof Error ? error.message.slice(0, 1000) : 'Webhook delivery failed';
+      }
+  
+      if (!errorMessage) {
+        const updateResult = await updateClaimedWebhookDelivery(admin, delivery.id, delivery.attempts, {
+          status: 'delivered', delivered_at: new Date().toISOString(), last_status_code: statusCode, last_error: null,
+        });
+        if (!updateResult.ok) {
+          console.error('Could not mark webhook delivery as delivered', delivery.id, updateResult.reason, updateResult.code);
+          retrying += 1;
+        } else delivered += 1;
+        continue;
+      }
+  
+      const terminal = delivery.attempts >= 8;
+      const delaySeconds = Math.min(3600, 15 * (2 ** Math.max(0, delivery.attempts - 1)));
       const updateResult = await updateClaimedWebhookDelivery(admin, delivery.id, delivery.attempts, {
-        status: 'delivered', delivered_at: new Date().toISOString(), last_status_code: statusCode, last_error: null,
+        status: terminal ? 'failed' : 'pending',
+        next_attempt_at: new Date(Date.now() + delaySeconds * 1000).toISOString(),
+        last_status_code: statusCode,
+        last_error: errorMessage,
       });
       if (!updateResult.ok) {
-        console.error('Could not mark webhook delivery as delivered', delivery.id, updateResult.reason, updateResult.code);
+        console.error('Could not update failed webhook delivery', delivery.id, updateResult.reason, updateResult.code);
         retrying += 1;
-      } else delivered += 1;
-      continue;
+      } else if (terminal) failed += 1;
+      else retrying += 1;
     }
-
-    const terminal = delivery.attempts >= 8;
-    const delaySeconds = Math.min(3600, 15 * (2 ** Math.max(0, delivery.attempts - 1)));
-    const updateResult = await updateClaimedWebhookDelivery(admin, delivery.id, delivery.attempts, {
-      status: terminal ? 'failed' : 'pending',
-      next_attempt_at: new Date(Date.now() + delaySeconds * 1000).toISOString(),
-      last_status_code: statusCode,
-      last_error: errorMessage,
-    });
-    if (!updateResult.ok) {
-      console.error('Could not update failed webhook delivery', delivery.id, updateResult.reason, updateResult.code);
-      retrying += 1;
-    } else if (terminal) failed += 1;
-    else retrying += 1;
-  }
-
+  
   } finally {
     egressClient.close();
   }
