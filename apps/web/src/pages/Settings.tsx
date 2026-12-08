@@ -119,7 +119,7 @@ export function SettingsPage() {
   return (
     <div className={`${profile.role === "student" ? "settings-page account-settings-page student-portal-page" : "settings-page account-settings-page admin-settings-page"}${displayPreferences.compact ? " is-compact" : ""}${displayPreferences.reduceMotion ? " is-reduced-motion" : ""}`}>
       <style>{`
-        .settings-page{max-width:1160px;margin:0 auto;padding-bottom:36px;color:var(--text,#172033)}
+        .settings-page{max-width:1160px;margin:0 auto;padding-bottom:36px;color:var(--text,#102C4D)}
         .settings-hero{position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:30px 32px;margin-bottom:24px;border:1px solid var(--border,#e2e8f0);border-radius:22px;background:linear-gradient(115deg,#f7faff,#f2f6ff 58%,#f8f5ff)}
         .settings-hero:after{content:"";position:absolute;width:250px;height:250px;border-radius:50%;right:7%;top:-175px;background:rgba(99,130,230,.12);pointer-events:none}
         .settings-eyebrow{display:flex;align-items:center;gap:8px;color:#E3E8EC;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
@@ -132,14 +132,14 @@ export function SettingsPage() {
         .settings-card{padding:23px}
         .settings-card-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:21px}
         .settings-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#eef3ff;color:#526da7}
-        .settings-card-head h2{margin:1px 0 5px;font-size:16px;font-weight:750;color:var(--text,#172033)}
+        .settings-card-head h2{margin:1px 0 5px;font-size:16px;font-weight:750;color:var(--text,#102C4D)}
         .settings-card-head p{margin:0;color:var(--muted,#687684);font-size:13px;line-height:1.55}
         .settings-master{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 18px;border:1px solid #dbe5f6;border-radius:14px;background:#f7f9fe;margin-bottom:13px}
         .settings-master-copy,.settings-row-copy,.settings-session-copy{display:flex;align-items:center;gap:12px;min-width:0}
         .settings-master-symbol{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#EEF1F3;color:#102C4D;flex:0 0 38px}
         .settings-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 4px;border-bottom:1px solid var(--border,#edf0f5)}
         .settings-row:last-child{border-bottom:0;padding-bottom:2px}
-        .settings-row-copy strong,.settings-master-copy strong{display:block;font-size:13px;font-weight:700;color:var(--text,#172033)}
+        .settings-row-copy strong,.settings-master-copy strong{display:block;font-size:13px;font-weight:700;color:var(--text,#102C4D)}
         .settings-row-copy small,.settings-master-copy small{display:block;margin-top:4px;color:var(--muted,#687684);font-size:12px;line-height:1.5}
         .settings-row-icon{display:grid;place-items:center;width:35px;height:35px;flex:0 0 35px;border-radius:10px}
         .settings-row-icon.blue{background:#EEF1F3;color:#102C4D}.settings-row-icon.violet{background:#EEF1F3;color:#102C4D}.settings-row-icon.amber{background:#F4F9D7;color:#102C4D}
@@ -161,7 +161,7 @@ export function SettingsPage() {
         .settings-meta{display:grid;gap:13px;margin-top:19px;padding-top:17px;border-top:1px solid var(--border,#edf0f5)}
         .settings-meta-item{display:flex;gap:10px;align-items:flex-start;color:#687684}.settings-meta-item svg{margin-top:1px;flex:0 0 auto;color:#687684}
         .settings-meta-item small{display:block;font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
-        .settings-meta-item strong{display:block;margin-top:3px;font-size:12px;font-weight:650;color:var(--text,#334155);overflow-wrap:anywhere}
+        .settings-meta-item strong{display:block;margin-top:3px;font-size:12px;font-weight:650;color:var(--text,#394958);overflow-wrap:anywhere}
         .settings-aside-card{padding:18px}.settings-help-title{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:750;margin-bottom:8px}
         .settings-aside-card p{margin:0;color:var(--muted,#687684);font-size:12px;line-height:1.6}
         .settings-profile-link{display:inline-flex;align-items:center;gap:5px;margin-top:13px;color:#102C4D;font-size:12px;font-weight:700;text-decoration:none}.settings-profile-link:hover{text-decoration:underline}
