@@ -1,0 +1,419 @@
+/*
+ * SIMS responsive foundation — loaded after all legacy page/theme styles.
+ * Mobile layouts reflow; they do not scale the desktop canvas down.
+ */
+
+html {
+  width: 100%;
+  min-width: 320px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body,
+#root,
+.app-shell,
+.workspace-shell,
+.app-content,
+.workspace-content {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.workspace-shell *,
+.workspace-shell *::before,
+.workspace-shell *::after {
+  box-sizing: border-box;
+}
+
+.workspace-shell img,
+.workspace-shell video,
+.workspace-shell iframe,
+.workspace-shell canvas {
+  max-width: 100%;
+}
+
+.workspace-main,
+.workspace-main__inner,
+.app-main,
+.app-main__inner {
+  min-width: 0;
+  width: 100%;
+}
+
+.workspace-shell :where(input, select, textarea, button) {
+  max-width: 100%;
+}
+
+.workspace-shell :where(input, select, textarea) {
+  min-width: 0;
+}
+
+.workspace-shell :where(button, a, [role="button"], input[type="submit"]) {
+  touch-action: manipulation;
+}
+
+.workspace-shell :where(button, .btn, .button, [role="button"]) {
+  min-height: 40px;
+}
+
+.workspace-shell :where(.table-wrap, .table-responsive, .users-table, .admin-recycle-desktop) {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 1023px) {
+  .workspace-content,
+  .workspace-content--admin {
+    width: 100%;
+    min-width: 0;
+    padding-left: 0 !important;
+  }
+
+  .workspace-sidebar,
+  .app-sidebar {
+    display: none !important;
+  }
+
+  .workspace-main,
+  .app-main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 24px clamp(18px, 3.2vw, 28px) 36px;
+  }
+
+  .workspace-main__inner,
+  .app-main__inner {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .workspace-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    width: 100%;
+    min-height: 64px;
+    padding: 8px clamp(16px, 3.2vw, 26px);
+  }
+
+  .workspace-sidebar-toggle {
+    display: none !important;
+  }
+
+  .app-header__menu {
+    display: grid !important;
+    flex: 0 0 44px;
+  }
+
+  .mobile-nav {
+    display: block;
+  }
+
+  .mobile-nav__panel {
+    width: min(340px, 86vw);
+    max-width: 86vw;
+    min-width: min(280px, 86vw);
+    height: 100dvh;
+    overflow: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .workspace-shell .page-header {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .workspace-shell .page-header > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .workspace-shell :where(.form-grid, .form-row, .profile-grid, .settings-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workspace-shell :where(.table-wrap, .table-responsive) table {
+    min-width: 640px;
+  }
+}
+
+@media (max-width: 767px) {
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .workspace-topbar {
+    display: flex;
+    min-height: 60px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 14px;
+  }
+
+  .workspace-topbar__left {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .workspace-topbar__left > .layout-fill {
+    display: none !important;
+  }
+
+  .workspace-breadcrumb {
+    display: flex;
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    gap: 0;
+  }
+
+  .workspace-breadcrumb__role,
+  .workspace-breadcrumb__divider {
+    display: none !important;
+  }
+
+  .workspace-breadcrumb strong {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 1rem;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .workspace-topbar__right {
+    display: flex;
+    flex: 0 0 auto;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .workspace-account {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    padding: 4px;
+  }
+
+  .workspace-account > span,
+  .workspace-account > svg {
+    display: none !important;
+  }
+
+  .workspace-account > .avatar {
+    display: grid;
+  }
+
+  .app-header__menu,
+  .bell__button {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    min-height: 42px;
+  }
+
+  .workspace-main,
+  .app-main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 20px 16px 32px;
+  }
+
+  .workspace-main__inner,
+  .app-main__inner {
+    display: flex;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .workspace-shell .page-header {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .workspace-shell .page-header__title,
+  .workspace-shell .page-header h1,
+  .workspace-shell .page-hero h1,
+  .workspace-shell .dashboard-overview h1 {
+    font-size: clamp(1.55rem, 6vw, 1.9rem) !important;
+    line-height: 1.16;
+    overflow-wrap: anywhere;
+  }
+
+  .workspace-shell .page-header__description,
+  .workspace-shell .page-header p,
+  .workspace-shell .page-hero p {
+    font-size: .94rem;
+    line-height: 1.55;
+  }
+
+  .workspace-shell :where(.card, .ui-card, .panel, .content-card, .dashboard-card, .stat-card, .admin-workspace-table-card, .users-panel) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .workspace-shell :where(.form-grid, .form-row, .profile-grid, .settings-grid, .admin-workspace-analytics-grid, .admin-module-grid, .admin-module-summary) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .workspace-shell :where(.dashboard-main-grid, .dashboard-grid, .dashboard-grid-1, .student-dashboard__main, .student-dashboard__side-column, .opportunities-grid, .placements-student-grid, .applications-grid, .admin-workspace-analytics-grid, .admin-module-grid) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .workspace-shell :where(.student-dashboard__stats, .admin-workspace-metrics, .stats-grid, .dashboard-stats) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .workspace-shell :where(.page-hero, .dashboard-overview, .profile-hero, .settings-hero, .admin-workspace-hero, .admin-module-hero, .admin-page-hero) {
+    width: 100%;
+    min-width: 0;
+    padding: 20px 18px;
+    gap: 14px;
+  }
+
+  .workspace-shell :where(.page-hero__aside, .dashboard-overview__actions, .toolbar-actions, .form-actions, .admin-workspace-toolbar__actions) {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .workspace-shell :where(.page-hero__aside) {
+    width: 100%;
+    padding: 14px 0 0;
+    border-top: 1px solid rgba(255,255,255,.25);
+    border-left: 0;
+  }
+
+  .workspace-shell :where(.form-actions, .toolbar-actions, .admin-workspace-toolbar__actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .workspace-shell :where(.form-actions > *, .toolbar-actions > *, .admin-workspace-toolbar__actions > *) {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .workspace-shell :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    width: 100%;
+    min-height: 46px;
+    font-size: 16px !important;
+  }
+
+  .workspace-shell textarea {
+    min-height: 110px;
+  }
+
+  .workspace-shell :where(button, .btn, .button, [role="button"]) {
+    min-height: 44px;
+    font-size: .94rem;
+  }
+
+  .workspace-shell :where(.table-wrap, .table-responsive, .users-table, .admin-recycle-desktop) {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .workspace-shell :where(.table-wrap, .table-responsive) table,
+  .workspace-shell .users-table table,
+  .workspace-shell .admin-workspace-page .table {
+    min-width: 620px;
+  }
+
+  .workspace-shell :where(.tabs, [role="tablist"]) {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    white-space: nowrap;
+  }
+
+  .workspace-shell :where(.modal, [role="dialog"]) {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow: auto;
+  }
+
+  .bell__dropdown {
+    position: fixed;
+    top: 68px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-width: none;
+    max-height: calc(100dvh - 84px);
+    overflow: auto;
+  }
+
+  .bell__items,
+  .bell__list {
+    max-height: calc(100dvh - 230px);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 390px) {
+  .workspace-main,
+  .app-main {
+    padding: 16px 12px 28px;
+  }
+
+  .workspace-topbar {
+    gap: 7px;
+    padding-inline: 10px;
+  }
+
+  .workspace-topbar__left,
+  .workspace-topbar__right {
+    gap: 7px;
+  }
+
+  .workspace-shell :where(.page-hero, .dashboard-overview, .profile-hero, .settings-hero, .admin-workspace-hero, .admin-module-hero, .admin-page-hero) {
+    padding: 18px 15px;
+  }
+
+  .workspace-shell :where(.student-dashboard__stats, .admin-workspace-metrics, .stats-grid, .dashboard-stats) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .workspace-shell :where(.form-actions > *, .toolbar-actions > *, .admin-workspace-toolbar__actions > *) {
+    flex-basis: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mobile-nav {
+    display: none !important;
+  }
+}
