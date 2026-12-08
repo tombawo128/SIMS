@@ -323,7 +323,7 @@ export function Dashboard() {
               <div className="platform-dashboard__section-heading"><div><span>PLATFORM ACTIVITY</span><h2>At a glance</h2></div></div>
               <div className="platform-dashboard__total-row"><span>Students</span><strong>{platformStats.isLoading ? '—' : platformStats.data?.students ?? 0}</strong></div>
               <div className="platform-dashboard__total-row"><span>Applications</span><strong>{platformStats.isLoading ? '—' : platformStats.data?.applications ?? 0}</strong></div>
-              <div className="platform-dashboard__total-row"><span>All placements</span><strong>{platformStats.isLoading ? '—' : platformStats.data?.placements ?? 0}</strong></div>
+              <div className="platform-dashboard__total-row"><span>All placements</span><strong>{platformStats.isLoading ? '—' : (platformStats.data?.active_placements ?? 0) + (platformStats.data?.completed_placements ?? 0)}</strong></div>
               <div className="platform-dashboard__total-row"><span>Completed placements</span><strong>{platformStats.isLoading ? '—' : platformStats.data?.completed_placements ?? 0}</strong></div>
             </Card>
             <Card className="platform-dashboard__panel platform-dashboard__quick-panel">
