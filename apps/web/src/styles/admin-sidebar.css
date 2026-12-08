@@ -245,3 +245,7 @@
 @media (prefers-reduced-motion: reduce) {
   .admin-sidebar * { transition: none !important; }
 }
+
+
+/* Collapsed desktop rail shared with tenant workspaces. */
+@media(min-width:1024px){.workspace-shell--sidebar-collapsed .workspace-sidebar--admin{width:76px;border-radius:0 18px 18px 0}.workspace-shell--sidebar-collapsed .workspace-content--admin{padding-left:76px}.workspace-shell--sidebar-collapsed .admin-sidebar__brand{justify-content:center;padding:18px 8px}.workspace-shell--sidebar-collapsed .admin-sidebar__brand-copy,.workspace-shell--sidebar-collapsed .admin-sidebar__workspace,.workspace-shell--sidebar-collapsed .admin-sidebar__group-title,.workspace-shell--sidebar-collapsed .admin-sidebar__user-copy,.workspace-shell--sidebar-collapsed .admin-sidebar__signout{display:none}.workspace-shell--sidebar-collapsed .admin-sidebar__navigation{padding-inline:8px}.workspace-shell--sidebar-collapsed .admin-sidebar__navigation .nav-link{justify-content:center;padding-inline:8px}.workspace-shell--sidebar-collapsed .admin-sidebar__navigation .nav-link span{display:none}.workspace-shell--sidebar-collapsed .admin-sidebar__footer{display:flex;justify-content:center;padding:12px 8px}.workspace-shell--sidebar-collapsed .admin-sidebar__user{justify-content:center}}
