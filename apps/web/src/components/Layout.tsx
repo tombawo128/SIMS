@@ -98,6 +98,8 @@ function AdminSidebar({ onNavigate, profile, signout }: {
                 {group.paths.includes('/recycle-bin') && (
                   <NavLink
                     to="/recycle-bin"
+                    title="Recycle Bin"
+                    aria-label="Recycle Bin"
                     end
                     onClick={onNavigate}
                     className={({ isActive }) => cn('nav-link', isActive ? 'nav-link--active' : 'nav-link--inactive')}
