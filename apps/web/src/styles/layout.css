@@ -81,7 +81,6 @@
 .workspace-account { display: flex; align-items: center; gap: 10px; padding: 5px 12px 5px 5px; border-radius: var(--radius-pill); background: var(--bg); color: var(--ink); }
 .workspace-account strong { font-size: .85rem; }
 .workspace-account small { color: var(--muted); font-size: .75rem; }
-.workspace-footer { padding: 16px 32px; border-top: 2px dashed var(--line); color: var(--muted); font-size: .8rem; }
 .workspace-shell .page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
 .workspace-shell .page-header__title { color: var(--ink); font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
 .workspace-shell .page-header__description { margin-top: 8px; color: var(--muted); font-size: .95rem; }
@@ -200,7 +199,6 @@
 .workspace-account { transition: background-color var(--motion-fast); }
 .workspace-account:hover { background: var(--sims-teal-soft); }
 .workspace-account, .workspace-account:hover { text-decoration: none; }
-.workspace-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 
 /* Route loading fallback from App.tsx */
 .app-route-loading { background: var(--sims-bg); }
@@ -226,3 +224,10 @@
   .workspace-account > .avatar { display: grid; }
   .workspace-account > span:not(.avatar), .workspace-account > svg { display: none; }
 }
+
+
+
+/* Desktop sidebar collapse: retain a compact icon rail so navigation remains available. */
+.workspace-sidebar-toggle{display:none;min-width:42px;min-height:42px;place-items:center;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--teal-deep);cursor:pointer}
+.workspace-sidebar-toggle:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media(min-width:1024px){.workspace-sidebar-toggle{display:grid}.workspace-shell--sidebar-collapsed .workspace-sidebar{width:76px}.workspace-shell--sidebar-collapsed .workspace-content{padding-left:76px}.workspace-shell--sidebar-collapsed .workspace-sidebar .sidebar::before{content:"S";align-self:center;margin:22px 0 18px;padding:10px 16px}.workspace-shell--sidebar-collapsed .sidebar__tenant{display:none}.workspace-shell--sidebar-collapsed .sidebar__nav{padding-inline:8px}.workspace-shell--sidebar-collapsed .sidebar__nav .nav-link{justify-content:center;padding-inline:8px}.workspace-shell--sidebar-collapsed .sidebar__nav .nav-link span{display:none}.workspace-shell--sidebar-collapsed .sidebar__nav .nav-link__icon{width:20px;height:20px}.workspace-shell--sidebar-collapsed .sidebar__footer{padding:12px 8px}.workspace-shell--sidebar-collapsed .sidebar__user{flex-direction:column;justify-content:center;gap:8px}.workspace-shell--sidebar-collapsed .sidebar__user .layout-fill{display:none}.workspace-shell--sidebar-collapsed .sidebar__signout{min-width:36px;min-height:36px}.workspace-shell--sidebar-collapsed .workspace-topbar{padding-inline:24px}}

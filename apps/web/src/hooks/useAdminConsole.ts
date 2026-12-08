@@ -122,9 +122,10 @@ export interface DeletedEntity {
   deleted_by: string | null;
 }
 
-export function useDeletedEntities() {
+export function useDeletedEntities(enabled = true) {
   return useQuery({
     queryKey: ['deleted-entities'],
+    enabled,
     queryFn: async () => {
       const { data, error } = await supabase
         .from('deleted_entities')

@@ -4,18 +4,18 @@
    --sims-white: #F7FAFC;
    --sims-lime: #DBFF00;
    --sims-navy-strong: #0B2039;
-   --sims-navy-soft: #244565;
-   --sims-line: #DCE5ED;
+   --sims-navy-soft: #1C3C5D;
+   --sims-line: #DCE2E7;
    --sims-muted: #64778A;
    --sims-surface: #FFFFFF;
    --brand-900: #102C4D;
-   --brand-800: #16395F;
-   --brand-700: #1B456F;
-   --brand-600: #28577F;
-   --brand-100: #EAF1F7;
+   --brand-800: #1A3B5C;
+   --brand-700: #102C4D;
+   --brand-600: #102C4D;
+   --brand-100: #EEF1F3;
    --ink: #102C4D;
    --muted: #64778A;
-   --line: #DCE5ED;
+   --line: #DCE2E7;
    --canvas: #F7FAFC;
    --surface: #FFFFFF;
 }
@@ -137,7 +137,7 @@ a {
 
 .workspace-account:hover,
 .bell__button:hover {
-   background: #EDF3F8
+   background: #EEF1F3
 }
 
 .bell__dropdown,
@@ -210,7 +210,7 @@ p,
 .ui-card:hover,
 .stat-card:hover,
 .dashboard-card:hover {
-   border-color: #C7D5E2
+   border-color: #C8D0D7
 }
 
 .btn--primary,
@@ -253,7 +253,7 @@ p,
 .btn--outline:hover,
 .btn--ghost:hover,
 .btn-secondary:hover {
-   background: #EDF3F8;
+   background: #EEF1F3;
    color: var(--sims-navy)
 }
 
@@ -270,21 +270,21 @@ input,
 select,
 textarea,
 .form-control {
-   border-color: #CCD8E3 !important;
+   border-color: #C8D0D7 !important;
    background: #FFFFFF !important;
    color: var(--sims-navy) !important
 }
 
 input::placeholder,
 textarea::placeholder {
-   color: #8A9AAA !important
+   color: #7D8994 !important
 }
 
 input:focus,
 select:focus,
 textarea:focus,
 .form-control:focus {
-   border-color: #547A9D !important;
+   border-color: #536170 !important;
    box-shadow: 0 0 0 3px #102C4D18 !important
 }
 
@@ -294,7 +294,7 @@ table {
 
 thead,
 th {
-   background: #EDF3F8;
+   background: #EEF1F3;
    color: var(--sims-navy)
 }
 
@@ -304,7 +304,7 @@ th {
 }
 
 tbody tr:hover {
-   background: #F4F8FB
+   background: #F7FAFC
 }
 
 hr,
@@ -334,7 +334,7 @@ hr,
 }
 
 .public-hero:before {
-   background: radial-gradient(ellipse at 60% 35%, #DCE8F2 0%, #EDF3F8 36%, transparent 72%)
+   background: radial-gradient(ellipse at 60% 35%, #E6EBEF 0%, #EEF1F3 36%, transparent 72%)
 }
 
 .public-hero h1,
@@ -390,24 +390,24 @@ hr,
 }
 
 .public-product__avatar {
-   background: #E5EDF4
+   background: #E9EDF0
 }
 
 .integration-centre {
    --ic-ink: #102C4D;
    --ic-muted: #64778A;
-   --ic-line: #DCE5ED;
+   --ic-line: #DCE2E7;
    --ic-green: #102C4D;
    --ic-lime: #DBFF00
 }
 
 .integration-centre .integration-hero {
-   background: radial-gradient(circle at 82% 48%, #315575 0, transparent 30%), linear-gradient(112deg, #0B2039 0%, #102C4D 62%, #1B456F 100%);
+   background: radial-gradient(circle at 82% 48%, #102C4D 0, transparent 30%), linear-gradient(112deg, #0B2039 0%, #102C4D 62%, #102C4D 100%);
    border-color: #102C4D
 }
 
 .integration-centre .integration-hero p {
-   color: #D6E1EA
+   color: #E3E8EC
 }
 
 .integration-centre .integration-nav {
@@ -424,8 +424,8 @@ hr,
 .integration-centre .integration-stat-icon,
 .integration-centre .integration-feature>span,
 .integration-centre .integration-steps b {
-   background: #EDF3F8;
-   border-color: #DCE5ED;
+   background: #EEF1F3;
+   border-color: #DCE2E7;
    color: #102C4D
 }
 
@@ -435,14 +435,14 @@ hr,
 
 .integration-centre .integration-form input:focus,
 .integration-centre .integration-form select:focus {
-   border-color: #547A9D;
+   border-color: #536170;
    box-shadow: 0 0 0 3px #102C4D18
 }
 
 .integration-centre .integration-code {
    background: #0B2039;
-   color: #E5EEF5;
-   border-color: #244565
+   color: #E9EDF0;
+   border-color: #1C3C5D
 }
 
 @media(max-width:850px) {
@@ -469,31 +469,31 @@ hr,
 :root {
    --color-white: #F7FAFC;
    --color-slate-50: #F7FAFC;
-   --color-slate-100: #EEF3F7;
-   --color-slate-200: #DCE5ED;
-   --color-slate-300: #C7D4E0;
-   --color-slate-400: #8295A8;
+   --color-slate-100: #EEF1F3;
+   --color-slate-200: #DCE2E7;
+   --color-slate-300: #C8D0D7;
+   --color-slate-400: #7D8994;
    --color-slate-500: #64778A;
-   --color-slate-600: #4C6176;
-   --color-slate-700: #334F6B;
-   --color-slate-800: #1B3B5B;
+   --color-slate-600: #4D5B68;
+   --color-slate-700: #394958;
+   --color-slate-800: #102C4D;
    --color-slate-900: #102C4D;
    --color-slate-950: #0B2039;
-   --color-indigo-50: #EEF4F8;
-   --color-indigo-100: #DCE8F1;
-   --color-indigo-200: #BED0DF;
-   --color-indigo-300: #8FAAC1;
-   --color-indigo-400: #547A9D;
-   --color-indigo-500: #244565;
+   --color-indigo-50: #EEF1F3;
+   --color-indigo-100: #E6EBEF;
+   --color-indigo-200: #C9D0D6;
+   --color-indigo-300: #AAB3BC;
+   --color-indigo-400: #536170;
+   --color-indigo-500: #1C3C5D;
    --color-indigo-600: #102C4D;
    --color-indigo-700: #0B2039;
    --color-indigo-800: #08192C;
    --color-indigo-900: #061322;
    --color-indigo-950: #040D17;
-   --color-blue-50: #EEF4F8;
-   --color-blue-200: #BED0DF;
-   --color-blue-500: #547A9D;
-   --color-blue-700: #244565;
+   --color-blue-50: #EEF1F3;
+   --color-blue-200: #C9D0D6;
+   --color-blue-500: #536170;
+   --color-blue-700: #1C3C5D;
    --color-blue-900: #0B2039;
    --color-violet-50: var(--color-indigo-50);
    --color-violet-200: var(--color-indigo-200);
@@ -544,17 +544,17 @@ hr,
 
 .landing-bg-indigo-50-1,
 .landing-bg-violet-50-1 {
-   background: #EEF4F8
+   background: #EEF1F3
 }
 
 /* Authentication pages use the same navy panel and lime brand mark. */
 .auth-aside {
-   background: linear-gradient(145deg, #0B2039 0%, #102C4D 65%, #1B456F 100%)
+   background: linear-gradient(145deg, #0B2039 0%, #102C4D 65%, #102C4D 100%)
 }
 
 .auth-aside__blob-1,
 .auth-aside__blob-2 {
-   background: color-mix(in srgb, #547A9D 24%, transparent)
+   background: color-mix(in srgb, #536170 24%, transparent)
 }
 
 .auth-aside__logo,
@@ -572,7 +572,7 @@ hr,
 .auth-aside__subhead,
 .auth-aside__point,
 .auth-aside__quote-text {
-   color: #D6E1EA
+   color: #E3E8EC
 }
 
 .auth-heading__title,
@@ -589,7 +589,7 @@ hr,
 
 .analytics-page--mosaic>.admin-page-hero {
    border-color: var(--sims-navy);
-   background: linear-gradient(112deg, #0B2039 0%, #102C4D 68%, #244565 100%);
+   background: linear-gradient(112deg, #0B2039 0%, #102C4D 68%, #1C3C5D 100%);
    box-shadow: 0 14px 32px #102C4D1C
 }
 
@@ -606,7 +606,7 @@ hr,
 
 .analytics-page--mosaic .admin-analytics-intro {
    border-color: var(--sims-line);
-   background: linear-gradient(115deg, #EEF4F8 0%, #F7FAFC 58%, #FFFFFF 100%)
+   background: linear-gradient(115deg, #EEF1F3 0%, #F7FAFC 58%, #FFFFFF 100%)
 }
 
 .analytics-page--mosaic .admin-analytics-intro h2,
@@ -632,7 +632,7 @@ hr,
 .analytics-page--mosaic .admin-analytics-kpi__icon,
 .analytics-page--mosaic .admin-analytics-workflow__icon,
 .analytics-page--mosaic .admin-analytics-network__icon.is-university {
-   background: #EEF4F8;
+   background: #EEF1F3;
    color: var(--sims-navy)
 }
 
@@ -657,11 +657,11 @@ hr,
 }
 
 .analytics-page--mosaic .admin-analytics-track__fill--university {
-   background: #547A9D !important
+   background: #536170 !important
 }
 
 .analytics-page--mosaic .admin-analytics-track__fill--company {
-   background: #8FAAC1 !important
+   background: #AAB3BC !important
 }
 
 .analytics-page--mosaic .admin-analytics-track__fill--admins {
@@ -669,7 +669,7 @@ hr,
 }
 
 .analytics-page--mosaic .admin-analytics-insight {
-   background: #EEF4F8;
+   background: #EEF1F3;
    color: var(--sims-navy)
 }
 
@@ -679,8 +679,8 @@ hr,
 }
 
 .analytics-page--mosaic .admin-analytics-network__icon.is-company {
-   background: #EEF3F7;
-   color: #244565
+   background: #EEF1F3;
+   color: #1C3C5D
 }
 
 .analytics-page--mosaic .admin-analytics-footer {
@@ -697,7 +697,7 @@ hr,
 .admin-module-action>span,
 .admin-module-feature__icon {
    border-color: var(--sims-line);
-   background: #EEF4F8;
+   background: #EEF1F3;
    color: var(--sims-navy)
 }
 
@@ -715,11 +715,11 @@ hr,
 
 .admin-module-external {
    border-color: var(--sims-line);
-   background: #EEF4F8
+   background: #EEF1F3
 }
 
 .admin-module-external:hover {
-   background: #DCE8F1
+   background: #E6EBEF
 }
 
 /* Integration Centre had its own green palette. Normalize every interactive
@@ -727,7 +727,7 @@ hr,
 .integration-centre {
    --ic-ink: #102C4D;
    --ic-muted: #64778A;
-   --ic-line: #DCE5ED;
+   --ic-line: #DCE2E7;
    --ic-green: #102C4D;
    --ic-lime: #DBFF00;
    color: var(--sims-navy)
@@ -739,11 +739,11 @@ hr,
 }
 
 .integration-centre .integration-nav__item {
-   color: #334F6B
+   color: #394958
 }
 
 .integration-centre .integration-nav__item:hover {
-   background: #EEF4F8;
+   background: #EEF1F3;
    color: var(--sims-navy)
 }
 
@@ -770,7 +770,7 @@ hr,
 .integration-centre .integration-provider-mark,
 .integration-centre .integration-activity-row__icon {
    border-color: var(--sims-line);
-   background: #EEF4F8;
+   background: #EEF1F3;
    color: var(--sims-navy)
 }
 
@@ -796,25 +796,25 @@ hr,
 
 .integration-centre .integration-key-scopes code {
    border-color: var(--sims-line);
-   background: #EEF4F8
+   background: #EEF1F3
 }
 
 .integration-centre .integration-form>label,
 .integration-centre .integration-form legend,
 .integration-centre .integration-scope-checks label {
-   color: #334F6B
+   color: #394958
 }
 
 .integration-centre .integration-form input,
 .integration-centre .integration-form select {
-   border-color: #CCD8E3;
+   border-color: #C8D0D7;
    background: #FFFFFF;
    color: var(--sims-navy)
 }
 
 .integration-centre .integration-form input:focus,
 .integration-centre .integration-form select:focus {
-   border-color: #547A9D;
+   border-color: #536170;
    box-shadow: 0 0 0 3px #102C4D18
 }
 
@@ -827,8 +827,8 @@ hr,
 }
 
 .integration-centre .integration-secret-panel {
-   border-color: #DCE5ED;
-   background: #EEF4F8
+   border-color: #DCE2E7;
+   background: #EEF1F3
 }
 
 .integration-centre .integration-secret-panel strong,
@@ -838,7 +838,7 @@ hr,
 
 .integration-centre .integration-secret-panel p,
 .integration-centre .integration-secret-panel>button:last-child {
-   color: #334F6B
+   color: #394958
 }
 
 .integration-centre .integration-secret-panel code {
@@ -847,9 +847,9 @@ hr,
 }
 
 .integration-centre .integration-code {
-   border-color: #244565;
+   border-color: #1C3C5D;
    background: #0B2039;
-   color: #E5EEF5
+   color: #E9EDF0
 }
 
 .integration-centre .integration-connection-row,
@@ -876,7 +876,7 @@ hr,
 }
 
 .public-hero:before {
-   background: radial-gradient(ellipse at 60% 35%, #DCE8F1 0%, #EEF4F8 34%, transparent 70%)
+   background: radial-gradient(ellipse at 60% 35%, #E6EBEF 0%, #EEF1F3 34%, transparent 70%)
 }
 
 .public-kicker,
@@ -911,23 +911,23 @@ hr,
 .public-product__body,
 .public-product__main,
 .public-workflow {
-   background: #EEF3F7
+   background: #EEF1F3
 }
 
 .public-product__avatar,
 .public-feature-card__icon,
 .public-audience__icon,
 .public-stage__icon {
-   background: #EEF4F8;
+   background: #EEF1F3;
    color: var(--sims-navy)
 }
 
 .public-product__bars i {
-   background: linear-gradient(180deg, #547A9D, #102C4D)
+   background: linear-gradient(180deg, #536170, #102C4D)
 }
 
 .public-product__step-icon.done {
-   background: #EEF4F8;
+   background: #EEF1F3;
    color: var(--sims-navy)
 }
 
@@ -943,7 +943,7 @@ hr,
 }
 
 .public-feature-card--dark .public-feature-card__label {
-   color: #D6E1EA
+   color: #E3E8EC
 }
 
 .public-feature-card--dark h3 {
@@ -951,7 +951,7 @@ hr,
 }
 
 .public-feature-card--dark p {
-   color: #D6E1EA
+   color: #E3E8EC
 }
 
 .public-role-stack span {
@@ -965,7 +965,7 @@ hr,
 
 .public-flow__node,
 .public-visibility>div {
-   background: #EEF3F7
+   background: #EEF1F3
 }
 
 .public-flow__node>span,
@@ -978,7 +978,7 @@ hr,
 }
 
 .public-cta {
-   background: linear-gradient(120deg, #0B2039 0%, #102C4D 60%, #244565 100%)
+   background: linear-gradient(120deg, #0B2039 0%, #102C4D 60%, #1C3C5D 100%)
 }
 
 .public-cta .public-eyebrow {
@@ -994,7 +994,7 @@ hr,
 }
 
 .public-cta>p {
-   color: #D6E1EA
+   color: #E3E8EC
 }
 
 .public-cta__ornament {
@@ -1025,11 +1025,11 @@ hr,
 /* Recycle Bin and older analytics cards had literal indigo/violet accents. */
 .analytics-page__overview {
    border-color: var(--sims-navy);
-   background: linear-gradient(112deg, #0B2039 0%, #102C4D 60%, #244565 100%)
+   background: linear-gradient(112deg, #0B2039 0%, #102C4D 60%, #1C3C5D 100%)
 }
 
 .analytics-page__eyebrow {
-   color: #D6E1EA
+   color: #E3E8EC
 }
 
 .analytics-page__section-heading h2,
@@ -1040,7 +1040,7 @@ hr,
 }
 
 .analytics-page__workflow-icon {
-   background: #EEF4F8;
+   background: #EEF1F3;
    color: var(--sims-navy)
 }
 
@@ -1051,12 +1051,12 @@ hr,
 
 .analytics-page__legend--university,
 .analytics-page__fill--university {
-   background: #547A9D
+   background: #536170
 }
 
 .analytics-page__legend--company,
 .analytics-page__fill--company {
-   background: #8FAAC1
+   background: #AAB3BC
 }
 
 .analytics-page__legend--admins,
@@ -1065,13 +1065,13 @@ hr,
 }
 
 .analytics-page__status-total {
-   background: #EEF4F8
+   background: #EEF1F3
 }
 
 .recycle-page__hero,
 .recycle-v2__summary {
    border-color: var(--sims-navy);
-   background: linear-gradient(112deg, #0B2039 0%, #102C4D 60%, #244565 100%)
+   background: linear-gradient(112deg, #0B2039 0%, #102C4D 60%, #1C3C5D 100%)
 }
 
 .recycle-v2 {
@@ -1080,7 +1080,7 @@ hr,
 
 .recycle-v2__eyebrow,
 .recycle-v2__section-kicker {
-   color: #547A9D
+   color: #536170
 }
 
 .recycle-v2__metric--user .recycle-v2__metric-icon,
@@ -1089,7 +1089,7 @@ hr,
 .recycle-v2__record-icon--user,
 .recycle-v2__record-icon--university,
 .recycle-v2__record-icon--company {
-   background: #EEF4F8;
+   background: #EEF1F3;
    color: var(--sims-navy)
 }
 
@@ -1100,12 +1100,12 @@ hr,
 }
 
 .recycle-v2__metric:hover {
-   border-color: #AFC2D2
+   border-color: #B8C1C9
 }
 
 .recycle-v2__notice {
    border-color: var(--sims-line);
-   background: #EEF4F8;
+   background: #EEF1F3;
    color: var(--sims-muted)
 }
 
@@ -1115,7 +1115,7 @@ hr,
 }
 
 .recycle-v2__confirm-icon {
-   background: #EEF4F8
+   background: #EEF1F3
 }
 
 .recycle-v2__notice strong,
@@ -1124,7 +1124,7 @@ hr,
 }
 
 .recycle-v2__search:focus-within {
-   border-color: #547A9D;
+   border-color: #536170;
    box-shadow: 0 0 0 3px #102C4D18
 }
 
@@ -1141,10 +1141,72 @@ hr,
 }
 
 .recycle-v2__table thead {
-   background: #EEF3F7
+   background: #EEF1F3
 }
 
 .recycle-v2__table tbody tr:hover,
 .recycle-v2__mobile-record:hover {
    background: #F7FAFC
+}
+
+/* Student portal — responsive workspace patterns */
+.dashboard-overview,.page-hero,.profile-hero,.settings-hero{border:1px solid var(--sims-line)!important;border-radius:20px!important;background:linear-gradient(118deg,#102C4D 0%,#1A3B5C 72%,#1C3C5D 100%)!important;color:#F7FAFC!important;box-shadow:0 14px 34px #102C4D12}
+.dashboard-overview h1,.dashboard-overview__title,.page-hero h1,.profile-hero h1,.settings-hero h1{color:#FFF!important;letter-spacing:-.035em}
+.dashboard-overview p,.dashboard-overview__description,.page-hero p,.profile-hero p,.settings-hero p{color:#E3E8EC!important}
+.dashboard-overview__eyebrow,.page-hero__eyebrow,.settings-eyebrow{color:var(--sims-lime)!important}
+.page-hero__aside{border-left-color:#FFFFFF30!important;color:#F7FAFC!important}
+.page-hero__aside strong,.page-hero__aside span,.page-hero__aside small{color:#F7FAFC!important}
+.dashboard-main-grid,.dashboard-main-grid>*{min-width:0}
+.dashboard-grid-1{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.applications-page,.placements-page,.postings-page,.posting-detail-page,.placement-detail-page,.profile-page,.notifications-page,.settings-page{width:100%;max-width:1240px;margin-inline:auto;min-width:0;color:var(--sims-navy)}
+.applications-page .page-hero,.placements-page .page-hero,.postings-page .page-hero,.posting-detail-page .page-hero{margin-bottom:22px}
+.student-application-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.student-application-card{min-width:0;padding:20px;border:1px solid var(--sims-line);border-radius:16px;background:#FFF;box-shadow:0 5px 20px #102C4D08;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.student-application-card:hover{border-color:#B8C1C9;box-shadow:0 10px 26px #102C4D12;transform:translateY(-1px)}
+.student-application-card__top,.student-application-card__identity,.student-application-card__meta,.student-application-card__actions{display:flex;align-items:center}
+.student-application-card__top{justify-content:space-between;gap:14px}
+.student-application-card__identity{gap:12px;min-width:0}
+.student-application-card__identity>div{min-width:0}
+.student-application-card__identity h2{margin:0;color:var(--sims-navy);font-size:15px;font-weight:750;line-height:1.35;overflow-wrap:anywhere}
+.student-application-card__identity p{margin:4px 0 0;color:var(--sims-muted);font-size:13px}
+.student-application-card__meta{flex-wrap:wrap;gap:8px 18px;margin-top:18px;padding-top:14px;border-top:1px solid var(--sims-line);color:var(--sims-muted);font-size:12px}
+.student-application-card__actions{justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:16px}
+.placements-student-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.placements-student-grid>a{min-width:0;padding:20px;border:1px solid var(--sims-line);border-radius:16px;background:#FFF;color:var(--sims-navy);box-shadow:0 5px 20px #102C4D08;transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.placements-student-grid>a:hover{border-color:#B8C1C9;box-shadow:0 10px 26px #102C4D12;transform:translateY(-1px)}
+.placements-student-grid h2{color:var(--sims-navy);font-size:17px;line-height:1.35}
+.opportunities-grid>a{min-width:0;border:1px solid var(--sims-line);border-radius:16px;background:#FFF;box-shadow:0 5px 20px #102C4D08}
+.opportunities-grid>a:hover{border-color:#B8C1C9;box-shadow:0 10px 26px #102C4D12}
+.profile-hero__meta,.profile-hero__identity{position:relative;z-index:1}
+.profile-hero__meta span{color:#E3E8EC!important}
+.settings-page .settings-hero{padding:30px 32px}
+.settings-page .settings-hero p{color:#E3E8EC!important}
+.settings-page .settings-eyebrow{color:var(--sims-lime)!important}
+.notifications-page .notifications-flex-3{gap:12px}
+.notifications-page button{min-width:0;text-align:left}
+.placement-detail-page .page-hero,.posting-detail-page .page-hero{align-items:flex-start}
+.placement-detail-page .page-hero__actions,.posting-detail-page .page-hero__actions{display:flex;flex-wrap:wrap;gap:10px}
+.placement-detail-page .tabs,.placement-detail-page [role=tablist]{max-width:100%;overflow-x:auto}
+@media(max-width:1024px){.dashboard-grid-1{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-main-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:768px){
+.dashboard-overview,.page-hero,.profile-hero,.settings-page .settings-hero{align-items:flex-start;flex-direction:column;gap:18px;padding:22px!important;border-radius:16px!important}
+.page-hero__aside{width:100%;border-left:0!important;border-top:1px solid #FFFFFF30;padding:14px 0 0!important}
+.dashboard-overview__actions{width:100%}
+.dashboard-overview__actions>a,.dashboard-overview__actions .btn,.dashboard-overview__actions button{width:100%;justify-content:center}
+.dashboard-grid-1,.student-application-list,.placements-student-grid{grid-template-columns:minmax(0,1fr)}
+.student-application-card{padding:16px}
+.student-application-card__top{align-items:flex-start}
+.student-application-card__actions{justify-content:stretch}
+.student-application-card__actions>button{flex:1 1 auto}
+.applications-page .tabs,.placements-page .tabs{max-width:100%;overflow-x:auto}
+.placements-toolbar{align-items:stretch;flex-direction:column}
+.placements-toolbar>div:last-child{width:100%}
+.profile-grid-2,.settings-layout{grid-template-columns:minmax(0,1fr)!important}
+.settings-card{padding:18px!important}
+}
+@media(max-width:480px){
+.dashboard-grid-1{grid-template-columns:minmax(0,1fr)}
+.student-application-card__top{flex-direction:column;align-items:flex-start}
+.student-application-card__actions>button{width:100%}
+.page-hero h1,.dashboard-overview__title{font-size:clamp(24px,7vw,32px)!important}
 }

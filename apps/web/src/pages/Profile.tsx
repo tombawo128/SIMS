@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { FileText, KeyRound, Save, Upload, UserRound } from 'lucide-react';
+import { FileText, Save, Upload, UserRound } from 'lucide-react';
 import { ROLE_LABELS } from '@sims/shared';
 import { useAuth } from '@/context/AuthContext';
 import { useStudentProfile, useSaveStudentProfile } from '@/hooks/useStudentProfile';
@@ -21,7 +21,7 @@ import {
 } from '@/components/ui';
 
 export function ProfilePage() {
-  const { profile, refreshProfile, updatePassword } = useAuth();
+  const { profile, refreshProfile } = useAuth();
   const { toast } = useToast();
   const studentProfile = useStudentProfile(profile?.role === 'student' ? profile?.id : undefined);
   const saveStudentProfile = useSaveStudentProfile(profile?.id);
@@ -33,10 +33,6 @@ export function ProfilePage() {
   const [studentForm, setStudentForm] = useState({ studentId: '', program: '', year: '', skills: '' });
   const [savingStudent, setSavingStudent] = useState(false);
   const [studentError, setStudentError] = useState('');
-
-  const [password, setPassword] = useState({ next: '', confirm: '' });
-  const [savingPassword, setSavingPassword] = useState(false);
-  const [passwordError, setPasswordError] = useState('');
 
   const [uploading, setUploading] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -131,34 +127,11 @@ export function ProfilePage() {
     }
   };
 
-  const changePassword = async (event: FormEvent) => {
-    event.preventDefault();
-    setPasswordError('');
-    if (password.next.length < 8) {
-      setPasswordError('Use at least 8 characters.');
-      return;
-    }
-    if (password.next !== password.confirm) {
-      setPasswordError('Passwords do not match.');
-      return;
-    }
-    setSavingPassword(true);
-    try {
-      await updatePassword(password.next);
-      setPassword({ next: '', confirm: '' });
-      toast({ title: 'Password updated', tone: 'success' });
-    } catch (caught) {
-      setPasswordError(errorMessage(caught));
-    } finally {
-      setSavingPassword(false);
-    }
-  };
-
   return (
-    <section className="profile-page">
+    <section className={isStudent ? "profile-page student-portal-page" : "profile-page"}>
       <section className="page-hero profile-hero">
         <div className="profile-hero__identity"><Avatar name={profile.full_name} /><div><span className="page-hero__eyebrow">ACCOUNT CENTRE</span><h1>{profile.full_name}</h1><p>{profile.email} · {tenant}</p></div></div>
-        <div className="profile-hero__meta"><Badge tone="blue">{ROLE_LABELS[profile.role]}</Badge><span>Personal account</span></div>
+        <div className="profile-hero__meta"><Badge tone="slate">{ROLE_LABELS[profile.role]}</Badge><span>Personal account</span></div>
       </section>
 
       <div className='profile-grid-1'>
@@ -311,35 +284,7 @@ export function ProfilePage() {
             </Card>
           ) : null}
 
-          <Card>
-            <CardHeader title="Password" description="Choose a strong password with at least 8 characters." />
-            <form onSubmit={changePassword} className='profile-space-y-4-1'>
-              {passwordError ? <Alert tone="danger">{passwordError}</Alert> : null}
-              <div className='profile-grid-2'>
-                <Field label="New password" htmlFor="new-password" required>
-                  <Input
-                    id="new-password"
-                    type="password"
-                    autoComplete="new-password"
-                    value={password.next}
-                    onChange={(event) => setPassword((current) => ({ ...current, next: event.target.value }))}
-                  />
-                </Field>
-                <Field label="Confirm password" htmlFor="confirm-password" required>
-                  <Input
-                    id="confirm-password"
-                    type="password"
-                    autoComplete="new-password"
-                    value={password.confirm}
-                    onChange={(event) => setPassword((current) => ({ ...current, confirm: event.target.value }))}
-                  />
-                </Field>
-              </div>
-              <Button type="submit" variant="secondary" loading={savingPassword}>
-                <KeyRound className='profile-h-4-1' /> Update password
-              </Button>
-            </form>
-          </Card>
+
         </div>
 
         <div className='profile-space-y-4-2'>
