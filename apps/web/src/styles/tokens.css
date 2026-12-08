@@ -37,8 +37,14 @@
   --page-gutter: 24px;
   --motion-fast: 150ms ease;
   --sims-navy: var(--brand-navy);
+  --sims-cloud: var(--brand-cloud);
   --sims-white: var(--brand-cloud);
   --sims-lime: var(--brand-lime);
+  --sims-lime-hover: #C8EA00;
+  --sims-lime-soft: #F4F9D7;
+  --sims-neutral-soft: #EEF1F3;
+  --sims-surface: #FFFFFF;
+  --sims-focus-ring: var(--brand-lime);
   --sims-navy-strong: #0B2039;
   --sims-navy-soft: #1C3C5D;
   --sims-line: var(--line);
