@@ -42,7 +42,7 @@ jobs:
           grep -A 8 '^\[db\]' supabase/config.toml
 
       - name: Start local Supabase
-        run: supabase start -x studio,edge-runtime,logflare,vector,imgproxy
+        run: supabase start -x studio,edge-runtime,logflare,vector,imgproxy,inbucket
 
       - name: Apply the complete migration history
         run: supabase db reset --local
