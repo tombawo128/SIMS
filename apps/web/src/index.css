@@ -1,4 +1,4 @@
-/* SIMS stylesheet entry. The teal design foundation is authoritative.
+/* SIMS stylesheet entry. Navy / Cloud / Lime is the authoritative shared design system.
  * product-overhaul.css is no longer imported: its navy gradients and !important rules overrode the teal system.
  * If a non-admin page still needs a rule from it, migrate that rule into the page's own stylesheet instead of re-importing the file. */
 @import './styles/tokens.css';
