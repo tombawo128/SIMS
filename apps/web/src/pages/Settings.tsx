@@ -27,6 +27,29 @@ export function SettingsPage() {
   const [passwordError, setPasswordError] = useState('');
   const [signingOutOthers, setSigningOutOthers] = useState(false);
   const [securityError, setSecurityError] = useState('');
+  const [displayPreferences, setDisplayPreferences] = useState({ compact: false, reduceMotion: false });
+  const [displayPreferencesSaved, setDisplayPreferencesSaved] = useState(false);
+
+  useEffect(() => {
+    if (!profile?.id) return;
+    try {
+      const saved = window.localStorage.getItem(`sims-display-preferences:${profile.id}`);
+      if (saved) setDisplayPreferences({ compact: false, reduceMotion: false, ...JSON.parse(saved) });
+    } catch {
+      // Keep accessible defaults when browser storage is unavailable or invalid.
+    }
+  }, [profile?.id]);
+
+  const updateDisplayPreferences = (next: typeof displayPreferences) => {
+    setDisplayPreferences(next);
+    setDisplayPreferencesSaved(false);
+    try {
+      window.localStorage.setItem(`sims-display-preferences:${profile.id}`, JSON.stringify(next));
+      setDisplayPreferencesSaved(true);
+    } catch {
+      setDisplayPreferencesSaved(false);
+    }
+  };
 
   useEffect(() => {
     if (!profile) return;
@@ -90,7 +113,7 @@ export function SettingsPage() {
   const initials = (profile.full_name || profile.email || 'S').split(/[\\s@._-]+/).filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join('');
 
   return (
-    <div className={profile.role === "student" ? "settings-page student-portal-page" : "settings-page"}>
+    <div className={`${profile.role === "student" ? "settings-page account-settings-page student-portal-page" : "settings-page account-settings-page"}${displayPreferences.compact ? " is-compact" : ""}${displayPreferences.reduceMotion ? " is-reduced-motion" : ""}`}>
       <style>{`
         .settings-page{max-width:1160px;margin:0 auto;padding-bottom:36px;color:var(--text,#172033)}
         .settings-hero{position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:30px 32px;margin-bottom:24px;border:1px solid var(--border,#e2e8f0);border-radius:22px;background:linear-gradient(115deg,#f7faff,#f2f6ff 58%,#f8f5ff)}
@@ -141,6 +164,53 @@ export function SettingsPage() {
         @media(max-width:900px){.settings-layout{grid-template-columns:1fr}.settings-aside{position:static;grid-template-columns:1fr 1fr}.settings-profile{grid-row:span 2}}
         @media(max-width:620px){.settings-hero{padding:23px 20px;border-radius:17px}.settings-hero-mark{width:48px;height:48px;flex-basis:48px}.settings-card{padding:18px}.settings-aside{grid-template-columns:1fr}.settings-profile{grid-row:auto}.settings-security-grid{grid-template-columns:1fr}.settings-session{align-items:flex-start;flex-direction:column}.settings-form-actions{align-items:flex-start;flex-direction:column}}
         @media(prefers-reduced-motion:reduce){.settings-switch span,.settings-switch span:before{transition:none}}
+        /* Unified settings workspace for every SIMS account role. */
+        .account-settings-page{width:100%;max-width:none!important;margin:0!important;padding:0 0 48px!important;display:grid;gap:26px}
+        .account-settings-page .settings-hero{min-height:205px;align-items:center;padding:38px 44px;margin:0;border:1px solid #0a3d3a;border-radius:6px 30px 30px 30px;background:#0a3d3a;color:#fff;box-shadow:none}
+        .account-settings-page .settings-hero:after{width:340px;height:340px;right:8%;top:-220px;background:rgba(245,184,46,.12)}
+        .account-settings-page .settings-eyebrow{color:#f5b82e}
+        .account-settings-page .settings-hero h1{font-size:clamp(30px,3.4vw,42px);color:#fff}
+        .account-settings-page .settings-hero p{max-width:680px;color:rgba(255,255,255,.78);font-size:15px}
+        .account-settings-page .settings-hero-mark{width:76px;height:76px;flex-basis:76px;border:1px solid rgba(255,255,255,.2);border-radius:20px;background:rgba(255,255,255,.08);color:#f5b82e}
+        .account-settings-page .settings-layout{grid-template-columns:minmax(0,1fr) 320px;gap:26px}
+        .account-settings-page .settings-main{gap:22px}
+        .account-settings-page .settings-card,.account-settings-page .settings-aside-card{border:1px solid #dce5e3;border-radius:18px;background:#fff;box-shadow:0 5px 20px rgba(10,61,58,.045)}
+        .account-settings-page .settings-card{padding:30px}
+        .account-settings-page .settings-card-head{gap:16px;margin-bottom:25px}
+        .account-settings-page .settings-icon{width:48px;height:48px;flex-basis:48px;border-radius:14px;background:#e8f2ef;color:#0a5149}
+        .account-settings-page .settings-card-head h2{font-size:19px;color:#142f2c}
+        .account-settings-page .settings-card-head p{font-size:14px}
+        .account-settings-page .settings-master{padding:20px 22px;border-color:#d8e7e2;border-radius:14px;background:#f4f8f6}
+        .account-settings-page .settings-master-symbol{width:44px;height:44px;flex-basis:44px;background:#dcece6;color:#0a5149}
+        .account-settings-page .settings-row{padding:18px 4px}
+        .account-settings-page .settings-row-copy strong,.account-settings-page .settings-master-copy strong{font-size:14px;color:#183b36}
+        .account-settings-page .settings-row-copy small,.account-settings-page .settings-master-copy small{font-size:13px;line-height:1.55}
+        .account-settings-page .settings-row-icon{width:40px;height:40px;flex-basis:40px;background:#e8f2ef;color:#0a5149}
+        .account-settings-page .settings-row-icon.violet,.account-settings-page .settings-row-icon.amber{background:#e8f2ef;color:#0a5149}
+        .account-settings-page .settings-switch input:checked+span{background:#11766c}
+        .account-settings-page .settings-switch input:focus-visible+span{outline:3px solid #f5b82e;outline-offset:3px}
+        .account-settings-page .settings-security-grid{gap:18px}
+        .account-settings-page .settings-security-grid input{min-height:48px}
+        .account-settings-page .settings-form-actions{margin-top:22px}
+        .account-settings-page .settings-aside{gap:18px}
+        .account-settings-page .settings-profile{padding:25px}
+        .account-settings-page .settings-avatar{width:62px;height:62px;border-radius:18px;background:#0a3d3a;color:#f5b82e;font-size:20px}
+        .account-settings-page .settings-profile h3{font-size:17px;color:#142f2c}
+        .account-settings-page .settings-role{background:#e8f2ef;color:#0a5149}
+        .account-settings-page .settings-aside-card{padding:22px}
+        .account-settings-page .settings-help-title{font-size:14px;color:#173b36}
+        .account-settings-page .settings-help-title svg{color:#11766c}
+        .account-settings-page .settings-profile-link{color:#0b6a60}
+        .account-settings-page .settings-display-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+        .account-settings-page .settings-display-option{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:18px;border:1px solid #dce5e3;border-radius:14px;background:#f8faf9}
+        .account-settings-page .settings-display-option strong{display:block;color:#183b36;font-size:14px}
+        .account-settings-page .settings-display-option small{display:block;margin-top:5px;color:#647875;font-size:12px;line-height:1.5}
+        .account-settings-page .settings-local-note{margin:14px 0 0;color:#647875;font-size:12px}
+        .account-settings-page.is-compact .settings-card{padding:22px}
+        .account-settings-page.is-compact .settings-row{padding:12px 4px}
+        .account-settings-page.is-reduced-motion *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+        @media(max-width:900px){.account-settings-page .settings-layout{grid-template-columns:1fr}.account-settings-page .settings-aside{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(max-width:620px){.account-settings-page .settings-hero{min-height:0;padding:27px 23px}.account-settings-page .settings-hero-mark{width:52px;height:52px;flex-basis:52px}.account-settings-page .settings-card{padding:20px}.account-settings-page .settings-aside{grid-template-columns:1fr}.account-settings-page .settings-display-options{grid-template-columns:1fr}}
       `}</style>
 
       <header className="settings-hero">
@@ -174,6 +244,15 @@ export function SettingsPage() {
               })}
               {savingPreference ? <p style={{ margin: '12px 0 0', color: 'var(--muted,#64748b)', fontSize: 11 }}>Saving your changes…</p> : null}
             </>}
+          </section>
+
+          <section className="settings-card" aria-labelledby="settings-display-title">
+            <div className="settings-card-head"><div className="settings-icon"><Laptop size={20} /></div><div><h2 id="settings-display-title">Workspace preferences</h2><p>Adjust how SIMS looks and behaves on this device. These choices are saved for your account in this browser.</p></div></div>
+            <div className="settings-display-options">
+              <div className="settings-display-option"><div><strong>Compact workspace</strong><small>Reduce spacing in cards and lists to fit more information on screen.</small></div><label className="settings-switch"><input type="checkbox" aria-label="Use compact workspace" checked={displayPreferences.compact} onChange={(event) => updateDisplayPreferences({ ...displayPreferences, compact: event.target.checked })} /><span /></label></div>
+              <div className="settings-display-option"><div><strong>Reduce motion</strong><small>Turn off decorative transitions and animations throughout this settings workspace.</small></div><label className="settings-switch"><input type="checkbox" aria-label="Reduce motion" checked={displayPreferences.reduceMotion} onChange={(event) => updateDisplayPreferences({ ...displayPreferences, reduceMotion: event.target.checked })} /><span /></label></div>
+            </div>
+            <p className="settings-local-note" role="status">{displayPreferencesSaved ? 'Preferences saved on this device.' : 'Changes are saved automatically when browser storage is available.'}</p>
           </section>
 
           <section className="settings-card" aria-labelledby="settings-security-title">
