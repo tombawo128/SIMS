@@ -319,3 +319,43 @@
 .profile-h-5-1 {
     width: 1.25rem;
   }
+
+
+/* Full-width shared profile workspace for every SIMS role. */
+.profile-workspace{width:100%;max-width:none;margin:0 auto;display:grid;gap:24px}
+.profile-workspace__hero{width:100%;min-height:172px;padding:32px 36px!important;align-items:center}
+.profile-workspace__avatar{width:68px;height:68px;font-size:1.25rem;border:3px solid #FFFFFF40}
+.profile-workspace__layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(280px,.8fr);align-items:start;gap:24px}
+.profile-workspace__main,.profile-workspace__aside{display:grid;min-width:0;gap:22px}
+.profile-workspace__main>.card,.profile-workspace__aside>.card{border:1px solid var(--sims-line);border-radius:18px;background:#FFFFFF;box-shadow:0 8px 24px #102C4D08}
+.profile-workspace__form{display:grid;gap:24px;padding:26px 28px 30px}
+.profile-workspace__section-title{display:flex;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--sims-line);color:var(--sims-navy)}
+.profile-workspace__section-title>svg{flex:none;margin-top:2px}
+.profile-workspace__section-title h3{margin:0;color:var(--sims-navy);font-size:1rem;font-weight:750}
+.profile-workspace__section-title p{margin:4px 0 0;color:var(--sims-muted);font-size:.84rem;line-height:1.5}
+.profile-workspace__fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.profile-workspace__form .input,.profile-workspace__form .select,.profile-workspace__form .textarea{border:1px solid #C8D0D7;background:#F7FAFC;color:#102C4D}
+.profile-workspace__form .input:focus,.profile-workspace__form .select:focus,.profile-workspace__form .textarea:focus{border-color:#102C4D;background:#FFFFFF;box-shadow:0 0 0 3px #102C4D18}
+.profile-workspace__actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding-top:18px;border-top:1px solid var(--sims-line)}
+.profile-workspace__actions>span{max-width:34rem;color:var(--sims-muted);font-size:.8rem;line-height:1.5}
+.profile-workspace__upload{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:18px;border:1px solid var(--sims-line);border-radius:14px;background:#F7FAFC}
+.profile-workspace__upload strong{color:var(--sims-navy);font-size:.92rem}
+.profile-workspace__upload p{margin:4px 0 0;color:var(--sims-muted);font-size:.82rem}
+.profile-workspace__summary{position:sticky;top:96px;padding:24px}
+.profile-workspace__summary-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.profile-workspace__summary-avatar{width:54px;height:54px;font-size:1rem}
+.profile-workspace__summary-head>div{display:grid;min-width:0;gap:4px}
+.profile-workspace__summary-head strong{color:var(--sims-navy);font-size:1rem;overflow-wrap:anywhere}
+.profile-workspace__summary-head span{color:var(--sims-muted);font-size:.82rem}
+.profile-workspace__summary-row{display:grid;gap:5px;padding:14px 0;border-bottom:1px solid var(--sims-line)}
+.profile-workspace__summary-row>span{color:var(--sims-muted);font-size:.76rem;font-weight:650;text-transform:uppercase;letter-spacing:.04em}
+.profile-workspace__summary-row>strong{color:var(--sims-navy);font-size:.88rem;line-height:1.45;overflow-wrap:anywhere}
+.profile-workspace__summary-link{display:flex;align-items:center;gap:9px;padding-top:14px;color:var(--sims-navy);font-size:.86rem;font-weight:650;text-decoration:none}
+.profile-workspace__summary-link:hover{text-decoration:underline;text-decoration-color:var(--sims-lime);text-decoration-thickness:2px;text-underline-offset:4px}
+.profile-workspace__privacy{display:flex;align-items:flex-start;gap:9px;margin-top:20px;padding:13px;border-radius:12px;background:#EEF1F3;color:#536170;font-size:.77rem;line-height:1.5}
+.profile-workspace__privacy svg{flex:none;color:var(--sims-navy)}
+.profile-workspace__completion{padding:22px}
+.profile-workspace__completion>span{display:inline-flex;margin-top:18px;padding:7px 11px;border-radius:999px;background:#EEF1F3;color:var(--sims-navy);font-size:.8rem;font-weight:700}
+@media(max-width:1000px){.profile-workspace__layout{grid-template-columns:minmax(0,1fr)}.profile-workspace__summary{position:static}}
+@media(max-width:640px){.profile-workspace{gap:16px}.profile-workspace__hero{padding:22px!important}.profile-workspace__avatar{width:54px;height:54px}.profile-workspace__form{padding:20px 16px 22px;gap:20px}.profile-workspace__fields{grid-template-columns:minmax(0,1fr);gap:16px}.profile-workspace__actions{align-items:stretch;flex-direction:column}.profile-workspace__actions .btn{width:100%}.profile-workspace__upload{align-items:stretch;flex-direction:column}.profile-workspace__upload .btn{width:100%}.profile-workspace__summary{padding:18px}}
+

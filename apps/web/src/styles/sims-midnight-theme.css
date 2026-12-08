@@ -1210,3 +1210,130 @@ hr,
 .student-application-card__actions>button{width:100%}
 .page-hero h1,.dashboard-overview__title{font-size:clamp(24px,7vw,32px)!important}
 }
+
+
+/* Enforce the shared Navy / Cloud / Lime button system across every portal. */
+.btn{border:1px solid transparent!important;font-weight:700!important;box-shadow:none!important}
+.btn--primary{background:#DBFF00!important;border-color:#DBFF00!important;color:#102C4D!important}
+.btn--primary:hover:not(:disabled){background:#C8EA00!important;border-color:#C8EA00!important;color:#102C4D!important}
+.btn--secondary{background:#102C4D!important;border-color:#102C4D!important;color:#F7FAFC!important}
+.btn--secondary:hover:not(:disabled){background:#1C3C5D!important;border-color:#1C3C5D!important;color:#FFFFFF!important}
+.btn--outline{background:#EEF1F3!important;border-color:#C8D0D7!important;color:#102C4D!important}
+.btn--outline:hover:not(:disabled){background:#E3E8EC!important;border-color:#102C4D!important;color:#102C4D!important}
+.btn--ghost{background:#EEF1F3!important;border-color:#EEF1F3!important;color:#102C4D!important}
+.btn--ghost:hover:not(:disabled){background:#DBFF00!important;border-color:#DBFF00!important;color:#102C4D!important}
+.btn--danger{background:#B3261E!important;border-color:#B3261E!important;color:#FFFFFF!important}
+.btn--danger:hover:not(:disabled){background:#8F1E19!important;border-color:#8F1E19!important;color:#FFFFFF!important}
+.btn:disabled,.btn[aria-disabled=true]{opacity:.58!important}
+.btn:focus-visible{outline:3px solid #DBFF00!important;outline-offset:3px!important}
+
+
+.profile-page.profile-workspace{width:100%;max-width:none!important;margin-inline:0!important}
+
+
+/* Student applications and placements: use the available workspace width. */
+.workspace-main:has(.applications-page.student-portal-page),
+.workspace-main:has(.placements-page.student-portal-page){width:100%;max-width:none;margin:0;padding:30px 36px 44px}
+.workspace-main__inner:has(.applications-page.student-portal-page),
+.workspace-main__inner:has(.placements-page.student-portal-page){width:100%;max-width:none;margin:0}
+.applications-page.student-portal-page,
+.placements-page.student-portal-page{width:100%;max-width:none;min-height:calc(100vh - 150px);margin:0;display:flex;flex-direction:column;gap:22px}
+.applications-page.student-portal-page .page-hero,
+.placements-page.student-portal-page .page-hero{width:100%;min-height:174px;margin:0;padding:30px 34px}
+.applications-page.student-portal-page>.tabs,
+.placements-page.student-portal-page>.placements-toolbar{width:100%;margin:0}
+.applications-page.student-portal-page .student-application-list,
+.placements-page.student-portal-page .placements-student-grid{width:100%;flex:1;align-content:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+.applications-page.student-portal-page .student-application-card{min-height:230px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;border-radius:18px}
+.applications-page.student-portal-page .student-application-card__identity h2{font-size:17px}
+.applications-page.student-portal-page .student-application-card__meta{font-size:13px;gap:10px 22px}
+.applications-page.student-portal-page .student-application-card__actions{margin-top:22px}
+.placements-page.student-portal-page .placements-student-grid>a{min-height:260px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;border-radius:18px}
+.placements-page.student-portal-page .placements-student-grid h2{font-size:19px;line-height:1.4}
+.placements-page.student-portal-page .placements-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.placements-page.student-portal-page .placements-toolbar>div:last-child{width:min(100%,360px)}
+.applications-page.student-portal-page>.empty-state,
+.placements-page.student-portal-page>.empty-state{width:100%;min-height:320px}
+@media(max-width:1023px){
+ .workspace-main:has(.applications-page.student-portal-page),
+ .workspace-main:has(.placements-page.student-portal-page){padding:24px 22px 34px}
+}
+@media(max-width:767px){
+ .workspace-main:has(.applications-page.student-portal-page),
+ .workspace-main:has(.placements-page.student-portal-page){padding:20px 16px 28px}
+ .applications-page.student-portal-page,
+ .placements-page.student-portal-page{min-height:calc(100vh - 112px);gap:16px}
+ .applications-page.student-portal-page .page-hero,
+ .placements-page.student-portal-page .page-hero{min-height:0;padding:22px!important}
+ .applications-page.student-portal-page .student-application-list,
+ .placements-page.student-portal-page .placements-student-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .applications-page.student-portal-page .student-application-card,
+ .placements-page.student-portal-page .placements-student-grid>a{min-height:0;padding:20px}
+ .placements-page.student-portal-page .placements-toolbar{align-items:stretch;flex-direction:column}
+ .placements-page.student-portal-page .placements-toolbar>div:last-child{width:100%}
+}
+/* Dark, contained student account footer and sign-out control. */
+.sidebar__footer{padding:14px 12px 16px!important;border-top:1px solid #FFFFFF18!important;background:#0B2039!important}
+.sidebar__user{min-width:0;gap:10px;padding:11px 10px;border:1px solid #FFFFFF16;border-radius:14px;background:#142F4E}
+.sidebar__user-name{color:#F7FAFC!important;font-size:.82rem!important;font-weight:700!important}
+.sidebar__user-email{color:#AFC0CF!important;font-size:.7rem!important}
+.sidebar .avatar--sidebar{background:#1C3C5D!important;color:#DBFF00!important;border:1px solid #45617B}
+.sidebar__signout{min-width:38px!important;min-height:38px!important;border:1px solid #45617B!important;border-radius:11px!important;background:#1C3C5D!important;color:#F7FAFC!important}
+.sidebar__signout:hover{border-color:#DBFF00!important;background:#DBFF00!important;color:#102C4D!important}
+.sidebar__signout:focus-visible{outline:3px solid #DBFF00!important;outline-offset:3px!important}
+@media(min-width:1024px){
+ .workspace-shell--sidebar-collapsed .sidebar__user{padding:8px 4px;background:transparent;border-color:transparent}
+ .workspace-shell--sidebar-collapsed .sidebar__signout{background:#1C3C5D!important}
+}
+@media(max-width:420px){.sidebar__footer{padding:12px 10px!important}.sidebar__user{gap:8px;padding:10px 8px}}
+
+
+/* Keep platform-admin sign-out control visually identical to the shared
+   student/tenant sidebar sign-out button. */
+.admin-sidebar__footer {
+   padding: 14px 12px 16px !important;
+   border-top: 1px solid #FFFFFF18 !important;
+   background: #0B2039 !important;
+}
+.admin-sidebar__user {
+   min-width: 0;
+   gap: 10px;
+   padding: 11px 10px;
+   border: 1px solid #FFFFFF16;
+   border-radius: 14px;
+   background: #142F4E;
+}
+.admin-sidebar__user-copy strong {
+   color: #F7FAFC !important;
+   font-size: .82rem !important;
+   font-weight: 700 !important;
+}
+.admin-sidebar__user-copy span {
+   color: #AFC0CF !important;
+   font-size: .7rem !important;
+}
+.admin-sidebar__user .avatar--sidebar {
+   background: #1C3C5D !important;
+   color: #DBFF00 !important;
+   border: 1px solid #45617B;
+}
+.admin-sidebar__signout {
+   display: grid;
+   min-width: 38px !important;
+   min-height: 38px !important;
+   place-items: center;
+   border: 1px solid #45617B !important;
+   border-radius: 11px !important;
+   background: #1C3C5D !important;
+   color: #F7FAFC !important;
+   transition: border-color .18s ease, background-color .18s ease, color .18s ease;
+}
+.admin-sidebar__signout:hover {
+   border-color: #DBFF00 !important;
+   background: #DBFF00 !important;
+   color: #102C4D !important;
+}
+.admin-sidebar__signout:focus-visible {
+   outline: 3px solid #DBFF00 !important;
+   outline-offset: 3px !important;
+}

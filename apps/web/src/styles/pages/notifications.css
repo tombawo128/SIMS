@@ -182,3 +182,22 @@
 .notifications-mt-1-1 {
     color: var(--muted);
   }
+
+
+/* Shared notification centre uses the same neutral workspace palette. */
+.notifications-page{width:100%;max-width:none;margin:0 auto}
+.notifications-page .notifications-flex-2{border:0;background:#FFFFFF;color:#102C4D;cursor:pointer}
+.notifications-page .notifications-flex-2.notifications-bg-indigo-5040-1{background:#F3F6F8}
+.notifications-page .notifications-flex-2:hover{background:#EEF1F3}
+.notifications-page .notifications-text-sm-1{color:#102C4D}
+.notifications-page .notifications-mt-1-1{color:#536170}
+.notifications-page .notifications-text-xs-1{color:#7D8994}
+.notifications-page .notifications-bg-indigo-500-1{background:#102C4D}
+.notifications-page .notifications-page__placeholder{color:#64778A}
+.notifications-page .card{border:1px solid #DCE2E7;border-radius:18px;background:#FFFFFF;box-shadow:0 8px 24px #102C4D08}
+.notifications-page .tabs{background:#EEF1F3}
+.notifications-page .tabs__item--active{background:#102C4D;color:#FFFFFF}
+.notifications-page .tabs__item--inactive{color:#102C4D}
+.notifications-page .tabs__count--active{background:#DBFF00;color:#102C4D}
+.notifications-page .page-hero{margin-bottom:24px}
+@media(max-width:640px){.notifications-page .page-hero{padding:22px!important}.notifications-page .notifications-flex-3{align-items:flex-start;flex-direction:column}}
