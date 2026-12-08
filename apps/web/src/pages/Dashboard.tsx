@@ -254,7 +254,7 @@ export function Dashboard() {
                 },
               ];
 
-  if (role === 'student') {
+  if (String(role) === 'student') {
     const completedPlacements = (placements.data ?? []).filter((placement) => placement.status === 'completed').length;
     const applicationProgress = applications.data?.length
       ? Math.round((activeApplications.length / applications.data.length) * 100)
@@ -291,7 +291,7 @@ export function Dashboard() {
             {placements.isError ? <Alert tone="danger" title="Placement information could not be loaded"><Button size="sm" variant="secondary" onClick={() => void placements.refetch()}>Retry</Button></Alert> : null}
             {activePlacement ? (
               <section className="student-dashboard__panel student-dashboard__current-placement">
-                <div className="student-dashboard__panel-heading"><div><span className="student-dashboard__eyebrow student-dashboard__eyebrow--dark">YOUR CURRENT JOURNEY</span><h2>Active placement</h2><p>Keep track of your internship and supervision.</p></div><Badge tone="green">In progress</Badge></div>
+                <div className="student-dashboard__panel-heading"><div><span className="student-dashboard__eyebrow student-dashboard__eyebrow--dark">YOUR CURRENT JOURNEY</span><h2>Active placement</h2><p>Keep track of your internship and supervision.</p></div><Badge tone="blue">In progress</Badge></div>
                 <div className="student-dashboard__placement-summary"><div className="student-dashboard__company-mark"><Building2 size={25}/></div><div className="student-dashboard__placement-title"><h3>{activePlacement.posting?.title ?? 'Internship placement'}</h3><p>{activePlacement.company?.name ?? 'Company'}</p></div><Link to={`/placements/${activePlacement.id}`} className="student-dashboard__text-link">View placement <ArrowRight size={15}/></Link></div>
                 <div className="student-dashboard__placement-meta"><div><small>Start date</small><strong>{formatDate(activePlacement.start_date)}</strong></div><div><small>End date</small><strong>{formatDate(activePlacement.end_date)}</strong></div><div><small>Faculty supervisor</small><strong>{activePlacement.faculty_supervisor?.full_name ?? 'Not assigned'}</strong></div></div>
               </section>
@@ -309,7 +309,7 @@ export function Dashboard() {
             <section className="student-dashboard__panel">
               <div className="student-dashboard__panel-heading"><div><span className="student-dashboard__eyebrow student-dashboard__eyebrow--dark">KEEP AN EYE ON IT</span><h2>Recent applications</h2><p>Follow the progress of your internship applications.</p></div><Link to="/applications" className="student-dashboard__text-link">All applications <ArrowRight size={15}/></Link></div>
               {applications.isLoading ? <p className="student-dashboard__state" role="status">Loading your applications…</p> : applications.isError ? <div className="student-dashboard__state"><p>Your applications could not be loaded.</p><Button size="sm" variant="secondary" onClick={() => void applications.refetch()}>Try again</Button></div> : recentApplications.length === 0 ? <EmptyState title="No applications yet" description="When you apply for an opportunity, you can follow its progress here." action={<Link to="/postings"><Button size="sm" variant="secondary">Explore opportunities</Button></Link>} /> : (
-                <div className="student-dashboard__application-list">{recentApplications.slice(0,4).map((application) => <Link to="/applications" key={application.id} className="student-dashboard__application"><span className="student-dashboard__application-mark"><FileCheck2 size={18}/></span><span className="student-dashboard__application-copy"><strong>{application.posting?.title ?? 'Internship application'}</strong><small>{application.company?.name ?? 'Company'} · Applied {formatDate(application.applied_at ?? application.created_at)}</small></span><Badge tone="slate">{APPLICATION_STATUS_LABELS[application.status]}</Badge></Link>)}</div>
+                <div className="student-dashboard__application-list">{recentApplications.slice(0,4).map((application) => <Link to="/applications" key={application.id} className="student-dashboard__application"><span className="student-dashboard__application-mark"><FileCheck2 size={18}/></span><span className="student-dashboard__application-copy"><strong>{application.posting?.title ?? 'Internship application'}</strong><small>{application.company?.name ?? 'Company'} · Applied {formatDate(application.created_at)}</small></span><Badge tone="slate">{APPLICATION_STATUS_LABELS[application.status]}</Badge></Link>)}</div>
               )}
               <div className="student-dashboard__progress"><div><span>Applications in progress</span><strong>{applications.isLoading || applications.isError ? '—' : `${activeApplications.length} of ${applications.data?.length ?? 0}`}</strong></div><div className="student-dashboard__progress-track"><span style={{width:`${applicationProgress}%`}}/></div></div>
             </section>
