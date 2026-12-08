@@ -751,9 +751,9 @@
 .student-portal-page .placements-student-grid>a>p:last-child { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; padding-top:15px; color:#244F76; font-weight:750; }
 .student-portal-page .placement-detail-hero { align-items:flex-start; }
 .student-portal-page .placement-detail-hero__actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:10px; }
-.student-portal-page .placement-detail-page .placement-detail-mb-6-1 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
-.student-portal-page .placement-detail-page :where(.tabs,[role=tablist]) { display:flex; gap:5px; padding:5px; border:1px solid #DCE5ED; border-radius:13px; background:#FFFFFF; overflow-x:auto; }
-.student-portal-page .placement-detail-page :where(.tabs button,[role=tab]) { flex:none; border-radius:9px; }
+.student-portal-page.placement-detail-page .placement-detail-mb-6-1 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.student-portal-page.placement-detail-page :where(.tabs,[role=tablist]) { display:flex; gap:5px; padding:5px; border:1px solid #DCE5ED; border-radius:13px; background:#FFFFFF; overflow-x:auto; }
+.student-portal-page.placement-detail-page :where(.tabs button,[role=tab]) { flex:none; border-radius:9px; }
 .student-portal-page .profile-hero__identity { display:flex; align-items:center; gap:16px; min-width:0; }
 .student-portal-page .profile-hero__identity .avatar { width:58px; height:58px; flex:none; border:2px solid rgba(255,255,255,.55); }
 .student-portal-page .profile-hero__meta { display:grid; justify-items:end; gap:8px; color:#DCE7F0; }
@@ -763,32 +763,32 @@
 .student-portal-page .profile-space-y-6-1,.student-portal-page .profile-space-y-4-2 { display:grid; align-content:start; gap:18px; }
 .student-portal-page .profile-space-y-4-1 { display:grid; gap:17px; }
 .student-portal-page .profile-rounded-xl-1 { border-color:#DCE5ED; background:#F7FAFC; }
-.student-portal-page .settings-page .settings-layout { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr); gap:20px; }
-.student-portal-page .settings-page .settings-main { gap:18px; }
-.student-portal-page .settings-page .settings-card,
-.student-portal-page .settings-page .settings-aside-card { padding:23px; border:1px solid #DCE5ED; border-radius:18px; background:#FFFFFF; box-shadow:0 7px 24px rgba(16,44,77,.045); }
-.student-portal-page .settings-page .settings-card-head { border-color:#E5ECF2; }
-.student-portal-page .settings-page .settings-icon,
-.student-portal-page .settings-page .settings-row-icon.blue,
-.student-portal-page .settings-page .settings-row-icon.violet { background:#E8EFF5; color:#244F76; }
-.student-portal-page .settings-page .settings-master-symbol { background:#DBFF00; color:#102C4D; }
-.student-portal-page .settings-page .settings-switch input:checked+span { background:#244F76; }
-.student-portal-page .settings-page .settings-switch input:focus-visible+span { outline-color:#DBFF00; }
-.student-portal-page .settings-page .settings-avatar { background:#102C4D; color:#DBFF00; }
-.student-portal-page .settings-page .settings-role { background:#E8EFF5; color:#102C4D; }
-.student-portal-page .notifications-page .notifications-overflow-hidden-1 { border:1px solid #DCE5ED; border-radius:18px; background:#FFFFFF; }
-.student-portal-page .notifications-page .notifications-flex-2 { padding:18px 20px; border-color:#E5ECF2; background:#FFFFFF; }
-.student-portal-page .notifications-page .notifications-flex-2:hover { background:#F7FAFC; }
-.student-portal-page .notifications-page .notifications-bg-indigo-5040-1 { background:#F4F8FC; }
-.student-portal-page .notifications-page .notifications-bg-indigo-500-1 { background:#244F76; }
-.student-portal-page .notifications-page .notifications-text-sm-1 { color:#102C4D; font-weight:800; }
-.student-portal-page .notifications-page .notifications-mt-1-1 { color:#526B83; line-height:1.55; }
-.student-portal-page .notifications-page .notifications-text-xs-1 { color:#71869A; }
+.student-portal-page.settings-page .settings-layout { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr); gap:20px; }
+.student-portal-page.settings-page .settings-main { gap:18px; }
+.student-portal-page.settings-page .settings-card,
+.student-portal-page.settings-page .settings-aside-card { padding:23px; border:1px solid #DCE5ED; border-radius:18px; background:#FFFFFF; box-shadow:0 7px 24px rgba(16,44,77,.045); }
+.student-portal-page.settings-page .settings-card-head { border-color:#E5ECF2; }
+.student-portal-page.settings-page .settings-icon,
+.student-portal-page.settings-page .settings-row-icon.blue,
+.student-portal-page.settings-page .settings-row-icon.violet { background:#E8EFF5; color:#244F76; }
+.student-portal-page.settings-page .settings-master-symbol { background:#DBFF00; color:#102C4D; }
+.student-portal-page.settings-page .settings-switch input:checked+span { background:#244F76; }
+.student-portal-page.settings-page .settings-switch input:focus-visible+span { outline-color:#DBFF00; }
+.student-portal-page.settings-page .settings-avatar { background:#102C4D; color:#DBFF00; }
+.student-portal-page.settings-page .settings-role { background:#E8EFF5; color:#102C4D; }
+.student-portal-page.notifications-page .notifications-overflow-hidden-1 { border:1px solid #DCE5ED; border-radius:18px; background:#FFFFFF; }
+.student-portal-page.notifications-page .notifications-flex-2 { padding:18px 20px; border-color:#E5ECF2; background:#FFFFFF; }
+.student-portal-page.notifications-page .notifications-flex-2:hover { background:#F7FAFC; }
+.student-portal-page.notifications-page .notifications-bg-indigo-5040-1 { background:#F4F8FC; }
+.student-portal-page.notifications-page .notifications-bg-indigo-500-1 { background:#244F76; }
+.student-portal-page.notifications-page .notifications-text-sm-1 { color:#102C4D; font-weight:800; }
+.student-portal-page.notifications-page .notifications-mt-1-1 { color:#526B83; line-height:1.55; }
+.student-portal-page.notifications-page .notifications-text-xs-1 { color:#71869A; }
 @media(max-width:1100px) {
   .student-dashboard-page .dashboard-grid-1 { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .student-dashboard-page .dashboard-main-grid,.student-portal-page .profile-grid-1,.student-portal-page .settings-page .settings-layout { grid-template-columns:minmax(0,1fr); }
-  .student-portal-page .profile-space-y-4-2,.student-portal-page .settings-page .settings-aside { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .student-portal-page .profile-space-y-4-2>*,.student-portal-page .settings-page .settings-aside>* { min-width:0; }
+  .student-dashboard-page .dashboard-main-grid,.student-portal-page .profile-grid-1,.student-portal-page.settings-page .settings-layout { grid-template-columns:minmax(0,1fr); }
+  .student-portal-page .profile-space-y-4-2,.student-portal-page.settings-page .settings-aside { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .student-portal-page .profile-space-y-4-2>*,.student-portal-page.settings-page .settings-aside>* { min-width:0; }
 }
 @media(max-width:760px) {
   .student-portal-page .page-hero,.student-portal-page .dashboard-overview,.student-portal-page .profile-hero,.student-portal-page .settings-hero { align-items:flex-start; flex-direction:column; gap:17px; padding:22px!important; }
@@ -800,10 +800,10 @@
   .student-portal-page .opportunities-filters .postings-grid-1,.student-portal-page .profile-grid-2 { grid-template-columns:minmax(0,1fr); }
   .student-portal-page .placements-toolbar { align-items:stretch; flex-direction:column; }
   .student-portal-page .placements-toolbar>div:last-child { width:100%; }
-  .student-portal-page .placement-detail-page .placement-detail-mb-6-1 { grid-template-columns:minmax(0,1fr); }
+  .student-portal-page.placement-detail-page .placement-detail-mb-6-1 { grid-template-columns:minmax(0,1fr); }
   .student-portal-page .placement-detail-hero__actions { width:100%; justify-content:flex-start; }
   .student-portal-page .placement-detail-hero__actions>* { flex:1 1 100%; }
-  .student-portal-page .profile-space-y-4-2,.student-portal-page .settings-page .settings-aside { grid-template-columns:minmax(0,1fr); }
+  .student-portal-page .profile-space-y-4-2,.student-portal-page.settings-page .settings-aside { grid-template-columns:minmax(0,1fr); }
 }
 @media(max-width:480px) {
   .student-dashboard-page .dashboard-grid-1 { grid-template-columns:minmax(0,1fr); }
@@ -812,7 +812,7 @@
   .student-portal-page .student-application-card__top { flex-direction:column; }
   .student-portal-page .student-application-card__actions { display:grid; grid-template-columns:minmax(0,1fr); }
   .student-portal-page .student-application-card__actions .btn { width:100%; }
-  .student-portal-page .settings-page .settings-card,.student-portal-page .settings-page .settings-aside-card { padding:18px; }
+  .student-portal-page.settings-page .settings-card,.student-portal-page.settings-page .settings-aside-card { padding:18px; }
 }
 @media(prefers-reduced-motion:reduce) {
   .student-portal-page * { scroll-behavior:auto; transition-duration:.01ms!important; animation-duration:.01ms!important; }
