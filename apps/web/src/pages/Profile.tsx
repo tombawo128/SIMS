@@ -155,7 +155,7 @@ export function ProfilePage() {
   };
 
   return (
-    <section className="profile-page">
+    <section className={isStudent ? "profile-page student-portal-page" : "profile-page"}>
       <section className="page-hero profile-hero">
         <div className="profile-hero__identity"><Avatar name={profile.full_name} /><div><span className="page-hero__eyebrow">ACCOUNT CENTRE</span><h1>{profile.full_name}</h1><p>{profile.email} · {tenant}</p></div></div>
         <div className="profile-hero__meta"><Badge tone="blue">{ROLE_LABELS[profile.role]}</Badge><span>Personal account</span></div>
