@@ -11,7 +11,7 @@
 3. **Shared shell is not actually shared for all roles (Medium).** `Layout.tsx` branches to a separate `AdminSidebar` markup tree for platform admins and a different `SidebarContent` tree for other roles. This creates two places to maintain navigation, account footer, responsive behavior and sign-out.
 4. **CSS ownership/precedence is difficult to maintain (High).** The entry imports base, components, layout, admin, page styles, shared package settings, mobile overrides, and a 37KB midnight override file. Legacy admin polish and older page-specific rules remain alongside the new theme. This increases regression risk when fixing one portal.
 5. **Notification page retains generated legacy utility naming (Low).** `Notifications.tsx` uses generated classes named `notifications-bg-indigo-*`; its page stylesheet remaps these classes to the neutral/navy SIMS palette. This is not currently a confirmed colour defect, but semantic class names would reduce confusion during theme migration.
-6. **Route access needs a role-by-role review (High, verify before changing).** `/postings`, `/postings/:id`, `/profile`, `/settings`, and `/notifications` are under authentication but not a role allow-list. Workflow routes have explicit allow-lists. Confirm intended visibility, especially student access to company-only listing/management data, before tightening route guards.
+6. **Analytics navigation is broken for two roles (High, confirmed).** `NAV_BY_ROLE` exposes `/analytics` to coordinators and company admins, and `Layout.tsx` labels the route, but `App.tsx` does not declare it. `WorkspaceAnalytics.tsx` exists but is not mounted. Selecting Analytics therefore falls through to the protected not-found page. **Route access also needs a role-by-role review (Medium, verify before changing):** `/postings`, `/postings/:id`, `/profile`, `/settings`, and `/notifications` are authenticated but not explicitly role-allow-listed. Confirm intended visibility before tightening route guards.
 7. **Admin governance page is not directly routed (Medium, verify intent).** `AdminGovernance.tsx` exports compliance/data management, support/moderation and security/authentication sections, but `App.tsx` does not lazy-load or route to those exports. Confirm whether these are intentionally embedded elsewhere or orphaned.
 8. **Visual QA remains outstanding.** Breakpoints, contrast, overflow, focus, table usability, mobile drawer behavior, empty/loading/error states and real account-to-account layout consistency have not been visually exercised in production.
 
@@ -70,12 +70,13 @@ Severity labels: **Confirmed** means directly visible in source. **Verify** mean
 | Administration `/admin/management` | `AdminConsole.tsx` export `AdminConsole`, admin workspace styles | Verify account/admin management actions and permission boundaries. Route alias is named `AdminManagement` but renders the `AdminConsole` export. |
 | Platform analytics `/admin/analytics` | `AdminConsole.tsx` export `Analytics`, admin workspace styles | Verify metrics are live and labelled, loading/empty states, chart readability and responsive grid. |
 | Governance modules | `AdminGovernance.tsx`, admin styles | **Verify:** compliance/data management, support/moderation and security/authentication exports are not directly routed in `App.tsx`. Confirm whether intentionally unused. |
+| Workspace analytics `/analytics` | `WorkspaceAnalytics.tsx` | **Confirmed High:** coordinator and company-admin navigation links point to `/analytics`, but `App.tsx` has no route for it. The page component exists but is currently unreachable through the router. |
 
 ### Integration page
 
 | Page / route | Component and stylesheet | Audit record |
 |---|---|---|
-| Integration Centre | `IntegrationCentre.tsx`, `pages/integration-centre.css` | No direct route is declared in `App.tsx`; verify whether this is embedded in the admin console or currently unreachable. Verify feature visibility and avoid presenting unimplemented integration controls as active. |
+| Integration Centre | `IntegrationCentre.tsx`, `pages/integration-centre.css` | No direct route or role navigation entry is declared in `App.tsx` / `NAV_BY_ROLE`; verify whether this is intentionally unlinked or should be part of a portal. Verify feature visibility and avoid presenting unimplemented integration controls as active. |
 
 ## Shared foundation remediation plan
 
