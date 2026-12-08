@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Briefcase,
   Building2,
+  Bell as BellIcon,
   CalendarDays,
   ClipboardList,
   FileCheck2,
