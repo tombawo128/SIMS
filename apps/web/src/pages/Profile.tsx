@@ -7,7 +7,7 @@ import { supabase } from '@/lib/supabase';
 import { openDocument, uploadCv } from '@/lib/storage';
 import { errorMessage } from '@/lib/utils';
 import {
-  Alert, Avatar, Badge, Button, Card, CardHeader, Field, Input, Select, Spinner, Textarea, useToast,
+  Alert, Avatar, Badge, Button, Card, CardHeader, Field, Input, Select, Textarea, useToast,
 } from '@/components/ui';
 
 type PersonalDetails = {
