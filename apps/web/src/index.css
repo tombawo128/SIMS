@@ -35,4 +35,5 @@
 @import './styles/pages/integration-centre.css';
 @import './styles/mobile-responsive-overrides.css';
 @import './styles/sims-midnight-theme.css';
+@import './styles/responsive-foundation.css';
 /* Shared workspace theme: Navy #102C4D, Cloud #F7FAFC, Lime #DBFF00. */
