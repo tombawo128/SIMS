@@ -993,8 +993,8 @@
   font-weight:750;
 }
 .student-portal-page :where(.btn-primary,.btn:not(.btn-secondary):not(.btn-ghost):not(.btn-outline):not(.btn-danger)):hover {
-  border-color:#e6a91d;
-  background:#e6a91d;
+  border-color:#DBFF00;
+  background:#DBFF00;
   color:var(--sims-teal-deep);
 }
 .student-portal-page :where(.btn-secondary,.btn-outline) {
@@ -1035,7 +1035,7 @@
   background:var(--sims-sun);
   color:var(--sims-teal-deep)!important;
 }
-.student-portal-page .student-dashboard__primary-action:hover { background:#e6a91d; }
+.student-portal-page .student-dashboard__primary-action:hover { background:#DBFF00; }
 .student-portal-page .student-dashboard__secondary-action { border-color:rgba(255,255,255,.35); color:#fff!important; }
 .student-portal-page .student-dashboard__stats {
   display:grid;
