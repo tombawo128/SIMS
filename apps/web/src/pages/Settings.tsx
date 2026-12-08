@@ -42,6 +42,10 @@ export function SettingsPage() {
 
   const updateDisplayPreferences = (next: typeof displayPreferences) => {
     setDisplayPreferences(next);
+    if (!profile) {
+      setDisplayPreferencesSaved(false);
+      return;
+    }
     setDisplayPreferencesSaved(false);
     try {
       window.localStorage.setItem(`sims-display-preferences:${profile.id}`, JSON.stringify(next));
