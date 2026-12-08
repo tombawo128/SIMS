@@ -1,15 +1,15 @@
 /* Application shell: sidebar, top bar, notifications and page frame. */
-.sidebar { display: flex; height: 100%; flex-direction: column; font-family: var(--font-body); }
+.sidebar { display: flex; height: 100%; flex-direction: column; font-family: var(--sims-font-body); }
 .sidebar__brand { display: flex; align-items: center; gap: 12px; padding: 24px 20px; }
 .sidebar__logo { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 12px 12px 12px 3px; background: var(--sims-lime); color: var(--sims-navy); }
 .icon-lg { width: 20px; height: 20px; }
-.sidebar__app-name { color: var(--sims-surface); font-family: var(--font-display); font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
-.sidebar__app-tagline { color: var(--on-dark-faint); font-size: .78rem; }
+.sidebar__app-name { color: var(--sims-surface); font-family: var(--sims-font-display); font-size: 1.15rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
+.sidebar__app-tagline { color: var(--sims-on-dark-faint); font-size: .78rem; }
 .sidebar__tenant { margin: 0 16px 20px; padding: 12px 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; background: rgba(255,255,255,.07); }
 .sidebar__tenant-name, .sidebar__user-name { overflow: hidden; color: var(--sims-surface); font-size: .88rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-.sidebar__tenant-role, .sidebar__user-email { overflow: hidden; margin-top: 3px; color: var(--on-dark-faint); font-size: .76rem; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar__tenant-role, .sidebar__user-email { overflow: hidden; margin-top: 3px; color: var(--sims-on-dark-faint); font-size: .76rem; text-overflow: ellipsis; white-space: nowrap; }
 .sidebar__nav { display: flex; flex: 1; flex-direction: column; gap: 5px; overflow-y: auto; padding: 0 12px; }
-.nav-link { display: flex; min-height: 44px; align-items: center; gap: 12px; padding: 10px 16px; border-radius: var(--radius-pill); color: var(--on-dark); font-size: .92rem; font-weight: 600; text-decoration: none; transition: color var(--motion-fast), background-color var(--motion-fast); }
+.nav-link { display: flex; min-height: 44px; align-items: center; gap: 12px; padding: 10px 16px; border-radius: var(--radius-pill); color: var(--sims-on-dark); font-size: .92rem; font-weight: 600; text-decoration: none; transition: color var(--motion-fast), background-color var(--motion-fast); }
 .nav-link--active { background: var(--sims-lime); color: var(--sims-navy); }
 .nav-link--inactive:hover { background: rgba(255,255,255,.1); color: var(--sims-surface); }
 .nav-link__icon { width: 18px; height: 18px; flex: 0 0 auto; }
@@ -17,7 +17,7 @@
 .sidebar__user { display: flex; align-items: center; gap: 12px; }
 .avatar--sidebar { background: var(--sims-lime); color: var(--sims-navy); }
 .layout-fill { min-width: 0; flex: 1; }
-.sidebar__signout { display: grid; min-width: 44px; min-height: 44px; place-items: center; border-radius: 50%; color: var(--on-dark-faint); transition: color var(--motion-fast), background-color var(--motion-fast); }
+.sidebar__signout { display: grid; min-width: 44px; min-height: 44px; place-items: center; border-radius: 50%; color: var(--sims-on-dark-faint); transition: color var(--motion-fast), background-color var(--motion-fast); }
 .sidebar__signout:hover { background: rgba(255,255,255,.1); color: var(--sims-surface); }
 .sidebar a:focus-visible, .sidebar button:focus-visible, .mobile-nav button:focus-visible { outline: 3px solid var(--sims-lime); outline-offset: 3px; }
 
@@ -28,7 +28,7 @@
 .bell__badge { position: absolute; top: -4px; right: -4px; display: grid; min-width: 20px; height: 20px; place-items: center; padding: 0 5px; border: 2px solid var(--sims-cloud); border-radius: var(--radius-pill); background: var(--sims-lime); color: var(--sims-navy); font-size: .68rem; font-weight: 700; }
 .bell__overlay { position: fixed; inset: 0; z-index: 30; }
 .bell__dropdown { position: absolute; top: 100%; right: 0; z-index: 40; width: min(24rem, calc(100vw - 32px)); margin-top: 10px; overflow: hidden; }
-.bell__dropdown-header, .bell__footer { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 2px dashed var(--sims-line); color: var(--sims-navy); font-family: var(--font-display); font-weight: 700; }
+.bell__dropdown-header, .bell__footer { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 2px dashed var(--sims-line); color: var(--sims-navy); font-family: var(--sims-font-display); font-weight: 700; }
 .bell__list { max-height: 24rem; overflow-y: auto; }
 .bell__item { display: block; width: 100%; padding: 14px 18px; border-bottom: 1px dashed var(--sims-line); text-align: left; transition: background-color var(--motion-fast); }
 .bell__item:last-child { border-bottom: 0; }
@@ -46,14 +46,14 @@
 .link-action { color: var(--sims-navy); font-size: .84rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--sims-lime); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .link-action:hover { color: var(--sims-navy); }
 
-.app-shell { min-height: 100vh; background: var(--sims-cloud); color: var(--sims-navy); font-family: var(--font-body); line-height: 1.6; }
+.app-shell { min-height: 100vh; background: var(--sims-cloud); color: var(--sims-navy); font-family: var(--sims-font-body); line-height: 1.6; }
 .app-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 40; display: none; width: 16rem; background: var(--sims-navy); }
 @media (min-width: 1024px) { .app-sidebar { display: block; border-radius: 0 36px 36px 0; } }
 .mobile-nav { position: fixed; inset: 0; z-index: 50; }
 @media (min-width: 1024px) { .mobile-nav { display: none; } }
 .mobile-nav__backdrop { position: absolute; inset: 0; background: rgba(10,61,58,.6); backdrop-filter: blur(4px); }
 .mobile-nav__panel { position: relative; width: min(18rem, 82vw); height: 100%; background: var(--sims-navy); border-radius: 0 28px 28px 0; box-shadow: var(--shadow-floating); }
-.mobile-nav__close { position: absolute; top: 16px; right: 12px; display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; color: var(--on-dark-faint); }
+.mobile-nav__close { position: absolute; top: 16px; right: 12px; display: grid; width: 44px; height: 44px; place-items: center; border-radius: 50%; color: var(--sims-on-dark-faint); }
 .mobile-nav__close:hover { background: rgba(255,255,255,.1); color: var(--sims-surface); }
 @media (min-width: 1024px) { .app-content { padding-left: 16rem; } }
 .app-header { position: sticky; top: 0; z-index: 30; border-bottom: 1px solid var(--sims-line); background: rgba(242,247,245,.96); }
@@ -64,25 +64,25 @@
 .app-header__menu:focus-visible { outline: 3px solid var(--sims-lime); outline-offset: 3px; }
 @media (min-width: 1024px) { .app-header__menu { display: none; } }
 .app-header__tenant { color: var(--sims-muted); font-size: .8rem; font-weight: 500; }
-.app-header__title { overflow: hidden; color: var(--sims-navy); font-family: var(--font-display); font-size: 1.2rem; font-weight: 800; letter-spacing: -.02em; text-overflow: ellipsis; white-space: nowrap; }
+.app-header__title { overflow: hidden; color: var(--sims-navy); font-family: var(--sims-font-display); font-size: 1.2rem; font-weight: 800; letter-spacing: -.02em; text-overflow: ellipsis; white-space: nowrap; }
 .app-header__profile { display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid var(--sims-line); border-radius: var(--radius-pill); background: var(--sims-surface); transition: border-color var(--motion-fast); }
 .app-header__profile:hover { border-color: var(--sims-navy); }
 .avatar--sm { width: 32px; height: 32px; background: var(--sims-navy); color: var(--sims-lime); font-size: .72rem; }
 .app-header__profile-name { max-width: 10rem; overflow: hidden; color: var(--sims-navy); font-size: .85rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
 .app-main { width: 100%; max-width: var(--content-width); margin-inline: auto; padding: 24px var(--page-gutter) 40px; }
 .app-main__inner, .workspace-main__inner { width: 100%; max-width: var(--content-width); margin-inline: auto; }
-.workspace-shell { min-height: 100vh; background: var(--sims-cloud); color: var(--sims-navy); font-family: var(--font-body); }
+.workspace-shell { min-height: 100vh; background: var(--sims-cloud); color: var(--sims-navy); font-family: var(--sims-font-body); }
 .workspace-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 40; width: 16rem; background: var(--sims-navy); }
 .workspace-content { min-width: 0; padding-left: 16rem; background: var(--sims-cloud); }
 .workspace-topbar { position: sticky; top: 0; z-index: 30; display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 32px; border-bottom: 1px solid var(--sims-line); background: var(--sims-surface); }
 .workspace-main { width: 100%; max-width: var(--content-width); margin-inline: auto; padding: 32px; }
 .workspace-breadcrumb { display: flex; min-width: 0; align-items: center; gap: 10px; color: var(--sims-muted); font-size: .82rem; }
-.workspace-breadcrumb strong { color: var(--sims-navy); font-family: var(--font-display); font-size: 1.1rem; font-weight: 800; }
+.workspace-breadcrumb strong { color: var(--sims-navy); font-family: var(--sims-font-display); font-size: 1.1rem; font-weight: 800; }
 .workspace-account { display: flex; align-items: center; gap: 10px; padding: 5px 12px 5px 5px; border-radius: var(--radius-pill); background: var(--sims-cloud); color: var(--sims-navy); }
 .workspace-account strong { font-size: .85rem; }
 .workspace-account small { color: var(--sims-muted); font-size: .75rem; }
 .workspace-shell .page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
-.workspace-shell .page-header__title { color: var(--sims-navy); font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+.workspace-shell .page-header__title { color: var(--sims-navy); font-family: var(--sims-font-display); font-size: clamp(1.7rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
 .workspace-shell .page-header__description { margin-top: 8px; color: var(--sims-muted); font-size: .95rem; }
 .workspace-shell .card { box-shadow: none; border-radius: var(--radius-file); }
 .workspace-shell .btn { border-radius: var(--radius-pill); }
@@ -163,8 +163,8 @@
   margin: 24px 20px 20px;
   padding: 8px 18px;
   border-radius: 12px 12px 12px 3px;
-  background: var(--sims-sun);
-  color: var(--sims-teal-deep);
+  background: var(--sims-lime);
+  color: var(--sims-navy);
   font-family: var(--sims-font-display);
   font-size: 1.1rem;
   font-weight: 800;
@@ -197,11 +197,11 @@
 .workspace-topbar { background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .workspace-breadcrumb strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .workspace-account { transition: background-color var(--motion-fast); }
-.workspace-account:hover { background: var(--sims-teal-soft); }
+.workspace-account:hover { background: var(--sims-neutral-soft); }
 .workspace-account, .workspace-account:hover { text-decoration: none; }
 
 /* Route loading fallback from App.tsx */
-.app-route-loading { background: var(--sims-bg); }
+.app-route-loading { background: var(--sims-cloud); }
 
 /* ---------- Added: print view for audit and analytics pages ---------- */
 @media print {
@@ -211,8 +211,8 @@
   .workspace-main, .app-main { max-width: none; padding: 0; }
   .workspace-shell, body { background: #fff; }
   .card, .admin-workspace-hero { break-inside: avoid; box-shadow: none; }
-  .admin-workspace-hero { border: 2px solid var(--sims-teal-deep); background: #fff; color: var(--sims-ink); }
-  .admin-workspace-hero h1, .admin-workspace-hero p, .admin-workspace-hero .page-hero__eyebrow { color: var(--sims-ink); }
+  .admin-workspace-hero { border: 2px solid var(--sims-navy); background: #fff; color: var(--sims-navy); }
+  .admin-workspace-hero h1, .admin-workspace-hero p, .admin-workspace-hero .page-hero__eyebrow { color: var(--sims-navy); }
   .th { position: static; }
 }
 
