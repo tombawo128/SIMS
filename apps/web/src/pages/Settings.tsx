@@ -122,10 +122,10 @@ export function SettingsPage() {
         .settings-page{max-width:1160px;margin:0 auto;padding-bottom:36px;color:var(--text,#172033)}
         .settings-hero{position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:30px 32px;margin-bottom:24px;border:1px solid var(--border,#e2e8f0);border-radius:22px;background:linear-gradient(115deg,#f7faff,#f2f6ff 58%,#f8f5ff)}
         .settings-hero:after{content:"";position:absolute;width:250px;height:250px;border-radius:50%;right:7%;top:-175px;background:rgba(99,130,230,.12);pointer-events:none}
-        .settings-eyebrow{display:flex;align-items:center;gap:8px;color:#53698f;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-        .settings-hero h1{margin:10px 0 7px;font-size:clamp(25px,3vw,34px);letter-spacing:-.04em;line-height:1.12;color:#17243c}
-        .settings-hero p{max-width:560px;margin:0;color:#64748b;font-size:14px;line-height:1.65}
-        .settings-hero-mark{position:relative;z-index:1;display:grid;place-items:center;width:66px;height:66px;flex:0 0 66px;border:1px solid #dce5f7;border-radius:19px;background:#ffffffc9;color:#526fa8}
+        .settings-eyebrow{display:flex;align-items:center;gap:8px;color:#E3E8EC;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+        .settings-hero h1{margin:10px 0 7px;font-size:clamp(25px,3vw,34px);letter-spacing:-.04em;line-height:1.12;color:#FFFFFF}
+        .settings-hero p{max-width:560px;margin:0;color:#687684;font-size:14px;line-height:1.65}
+        .settings-hero-mark{position:relative;z-index:1;display:grid;place-items:center;width:66px;height:66px;flex:0 0 66px;border:1px solid #DCE2E7;border-radius:19px;background:#ffffffc9;color:#102C4D}
         .settings-layout{display:grid;grid-template-columns:minmax(0,1fr) 286px;gap:22px;align-items:start}
         .settings-main{display:grid;gap:20px;min-width:0}
         .settings-card,.settings-aside-card{border:1px solid var(--border,#e2e8f0);border-radius:18px;background:var(--surface,#fff);box-shadow:0 3px 14px rgba(15,23,42,.035)}
@@ -133,107 +133,107 @@ export function SettingsPage() {
         .settings-card-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:21px}
         .settings-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#eef3ff;color:#526da7}
         .settings-card-head h2{margin:1px 0 5px;font-size:16px;font-weight:750;color:var(--text,#172033)}
-        .settings-card-head p{margin:0;color:var(--muted,#64748b);font-size:13px;line-height:1.55}
+        .settings-card-head p{margin:0;color:var(--muted,#687684);font-size:13px;line-height:1.55}
         .settings-master{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 18px;border:1px solid #dbe5f6;border-radius:14px;background:#f7f9fe;margin-bottom:13px}
         .settings-master-copy,.settings-row-copy,.settings-session-copy{display:flex;align-items:center;gap:12px;min-width:0}
-        .settings-master-symbol{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#e7efff;color:#4d6da9;flex:0 0 38px}
+        .settings-master-symbol{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#EEF1F3;color:#102C4D;flex:0 0 38px}
         .settings-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 4px;border-bottom:1px solid var(--border,#edf0f5)}
         .settings-row:last-child{border-bottom:0;padding-bottom:2px}
         .settings-row-copy strong,.settings-master-copy strong{display:block;font-size:13px;font-weight:700;color:var(--text,#172033)}
-        .settings-row-copy small,.settings-master-copy small{display:block;margin-top:4px;color:var(--muted,#64748b);font-size:12px;line-height:1.5}
+        .settings-row-copy small,.settings-master-copy small{display:block;margin-top:4px;color:var(--muted,#687684);font-size:12px;line-height:1.5}
         .settings-row-icon{display:grid;place-items:center;width:35px;height:35px;flex:0 0 35px;border-radius:10px}
-        .settings-row-icon.blue{background:#edf5ff;color:#3976c8}.settings-row-icon.violet{background:#f2edff;color:#7856c7}.settings-row-icon.amber{background:#fff5e5;color:#b77b21}
+        .settings-row-icon.blue{background:#EEF1F3;color:#102C4D}.settings-row-icon.violet{background:#EEF1F3;color:#102C4D}.settings-row-icon.amber{background:#F4F9D7;color:#102C4D}
         .settings-switch{position:relative;width:42px;height:24px;flex:0 0 42px}
         .settings-switch input{position:absolute;opacity:0;width:1px;height:1px}
         .settings-switch span{position:absolute;inset:0;border-radius:20px;background:#cbd5e1;transition:background .18s;cursor:pointer}
         .settings-switch span:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .18s}
-        .settings-switch input:checked+span{background:#5478ba}.settings-switch input:checked+span:before{transform:translateX(18px)}
-        .settings-switch input:focus-visible+span{outline:3px solid #5478ba40;outline-offset:2px}.settings-switch input:disabled+span{opacity:.45;cursor:not-allowed}
+        .settings-switch input:checked+span{background:#102C4D}.settings-switch input:checked+span:before{transform:translateX(18px)}
+        .settings-switch input:focus-visible+span{outline:3px solid #102C4D40;outline-offset:2px}.settings-switch input:disabled+span{opacity:.45;cursor:not-allowed}
         .settings-security-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
         .settings-form-actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px}
-        .settings-form-actions small{color:var(--muted,#64748b);font-size:12px}
+        .settings-form-actions small{color:var(--muted,#687684);font-size:12px}
         .settings-session{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:22px;padding:17px 0 0;border-top:1px solid var(--border,#edf0f5)}
-        .settings-session-copy strong{display:block;font-size:13px}.settings-session-copy small{display:block;margin-top:4px;color:var(--muted,#64748b);font-size:12px}
+        .settings-session-copy strong{display:block;font-size:13px}.settings-session-copy small{display:block;margin-top:4px;color:var(--muted,#687684);font-size:12px}
         .settings-aside{display:grid;gap:16px;position:sticky;top:18px}
         .settings-profile{padding:21px}.settings-avatar{display:grid;place-items:center;width:54px;height:54px;border-radius:17px;background:linear-gradient(135deg,#dce8ff,#ece5ff);color:#4f6598;font-weight:800;font-size:18px;margin-bottom:14px}
-        .settings-profile h3{margin:0 0 4px;font-size:15px;font-weight:750}.settings-profile>p{margin:0;color:var(--muted,#64748b);font-size:12px;overflow-wrap:anywhere}
-        .settings-role{display:inline-flex;margin-top:13px;padding:6px 9px;border-radius:8px;background:#eff4ff;color:#4e689e;font-size:11px;font-weight:700}
+        .settings-profile h3{margin:0 0 4px;font-size:15px;font-weight:750}.settings-profile>p{margin:0;color:var(--muted,#687684);font-size:12px;overflow-wrap:anywhere}
+        .settings-role{display:inline-flex;margin-top:13px;padding:6px 9px;border-radius:8px;background:#EEF1F3;color:#102C4D;font-size:11px;font-weight:700}
         .settings-meta{display:grid;gap:13px;margin-top:19px;padding-top:17px;border-top:1px solid var(--border,#edf0f5)}
-        .settings-meta-item{display:flex;gap:10px;align-items:flex-start;color:#64748b}.settings-meta-item svg{margin-top:1px;flex:0 0 auto;color:#8292ae}
+        .settings-meta-item{display:flex;gap:10px;align-items:flex-start;color:#687684}.settings-meta-item svg{margin-top:1px;flex:0 0 auto;color:#687684}
         .settings-meta-item small{display:block;font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:.07em;font-weight:700}
         .settings-meta-item strong{display:block;margin-top:3px;font-size:12px;font-weight:650;color:var(--text,#334155);overflow-wrap:anywhere}
         .settings-aside-card{padding:18px}.settings-help-title{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:750;margin-bottom:8px}
-        .settings-aside-card p{margin:0;color:var(--muted,#64748b);font-size:12px;line-height:1.6}
-        .settings-profile-link{display:inline-flex;align-items:center;gap:5px;margin-top:13px;color:#4d6fae;font-size:12px;font-weight:700;text-decoration:none}.settings-profile-link:hover{text-decoration:underline}
+        .settings-aside-card p{margin:0;color:var(--muted,#687684);font-size:12px;line-height:1.6}
+        .settings-profile-link{display:inline-flex;align-items:center;gap:5px;margin-top:13px;color:#102C4D;font-size:12px;font-weight:700;text-decoration:none}.settings-profile-link:hover{text-decoration:underline}
         @media(max-width:900px){.settings-layout{grid-template-columns:1fr}.settings-aside{position:static;grid-template-columns:1fr 1fr}.settings-profile{grid-row:span 2}}
         @media(max-width:620px){.settings-hero{padding:23px 20px;border-radius:17px}.settings-hero-mark{width:48px;height:48px;flex-basis:48px}.settings-card{padding:18px}.settings-aside{grid-template-columns:1fr}.settings-profile{grid-row:auto}.settings-security-grid{grid-template-columns:1fr}.settings-session{align-items:flex-start;flex-direction:column}.settings-form-actions{align-items:flex-start;flex-direction:column}}
         @media(prefers-reduced-motion:reduce){.settings-switch span,.settings-switch span:before{transition:none}}
         /* Unified settings workspace for every SIMS account role. */
         .account-settings-page{width:100%;max-width:none!important;margin:0!important;padding:0 0 48px!important;display:grid;gap:26px}
-        .account-settings-page .settings-hero{min-height:205px;align-items:center;padding:38px 44px;margin:0;border:1px solid #0a3d3a;border-radius:6px 30px 30px 30px;background:#0a3d3a;color:#fff;box-shadow:none}
+        .account-settings-page .settings-hero{min-height:205px;align-items:center;padding:38px 44px;margin:0;border:1px solid #102C4D;border-radius:6px 30px 30px 30px;background:#102C4D;color:#fff;box-shadow:none}
         .account-settings-page .settings-hero:after{width:340px;height:340px;right:8%;top:-220px;background:rgba(245,184,46,.12)}
-        .account-settings-page .settings-eyebrow{color:#f5b82e}
+        .account-settings-page .settings-eyebrow{color:#DBFF00}
         .account-settings-page .settings-hero h1{font-size:clamp(30px,3.4vw,42px);color:#fff}
         .account-settings-page .settings-hero p{max-width:680px;color:rgba(255,255,255,.78);font-size:15px}
-        .account-settings-page .settings-hero-mark{width:76px;height:76px;flex-basis:76px;border:1px solid rgba(255,255,255,.2);border-radius:20px;background:rgba(255,255,255,.08);color:#f5b82e}
+        .account-settings-page .settings-hero-mark{width:76px;height:76px;flex-basis:76px;border:1px solid rgba(255,255,255,.2);border-radius:20px;background:rgba(255,255,255,.08);color:#DBFF00}
         .account-settings-page .settings-layout{grid-template-columns:minmax(0,1fr) 320px;gap:26px}
         .account-settings-page .settings-main{gap:22px}
-        .account-settings-page .settings-card,.account-settings-page .settings-aside-card{border:1px solid #dce5e3;border-radius:18px;background:#fff;box-shadow:0 5px 20px rgba(10,61,58,.045)}
+        .account-settings-page .settings-card,.account-settings-page .settings-aside-card{border:1px solid #DCE2E7;border-radius:18px;background:#fff;box-shadow:0 5px 20px rgba(10,61,58,.045)}
         .account-settings-page .settings-card{padding:30px}
         .account-settings-page .settings-card-head{gap:16px;margin-bottom:25px}
-        .account-settings-page .settings-icon{width:48px;height:48px;flex-basis:48px;border-radius:14px;background:#e8f2ef;color:#0a5149}
-        .account-settings-page .settings-card-head h2{font-size:19px;color:#142f2c}
+        .account-settings-page .settings-icon{width:48px;height:48px;flex-basis:48px;border-radius:14px;background:#EEF1F3;color:#0a5149}
+        .account-settings-page .settings-card-head h2{font-size:19px;color:#102C4D}
         .account-settings-page .settings-card-head p{font-size:14px}
-        .account-settings-page .settings-master{padding:20px 22px;border-color:#d8e7e2;border-radius:14px;background:#f4f8f6}
-        .account-settings-page .settings-master-symbol{width:44px;height:44px;flex-basis:44px;background:#dcece6;color:#0a5149}
+        .account-settings-page .settings-master{padding:20px 22px;border-color:#d8e7e2;border-radius:14px;background:#F7FAFC}
+        .account-settings-page .settings-master-symbol{width:44px;height:44px;flex-basis:44px;background:#E9EDF0;color:#0a5149}
         .account-settings-page .settings-row{padding:18px 4px}
-        .account-settings-page .settings-row-copy strong,.account-settings-page .settings-master-copy strong{font-size:14px;color:#183b36}
+        .account-settings-page .settings-row-copy strong,.account-settings-page .settings-master-copy strong{font-size:14px;color:#102C4D}
         .account-settings-page .settings-row-copy small,.account-settings-page .settings-master-copy small{font-size:13px;line-height:1.55}
-        .account-settings-page .settings-row-icon{width:40px;height:40px;flex-basis:40px;background:#e8f2ef;color:#0a5149}
-        .account-settings-page .settings-row-icon.violet,.account-settings-page .settings-row-icon.amber{background:#e8f2ef;color:#0a5149}
-        .account-settings-page .settings-switch input:checked+span{background:#11766c}
-        .account-settings-page .settings-switch input:focus-visible+span{outline:3px solid #f5b82e;outline-offset:3px}
+        .account-settings-page .settings-row-icon{width:40px;height:40px;flex-basis:40px;background:#EEF1F3;color:#0a5149}
+        .account-settings-page .settings-row-icon.violet,.account-settings-page .settings-row-icon.amber{background:#EEF1F3;color:#0a5149}
+        .account-settings-page .settings-switch input:checked+span{background:#102C4D}
+        .account-settings-page .settings-switch input:focus-visible+span{outline:3px solid #DBFF00;outline-offset:3px}
         .account-settings-page .settings-security-grid{gap:18px}
         .account-settings-page .settings-security-grid input{min-height:48px}
         .account-settings-page .settings-form-actions{margin-top:22px}
         .account-settings-page .settings-aside{gap:18px}
         .account-settings-page .settings-profile{padding:25px}
-        .account-settings-page .settings-avatar{width:62px;height:62px;border-radius:18px;background:#0a3d3a;color:#f5b82e;font-size:20px}
-        .account-settings-page .settings-profile h3{font-size:17px;color:#142f2c}
-        .account-settings-page .settings-role{background:#e8f2ef;color:#0a5149}
+        .account-settings-page .settings-avatar{width:62px;height:62px;border-radius:18px;background:#102C4D;color:#DBFF00;font-size:20px}
+        .account-settings-page .settings-profile h3{font-size:17px;color:#102C4D}
+        .account-settings-page .settings-role{background:#EEF1F3;color:#0a5149}
         .account-settings-page .settings-aside-card{padding:22px}
         .account-settings-page .settings-help-title{font-size:14px;color:#173b36}
-        .account-settings-page .settings-help-title svg{color:#11766c}
+        .account-settings-page .settings-help-title svg{color:#102C4D}
         .account-settings-page .settings-profile-link{color:#0b6a60}
         .account-settings-page .settings-display-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-        .account-settings-page .settings-display-option{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:18px;border:1px solid #dce5e3;border-radius:14px;background:#f8faf9}
-        .account-settings-page .settings-display-option strong{display:block;color:#183b36;font-size:14px}
-        .account-settings-page .settings-display-option small{display:block;margin-top:5px;color:#647875;font-size:12px;line-height:1.5}
-        .account-settings-page .settings-local-note{margin:14px 0 0;color:#647875;font-size:12px}
+        .account-settings-page .settings-display-option{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:18px;border:1px solid #DCE2E7;border-radius:14px;background:#f8faf9}
+        .account-settings-page .settings-display-option strong{display:block;color:#102C4D;font-size:14px}
+        .account-settings-page .settings-display-option small{display:block;margin-top:5px;color:#687684;font-size:12px;line-height:1.5}
+        .account-settings-page .settings-local-note{margin:14px 0 0;color:#687684;font-size:12px}
         .account-settings-page .settings-notifications-card{padding:32px}
         .account-settings-page .settings-notifications-head{align-items:flex-start;margin-bottom:28px}
         .account-settings-page .settings-notifications-heading{min-width:0}
-        .account-settings-page .settings-section-kicker{display:block;margin:0 0 7px;color:#11766c;font-size:10px;font-weight:800;letter-spacing:.13em}
+        .account-settings-page .settings-section-kicker{display:block;margin:0 0 7px;color:#102C4D;font-size:10px;font-weight:800;letter-spacing:.13em}
         .account-settings-page .settings-notifications-heading h2{margin:0 0 7px;font-size:22px;line-height:1.25}
         .account-settings-page .settings-notifications-heading p{max-width:650px;font-size:14px;line-height:1.65}
-        .account-settings-page .settings-notifications-master{align-items:center;min-height:100px;margin-bottom:28px;padding:22px 24px;background:#f2f8f5;border-color:#d6e8df}
+        .account-settings-page .settings-notifications-master{align-items:center;min-height:100px;margin-bottom:28px;padding:22px 24px;background:#f2f8f5;border-color:#DCE2E7}
         .account-settings-page .settings-notifications-master .settings-master-copy{align-items:flex-start;max-width:calc(100% - 64px)}
         .account-settings-page .settings-notifications-master .settings-master-copy>div:last-child{min-width:0}
         .account-settings-page .settings-notifications-master .settings-master-copy small{max-width:560px;line-height:1.6}
         .account-settings-page .settings-notification-group-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:13px}
-        .account-settings-page .settings-notification-group-head strong{display:block;color:#183b36;font-size:15px;font-weight:750}
-        .account-settings-page .settings-notification-group-head small{display:block;margin-top:4px;color:#647875;font-size:12px}
-        .account-settings-page .settings-notification-group-head>span{flex:0 0 auto;padding:6px 10px;border-radius:999px;background:#e8f2ef;color:#0a5149;font-size:11px;font-weight:750}
+        .account-settings-page .settings-notification-group-head strong{display:block;color:#102C4D;font-size:15px;font-weight:750}
+        .account-settings-page .settings-notification-group-head small{display:block;margin-top:4px;color:#687684;font-size:12px}
+        .account-settings-page .settings-notification-group-head>span{flex:0 0 auto;padding:6px 10px;border-radius:999px;background:#EEF1F3;color:#0a5149;font-size:11px;font-weight:750}
         .account-settings-page .settings-notification-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
         .account-settings-page .settings-notification-option{display:flex;min-width:0;min-height:205px;flex-direction:column;align-items:flex-start;padding:18px;border:1px solid #dce8e3;border-radius:15px;background:#fff;transition:border-color .18s,background .18s}
-        .account-settings-page .settings-notification-option:hover{border-color:#9dc9ba;background:#fbfdfc}
+        .account-settings-page .settings-notification-option:hover{border-color:#B8C1C9;background:#FFFFFF}
         .account-settings-page .settings-notification-option-top{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
-        .account-settings-page .settings-notification-option>strong{color:#183b36;font-size:14px;line-height:1.4}
-        .account-settings-page .settings-notification-option>small{display:block;margin-top:7px;color:#647875;font-size:12px;line-height:1.6}
-        .account-settings-page .settings-notification-state{margin-top:auto;padding-top:16px;color:#8a9692;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
-        .account-settings-page .settings-notification-state.is-on{color:#0b7668}
-        .account-settings-page .settings-notification-option[data-disabled="true"]{opacity:.55;background:#f7f9f8}
-        .account-settings-page .settings-notification-footer{display:flex;justify-content:flex-end;margin-top:16px;color:#647875;font-size:11px}
+        .account-settings-page .settings-notification-option>strong{color:#102C4D;font-size:14px;line-height:1.4}
+        .account-settings-page .settings-notification-option>small{display:block;margin-top:7px;color:#687684;font-size:12px;line-height:1.6}
+        .account-settings-page .settings-notification-state{margin-top:auto;padding-top:16px;color:#74808A;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+        .account-settings-page .settings-notification-state.is-on{color:#102C4D}
+        .account-settings-page .settings-notification-option[data-disabled="true"]{opacity:.55;background:#F7FAFC}
+        .account-settings-page .settings-notification-footer{display:flex;justify-content:flex-end;margin-top:16px;color:#687684;font-size:11px}
         .account-settings-page.is-compact .settings-card{padding:22px}
         .account-settings-page.is-compact .settings-row{padding:12px 4px}
         .account-settings-page.is-reduced-motion *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
