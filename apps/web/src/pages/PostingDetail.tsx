@@ -159,7 +159,7 @@ export function PostingDetail() {
   };
 
   return (
-    <section className="posting-detail-page">
+    <section className={isStudent ? "posting-detail-page student-portal-page" : "posting-detail-page"}>
       <Link
         to="/postings"
         className='posting-detail-mb-4-1'
