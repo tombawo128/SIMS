@@ -21,9 +21,10 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { APP_NAME, NAV_BY_ROLE, ROLE_LABELS, type NavIcon, type NavItem } from '@sims/shared';
+import { NAV_BY_ROLE, ROLE_LABELS, formatDateTime, type NavIcon, type NavItem } from '@sims/shared';
 import { useAuth } from '@/context/AuthContext';
-import { Avatar, useToast } from '@/components/ui';
+import { Avatar, Button, Spinner } from '@/components/ui';
+import { useMarkAllNotificationsRead, useMarkNotificationRead, useNotifications } from '@/hooks/useNotifications';
 import { cn } from '@/lib/utils';
 
 const iconMap: Record<NavIcon, LucideIcon> = {
@@ -164,20 +165,60 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   );
 }
 
-function NotificationBell() {
-  const { toast } = useToast();
+function NotificationBell({ userId }: { userId: string }) {
+  const navigate = useNavigate();
+  const notifications = useNotifications(userId);
+  const markRead = useMarkNotificationRead(userId);
+  const markAll = useMarkAllNotificationsRead(userId);
+  const [open, setOpen] = useState(false);
+  const items = notifications.data ?? [];
+  const unread = items.filter((item) => !item.read_at);
+  const recent = items.slice(0, 6);
+
   return (
     <div className="bell">
       <button
         type="button"
         className="bell__button"
-        aria-label="Notifications"
-        aria-expanded={false}
+        aria-label={unread.length ? `Notifications, ${unread.length} unread` : 'Notifications'}
+        aria-expanded={open}
         aria-controls="notification-dropdown"
-        onClick={() => toast({ title: 'Info', description: 'Notifications not implemented yet.' })}
+        onClick={() => setOpen((current) => !current)}
       >
         <Bell className="icon" />
+        {unread.length > 0 ? <span className="bell__count">{unread.length > 99 ? '99+' : unread.length}</span> : null}
       </button>
+      {open ? (
+        <section className="bell__dropdown" id="notification-dropdown" aria-label="Recent notifications">
+          <header className="bell__dropdown-head">
+            <div><strong>Notifications</strong><span>{unread.length} unread updates</span></div>
+            {unread.length > 0 ? <Button size="sm" variant="secondary" loading={markAll.isPending} onClick={() => markAll.mutate(undefined)}>Mark all read</Button> : null}
+          </header>
+          {notifications.isLoading ? <div className="bell__state"><Spinner /> Loading updates…</div> : null}
+          {notifications.isError ? <div className="bell__state bell__state--error">Could not load notifications. Open the notification centre to retry.</div> : null}
+          {!notifications.isLoading && !notifications.isError && recent.length === 0 ? <div className="bell__state">You’re all caught up. New updates will appear here.</div> : null}
+          {!notifications.isLoading && !notifications.isError ? (
+            <div className="bell__items">
+              {recent.map((item) => (
+                <button
+                  type="button"
+                  key={item.id}
+                  className={`bell__item ${item.read_at ? '' : 'is-unread'}`}
+                  onClick={() => {
+                    if (!item.read_at) markRead.mutate(item.id);
+                    setOpen(false);
+                    navigate(item.link || '/notifications');
+                  }}
+                >
+                  <span className="bell__item-dot" />
+                  <span className="bell__item-copy"><strong>{item.title}</strong><span>{item.body || 'You have a new SIMS update.'}</span><small>{formatDateTime(item.created_at)}</small></span>
+                </button>
+              ))}
+            </div>
+          ) : null}
+          <button type="button" className="bell__all" onClick={() => { setOpen(false); navigate('/notifications'); }}>View all notifications</button>
+        </section>
+      ) : null}
     </div>
   );
 }
@@ -258,13 +299,12 @@ export function Layout() {
               <span><strong>{profile.full_name}</strong><small>Account</small></span>
               <ChevronRight size={15} />
             </Link>
-            <NotificationBell />
+            <NotificationBell userId={profile.id} />
           </div>
         </header>
         <main className="app-main workspace-main">
           <div className="workspace-main__inner"><Outlet /></div>
         </main>
-        <footer className="workspace-footer"><span>{APP_NAME}</span><span>Internship management workspace</span></footer>
       </div>
     </div>
   );
