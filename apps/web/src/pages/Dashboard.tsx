@@ -367,7 +367,7 @@ export function Dashboard() {
     );
 
   return (
-    <div>
+    <div className={role === 'student' ? 'student-portal-page student-dashboard-page' : undefined}>
       <section className="dashboard-overview">
         <div className="dashboard-overview__copy">
           <span className="dashboard-overview__eyebrow">YOUR SIMS WORKSPACE</span>
