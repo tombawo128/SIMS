@@ -6,8 +6,8 @@
 
 ## Executive findings
 
-1. **Shared theme is split across generations (High).** `tokens.css` defines Navy / Cloud / Lime, but `index.css` still calls teal authoritative and `components.css` uses teal/yellow aliases for primary buttons, focus, inputs, badges, icons and links. `sims-midnight-theme.css` then re-overrides many of those selectors with high-specificity rules and `!important`. The rendered result depends on import order and specificity rather than one source of truth.
-2. **Duplicate button systems (High).** `components/ui.tsx` exports the app-wide `Button` with class-based variants, while `components/ui/Button.tsx` defines a separate Tailwind-style button with different variant colours and sizing. They can drift and are not interchangeable without checking call sites.
+1. **Shared theme is split across generations (High; partially remediated on this branch).** `tokens.css` defines Navy / Cloud / Lime. The shared component and layout styles now consume semantic SIMS tokens, but legacy aliases remain in older page styles and the 37KB `sims-midnight-theme.css` still re-overrides many selectors with high-specificity rules and `!important`. The remaining rendered result still depends partly on import order and specificity.
+2. **Duplicate button systems (High; remediated on this branch).** `components/ui.tsx` is now the canonical app-wide `Button`; `components/ui/Button.tsx` is a compatibility re-export so both import paths share variants, sizing and behaviour.
 3. **Shared shell is not actually shared for all roles (Medium).** `Layout.tsx` branches to a separate `AdminSidebar` markup tree for platform admins and a different `SidebarContent` tree for other roles. This creates two places to maintain navigation, account footer, responsive behavior and sign-out.
 4. **CSS ownership/precedence is difficult to maintain (High).** The entry imports base, components, layout, admin, page styles, shared package settings, mobile overrides, and a 37KB midnight override file. Legacy admin polish and older page-specific rules remain alongside the new theme. This increases regression risk when fixing one portal.
 5. **Notification page retains generated legacy utility naming (Low).** `Notifications.tsx` uses generated classes named `notifications-bg-indigo-*`; its page stylesheet remaps these classes to the neutral/navy SIMS palette. This is not currently a confirmed colour defect, but semantic class names would reduce confusion during theme migration.
@@ -79,9 +79,9 @@ Severity labels: **Confirmed** means directly visible in source. **Verify** mean
 
 ## Shared foundation remediation plan
 
-1. Make `tokens.css` the single source of truth for the Navy / Cloud / Lime palette and semantic states.
-2. Replace legacy teal/yellow component references with semantic aliases that resolve to Navy / Cloud / Lime; preserve distinct semantic success, warning and danger states.
-3. Consolidate button variants into one exported component and remove/retire the competing implementation after checking imports.
+1. **Done in this branch:** add semantic Navy / Cloud / Lime tokens and keep semantic success, warning and danger states distinct.
+2. **Done in this branch:** migrate shared component and workspace layout styles to semantic tokens; legacy page styles still need migration.
+3. **Done in this branch:** route both button import paths through one canonical shared component.
 4. Unify shell geometry and sidebar footer/navigation styling while retaining role-specific navigation data.
 5. Reduce global override dependence: migrate rules into component/page ownership and remove duplicate theme declarations only after visual regression checks.
 6. Establish shared responsive rules for shell, page gutters, cards, forms, tables, dialogs and focus states.
@@ -100,5 +100,5 @@ Severity labels: **Confirmed** means directly visible in source. **Verify** mean
 - Route/component inventory: complete from source.
 - Shared stylesheet and component review: complete at static-source level.
 - Page-specific visual/workflow audit: pending authenticated browser verification.
-- Foundation fixes: partial changes applied on the audit branch — canonical button entry point, shared control palette corrections and stylesheet ownership note. Full shell/CSS consolidation remains pending.
+- Foundation fixes: shared semantic tokens, shared component/layout token migration, canonical button entry point and stylesheet ownership note are implemented on the audit branch. Remaining work: legacy page-style migration, override reduction and shell markup consolidation.
 - Production deployment: not performed.
