@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap;
 
-select plan(19);
+select plan(20);
 
 select is(
   to_regclass('public.faculty_supervisor_requests') is not null,
@@ -112,6 +112,19 @@ select is(
   ),
   true,
   'repeated supervisor requests return the existing pending request'
+);
+
+-- A coordinator must not impersonate the student request action.
+select set_config('request.jwt.claim.sub', '99999999-9999-4999-8999-999999999003', true);
+select set_config('request.jwt.claims', '{"sub":"99999999-9999-4999-8999-999999999003","role":"authenticated"}', true);
+
+select throws_ok(
+  $placement_test$ select public.request_faculty_supervisor(
+    '66666666-6666-4666-8666-666666660002'
+  ) $placement_test$,
+  'P0001',
+  'Only the student on this placement can request a university supervisor',
+  'coordinators cannot submit student supervisor requests'
 );
 
 -- Coordinator assignment must close the pending request through the placement trigger.
