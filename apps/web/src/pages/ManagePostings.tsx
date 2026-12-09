@@ -109,9 +109,9 @@ export function ManagePostings() {
           <Search className='manage-postings-pointer-events-none-1' />
           <Input
             className='manage-postings-pl-9-1'
+            aria-label="Search postings"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-           
           />
         </div>
       </div>
