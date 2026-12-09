@@ -14,14 +14,12 @@ type DailyReport = { id: string; placement_id: string; report_date: string; week
 type EvaluationRow = { id: string; placement_id: string; type: string; overall_score: number | null };
 
 function MetricBar({ label, value, max, suffix = '' }: { label: string; value: number; max: number; suffix?: string }) {
-  const width = max > 0 ? Math.max(2, (value / max) * 100) : 0;
+  const width = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
   return (
-    <div style={{ display: 'grid', gap: 6 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13 }}>
-        <span>{label}</span><strong>{value}{suffix}</strong>
-      </div>
-      <div style={{ height: 9, borderRadius: 99, background: '#e2e8f0', overflow: 'hidden' }}>
-        <div style={{ width: `${width}%`, height: '100%', borderRadius: 99, background: '#2563eb' }} />
+    <div className="analytics-v2__bar-row">
+      <div className="analytics-v2__bar-label"><span>{label}</span><strong>{value}{suffix}</strong></div>
+      <div className="analytics-v2__bar-track" role="progressbar" aria-label={label} aria-valuenow={value} aria-valuemin={0} aria-valuemax={max || 0}>
+        <span className="analytics-v2__bar-fill" style={{ width: `${width}%` }} />
       </div>
     </div>
   );
@@ -215,127 +213,103 @@ export function WorkspaceAnalytics() {
   );
 
   return (
-    <section className={isUniversity ? "analytics-workspace coordinator-workspace coordinator-analytics-page" : "analytics-workspace"}>
-      <section className="page-hero">
-        <div><span className="page-hero__eyebrow">PERFORMANCE AND REPORTING</span><h1>{isUniversity ? 'University insights' : 'Company insights'}.</h1><p>{isUniversity ? 'Understand department performance, supervision workload, reporting compliance and official grades.' : 'Monitor your internship pipeline, student performance, reporting compliance and placement outcomes.'}</p></div>
-        <div className="page-hero__aside"><strong>{filteredPlacements.length}</strong><span>placements in current view</span><small>Metrics respond to the filters below</small></div>
+    <section className={isUniversity ? "analytics-workspace analytics-v2 coordinator-workspace coordinator-analytics-page" : "analytics-workspace analytics-v2"}>
+      <header className="analytics-v2__hero">
+        <div className="analytics-v2__hero-main">
+          <span className="analytics-v2__eyebrow">SIMS / PERFORMANCE INTELLIGENCE</span>
+          <h1>{isUniversity ? 'University analytics' : 'Company analytics'}</h1>
+          <p>{isUniversity ? 'A consolidated view of student participation, placement progress, academic outcomes and supervision performance.' : 'A consolidated view of your internship pipeline, hosted students, reporting and placement outcomes.'}</p>
+          <div className="analytics-v2__hero-meta"><span><i /> Live workspace data</span><span>{filteredPlacements.length.toLocaleString()} placements in this view</span></div>
+        </div>
+        <div className="analytics-v2__hero-aside">
+          <span className="analytics-v2__hero-label">PLACEMENT PORTFOLIO</span>
+          <strong>{filteredPlacements.length.toLocaleString()}</strong>
+          <div className="analytics-v2__hero-split"><span><b>{active}</b> Active</span><span><b>{completed}</b> Completed</span></div>
+          <div className="analytics-v2__hero-progress"><span style={{ width: `${filteredPlacements.length ? (completed / filteredPlacements.length) * 100 : 0}%` }} /></div>
+        </div>
+      </header>
+
+      <section className="analytics-v2__filters" aria-label="Analytics filters">
+        <div className="analytics-v2__section-heading">
+          <div><span>REPORT SCOPE</span><h2>Filter your analytics</h2><p>Apply a date range and academic grouping to placement-based reports.</p></div>
+          <button type="button" className="analytics-v2__clear" onClick={() => { setStartDate(''); setEndDate(''); setDepartment('all'); setProgram('all'); }}>Reset filters</button>
+        </div>
+        <div className="analytics-v2__filter-grid">
+          <label>From date<input type="date" value={startDate} max={endDate || undefined} onChange={(e) => setStartDate(e.target.value)} /></label>
+          <label>To date<input type="date" value={endDate} min={startDate || undefined} onChange={(e) => setEndDate(e.target.value)} /></label>
+          <label>Department<select value={department} onChange={(e) => setDepartment(e.target.value)}><option value="all">All departments</option>{departments.map((d) => <option key={d} value={d}>{d}</option>)}</select></label>
+          <label>Programme<select value={program} onChange={(e) => setProgram(e.target.value)}><option value="all">All programmes</option>{programs.map((p) => <option key={p} value={p}>{p}</option>)}</select></label>
+        </div>
+        <div className="analytics-v2__filter-footnote">Placement, reporting and academic breakdowns update with these filters. Registered student and supervisor totals are university-wide.</div>
       </section>
 
-      <Card className="analytics-filter-panel">
-        <CardHeader title="Refine your report" description="Filter placement-based reports by creation date, student department, and programme." />
-        <div style={{ padding: 16, display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(170px,1fr))', gap: 12 }}>
-          <label style={{ display: 'grid', gap: 6, fontSize: 13 }}>From date<input type="date" value={startDate} max={endDate || undefined} onChange={(e) => setStartDate(e.target.value)} style={{ padding: 9, border: '1px solid #cbd5e1', borderRadius: 8 }} /></label>
-          <label style={{ display: 'grid', gap: 6, fontSize: 13 }}>To date<input type="date" value={endDate} min={startDate || undefined} onChange={(e) => setEndDate(e.target.value)} style={{ padding: 9, border: '1px solid #cbd5e1', borderRadius: 8 }} /></label>
-          <label style={{ display: 'grid', gap: 6, fontSize: 13 }}>Department<select value={department} onChange={(e) => setDepartment(e.target.value)} style={{ padding: 9, border: '1px solid #cbd5e1', borderRadius: 8 }}><option value="all">All departments</option>{departments.map((d) => <option key={d} value={d}>{d}</option>)}</select></label>
-          <label style={{ display: 'grid', gap: 6, fontSize: 13 }}>Programme<select value={program} onChange={(e) => setProgram(e.target.value)} style={{ padding: 9, border: '1px solid #cbd5e1', borderRadius: 8 }}><option value="all">All programmes</option>{programs.map((p) => <option key={p} value={p}>{p}</option>)}</select></label>
-          <div style={{ display: 'flex', alignItems: 'end' }}><button type="button" onClick={() => { setStartDate(''); setEndDate(''); setDepartment('all'); setProgram('all'); }} style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid #cbd5e1', background: '#fff', cursor: 'pointer' }}>Clear filters</button></div>
+      <section className="analytics-v2__section">
+        <div className="analytics-v2__section-heading"><div><span>AT A GLANCE</span><h2>{isUniversity ? 'University performance' : 'Company performance'}</h2><p>Key indicators for the selected reporting scope.</p></div><span className="analytics-v2__scope-tag">Filtered view</span></div>
+        <div className="analytics-v2__kpis">
+          {isUniversity ? <>
+            <StatCard label="Registered students" value={universityStats.data?.students ?? 0} icon={<Users size={18} />} hint="University-wide total" />
+            <StatCard label="Faculty supervisors" value={universityStats.data?.faculty ?? 0} icon={<GraduationCap size={18} />} hint="University-wide total" />
+            <StatCard label="Active placements" value={active} icon={<Briefcase size={18} />} hint="In selected scope" />
+            <StatCard label="Completed placements" value={completed} icon={<CheckCircle2 size={18} />} hint="In selected scope" />
+            <StatCard label="Applications to review" value={filteredApplications.filter((a) => ['submitted', 'under_review'].includes(a.status)).length} hint="Submitted or under review" />
+            <StatCard label="Weekly reports awaiting review" value={pendingWeekly} hint="Submitted by students" />
+            <StatCard label="Unassigned faculty" value={filteredPlacements.filter((p) => !p.faculty_supervisor_id).length} hint="Supervision gaps" />
+            <StatCard label="Average final grade" value={gradeStats.average === null ? '—' : gradeStats.average.toFixed(1)} hint={`${gradeStats.graded} placements graded`} />
+          </> : <>
+            <StatCard label="Students hosted" value={students} icon={<Users size={18} />} hint="Unique students in scope" />
+            <StatCard label="Active placements" value={active} icon={<Briefcase size={18} />} hint="In selected scope" />
+            <StatCard label="Completed placements" value={completed} icon={<CheckCircle2 size={18} />} hint="In selected scope" />
+            <StatCard label="Total opportunities" value={companyStats.data?.total_postings ?? 0} hint="Company-wide total" />
+            <StatCard label="Published opportunities" value={companyStats.data?.published_postings ?? 0} hint="Company-wide total" />
+            <StatCard label="Applications in scope" value={filteredApplications.length} />
+            <StatCard label="Weekly reports pending review" value={pendingWeekly} />
+            <StatCard label="Average evaluation score" value={evaluationAverage === null ? '—' : evaluationAverage.toFixed(1)} hint={`${gradedEvaluations.length} scored evaluations`} />
+          </>}
         </div>
-      </Card>
+      </section>
 
-      {isUniversity ? (
-        <div className="analytics-workspace__metrics-grid">
-          <StatCard label="Total students" value={universityStats.data?.students ?? 0} icon={<Users size={19} />} hint="All registered students at your university" />
-          <StatCard label="Faculty supervisors" value={universityStats.data?.faculty ?? 0} icon={<GraduationCap size={19} />} />
-          <StatCard label="Filtered placements" value={filteredPlacements.length} icon={<Briefcase size={19} />} />
-          <StatCard label="Active placements" value={active} />
-          <StatCard label="Completed placements" value={completed} icon={<CheckCircle2 size={19} />} />
-          <StatCard label="Pending applications" value={filteredApplications.filter((a) => ['submitted', 'under_review'].includes(a.status)).length} />
-          <StatCard label="Weekly reports awaiting review" value={pendingWeekly} />
-          <StatCard label="Placements without faculty" value={filteredPlacements.filter((p) => !p.faculty_supervisor_id).length} />
-        </div>
-      ) : (
-        <div className="analytics-workspace__metrics-grid">
-          <StatCard label="Students hosted" value={students} icon={<Users size={19} />} hint="Unique students in the filtered portfolio" />
-          <StatCard label="Active placements" value={active} icon={<Briefcase size={19} />} />
-          <StatCard label="Completed placements" value={completed} icon={<CheckCircle2 size={19} />} />
-          <StatCard label="Total opportunities" value={companyStats.data?.total_postings ?? 0} />
-          <StatCard label="Published opportunities" value={companyStats.data?.published_postings ?? 0} />
-          <StatCard label="Applications in filter" value={filteredApplications.length} />
-          <StatCard label="Weekly reports pending review" value={pendingWeekly} />
-        </div>
-      )}
+      <div className="analytics-v2__report-layout">
+        <div className="analytics-v2__report-main">
+          <section className="analytics-v2__panel">
+            <div className="analytics-v2__panel-heading"><div><span>ACADEMIC OUTCOMES</span><h2>Final grade distribution</h2><p>Official grades recorded by university faculty supervisors.</p></div><span className="analytics-v2__panel-icon"><GraduationCap size={19} /></span></div>
+            <div className="analytics-v2__grade-summary"><strong>{gradeStats.average === null ? '—' : gradeStats.average.toFixed(1)}</strong><div><b>Average final grade</b><span>{gradeStats.graded} of {filteredPlacements.length} placements graded</span></div></div>
+            <div className="analytics-v2__bars">{gradeStats.bands.map((band) => <MetricBar key={band.label} label={band.label} value={band.value} max={maxBand} />)}</div>
+            {!gradeStats.graded && <p className="analytics-v2__empty-note">No final grades have been recorded in this reporting scope yet.</p>}
+          </section>
 
-      <div className="analytics-workspace__reports-grid">
-        <Card>
-          <CardHeader title="Final grade performance" description="Official grades recorded by assigned university faculty supervisors. Company users have read-only access." />
-          <div style={{ padding: 16, display: 'grid', gap: 16 }}>
-            <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}><strong style={{ fontSize: 32 }}>{gradeStats.average === null ? '—' : gradeStats.average.toFixed(1)}</strong><span style={{ color: '#64748b', fontSize: 13 }}>average / 100 · {gradeStats.graded} graded</span></div>
-            {gradeStats.bands.map((band) => <MetricBar key={band.label} label={band.label} value={band.value} max={maxBand} />)}
-            {!gradeStats.graded && <p style={{ color: '#64748b', fontSize: 13 }}>No final grades in the selected scope yet.</p>}
-          </div>
-        </Card>
-        <Card>
-          <CardHeader title="Weekly reporting status" description="Report workflow status for the placements in the current filter." />
-          <div style={{ padding: 16, display: 'grid', gap: 14 }}>
-            <MetricBar label="Daily reports recorded" value={filteredDaily.length} max={Math.max(1, filteredDaily.length)} />
-            <MetricBar label="Placements with no daily reports" value={placementsWithoutDailyReports} max={Math.max(1, active)} />
-            <MetricBar label="Placements with no weekly submission" value={placementsWithoutWeeklySubmissions} max={Math.max(1, active)} />
-            <MetricBar label="Weekly reports approved" value={approvedWeekly} max={Math.max(1, filteredWeekly.length)} />
-            <MetricBar label="Awaiting supervisor review" value={pendingWeekly} max={Math.max(1, filteredWeekly.length)} />
-            <MetricBar label="Returned for revision" value={needsRevision} max={Math.max(1, filteredWeekly.length)} />
-            <p style={{ color: '#64748b', fontSize: 12 }}>{filteredWeekly.length} weekly submissions tracked.</p>
-          </div>
-        </Card>
-        <Card>
-          <CardHeader title={isUniversity ? 'Placements by department' : 'Internship portfolio by department'} description="Distribution of placed students across departments." />
-          <div style={{ padding: 16, display: 'grid', gap: 14 }}>
-            {departmentCounts.length ? departmentCounts.map(([name, count]) => <MetricBar key={name} label={name} value={count} max={Math.max(1, ...departmentCounts.map((x) => x[1]))} />) : <p style={{ color: '#64748b' }}>No department data available.</p>}
-          </div>
-        </Card>
-        {isUniversity && <Card>
-          <CardHeader title="Placements by programme" description="Student programmes represented in the filtered placements." />
-          <div style={{ padding: 16, display: 'grid', gap: 14 }}>
-            {programCounts.length ? programCounts.map(([name, count]) => <MetricBar key={name} label={name} value={count} max={Math.max(1, ...programCounts.map((x) => x[1]))} />) : <p style={{ color: '#64748b' }}>No programme data available.</p>}
-          </div>
-        </Card>}
-        <Card>
-          <CardHeader title="Application pipeline" description="Application status distribution in the selected date and student filters." />
-          <div style={{ padding: 16, display: 'grid', gap: 14 }}>
-            {applicationStages.map((stage) => <MetricBar key={stage.label} label={stage.label} value={stage.value} max={Math.max(1, ...applicationStages.map((s) => s.value))} />)}
-          </div>
-        </Card>
-        <Card>
-          <CardHeader
-            title={isUniversity ? 'Faculty supervisor workload' : 'Site supervisor workload'}
-            description={isUniversity ? 'Number of placements assigned to each university faculty supervisor.' : 'Number of hosted placements assigned to each company site supervisor.'}
-          />
-          <div style={{ padding: 16, display: 'grid', gap: 14 }}>
-            {supervisorCounts.length ? supervisorCounts.map(([name, count]) => <MetricBar key={name} label={name} value={count} max={Math.max(1, ...supervisorCounts.map((x) => x[1]))} />) : <p style={{ color: '#64748b' }}>No supervisor assignments yet.</p>}
-          </div>
-        </Card>
-        <Card>
-          <CardHeader title="Evaluation performance" description="Average score from submitted midterm and final evaluations." />
-          <div style={{ padding: 16, display: 'grid', gap: 8 }}>
-            <strong style={{ fontSize: 30 }}>{evaluationAverage === null ? '—' : evaluationAverage.toFixed(1)}</strong>
-            <span style={{ color: '#64748b', fontSize: 13 }}>{gradedEvaluations.length} scored evaluations · {filteredEvaluations.filter((e) => e.type === 'midterm').length} midterm · {filteredEvaluations.filter((e) => e.type === 'final').length} final</span>
-          </div>
-        </Card>
+          <section className="analytics-v2__panel">
+            <div className="analytics-v2__panel-heading"><div><span>APPLICATIONS</span><h2>Application pipeline</h2><p>How applications are progressing through the review process.</p></div><span className="analytics-v2__panel-icon"><Briefcase size={19} /></span></div>
+            <div className="analytics-v2__bars">{applicationStages.map((stage) => <MetricBar key={stage.label} label={stage.label} value={stage.value} max={Math.max(1, ...applicationStages.map((item) => item.value))} />)}</div>
+            <div className="analytics-v2__panel-foot"><span>{filteredApplications.length.toLocaleString()} applications in selected scope</span><span>{filteredApplications.filter((a) => a.status === 'accepted').length} accepted</span></div>
+          </section>
+
+          <section className="analytics-v2__panel">
+            <div className="analytics-v2__panel-heading"><div><span>REPORTING COMPLIANCE</span><h2>Weekly and daily reporting</h2><p>Submission activity and supervisor review status across active placements.</p></div><span className="analytics-v2__panel-icon"><CheckCircle2 size={19} /></span></div>
+            <div className="analytics-v2__compliance-grid">
+              <div><strong>{filteredDaily.length}</strong><span>Daily reports recorded</span></div><div><strong>{approvedWeekly}</strong><span>Weekly reports approved</span></div><div><strong>{pendingWeekly}</strong><span>Awaiting review</span></div><div><strong>{needsRevision}</strong><span>Returned for revision</span></div>
+            </div>
+            <div className="analytics-v2__bars"><MetricBar label="Active placements with no daily reports" value={placementsWithoutDailyReports} max={Math.max(1, active)} /><MetricBar label="Active placements with no weekly submission" value={placementsWithoutWeeklySubmissions} max={Math.max(1, active)} /></div>
+            <div className="analytics-v2__panel-foot"><span>{filteredWeekly.length} weekly submissions tracked</span><span>{active} active placements</span></div>
+          </section>
+        </div>
+
+        <aside className="analytics-v2__report-side">
+          <section className="analytics-v2__panel"><div className="analytics-v2__panel-heading"><div><span>UNIVERSITY STRUCTURE</span><h2>Placements by department</h2><p>Distribution of placed students.</p></div></div><div className="analytics-v2__bars">{departmentCounts.length ? departmentCounts.slice(0, 8).map(([name, count]) => <MetricBar key={name} label={name} value={count} max={Math.max(1, ...departmentCounts.map((item) => item[1]))} />) : <p className="analytics-v2__empty-note">No department data is available.</p>}</div></section>
+          {isUniversity && <section className="analytics-v2__panel"><div className="analytics-v2__panel-heading"><div><span>ACADEMIC STRUCTURE</span><h2>Placements by programme</h2><p>Programmes represented in the current portfolio.</p></div></div><div className="analytics-v2__bars">{programCounts.length ? programCounts.slice(0, 8).map(([name, count]) => <MetricBar key={name} label={name} value={count} max={Math.max(1, ...programCounts.map((item) => item[1]))} />) : <p className="analytics-v2__empty-note">No programme data is available.</p>}</div></section>}
+          <section className="analytics-v2__panel"><div className="analytics-v2__panel-heading"><div><span>SUPERVISION</span><h2>{isUniversity ? 'Faculty workload' : 'Site supervisor workload'}</h2><p>{isUniversity ? 'Placements assigned to each faculty supervisor.' : 'Hosted placements assigned to each site supervisor.'}</p></div></div><div className="analytics-v2__bars">{supervisorCounts.length ? supervisorCounts.slice(0, 8).map(([name, count]) => <MetricBar key={name} label={name} value={count} max={Math.max(1, ...supervisorCounts.map((item) => item[1]))} />) : <p className="analytics-v2__empty-note">No supervisor assignments are available.</p>}</div><div className="analytics-v2__panel-foot"><span>{supervisorCounts.find(([name]) => name === 'Not assigned')?.[1] ?? 0} unassigned placements</span></div></section>
+          <section className="analytics-v2__score-card"><span>SUPERVISOR EVALUATIONS</span><strong>{evaluationAverage === null ? '—' : evaluationAverage.toFixed(1)}<small>/ 100</small></strong><p>Average score across {gradedEvaluations.length} scored evaluations.</p><div><span>Midterm</span><b>{filteredEvaluations.filter((e) => e.type === 'midterm').length}</b></div><div><span>Final</span><b>{filteredEvaluations.filter((e) => e.type === 'final').length}</b></div></section>
+        </aside>
       </div>
 
-      <Card>
-        <CardHeader title={isUniversity ? 'Student and placement register' : 'Student grade register'} description={isUniversity ? 'Placement, faculty assignment, and official grade records.' : 'Final grades are read-only for company users and are entered by assigned university faculty supervisors.'} />
-        <div style={{ display: 'flex', justifyContent: 'flex-end', padding: '0 16px 12px' }}>
-          <button type="button" onClick={() => downloadCsv(isUniversity ? 'sims-university-placement-register.csv' : 'sims-company-placement-register.csv', [
+      <section className="analytics-v2__register">
+        <div className="analytics-v2__section-heading"><div><span>DETAILED RECORDS</span><h2>{isUniversity ? 'Student and placement register' : 'Hosted student register'}</h2><p>{isUniversity ? 'Placement status, faculty assignment and official grade records.' : 'Hosted placements and final grades. Grade entry remains with university faculty supervisors.'}</p></div>
+          <Button variant="outline" size="sm" onClick={() => downloadCsv(isUniversity ? 'sims-university-placement-register.csv' : 'sims-company-placement-register.csv', [
             ['Student', 'Email', 'Department', 'Programme', 'Opportunity', 'Status', isUniversity ? 'Faculty supervisor' : 'Site supervisor', 'Final grade', 'Created at'],
             ...filteredPlacements.map((p) => [p.student?.full_name, p.student?.email, p.student?.department, p.student?.student_profile?.program, p.posting?.title, p.status, isUniversity ? p.faculty_supervisor?.full_name : p.site_supervisor?.full_name, p.final_grade, p.created_at]),
-          ])} style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '9px 13px', borderRadius: 8, border: '1px solid #cbd5e1', background: '#fff', cursor: 'pointer' }}><Download size={16} /> Export CSV</button>
+          ])}><Download size={15} /> Export CSV</Button>
         </div>
-        {filteredPlacements.length === 0 ? <EmptyState title="No placements match these filters" description="Change or clear the filters to see more records." /> : (
-          <div style={{ overflowX: 'auto' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
-              <thead><tr>{['Student', 'Department / programme', 'Opportunity', 'Status', isUniversity ? 'Faculty supervisor' : 'Site supervisor', 'Final grade'].map((label) => <th key={label} style={{ textAlign: 'left', padding: 12, borderBottom: '1px solid #e2e8f0', color: '#64748b' }}>{label}</th>)}</tr></thead>
-              <tbody>{filteredPlacements.map((placement) => <tr key={placement.id}>
-                <td style={{ padding: 12, borderBottom: '1px solid #f1f5f9' }}>{placement.student?.full_name ?? 'Student'}<div style={{ color: '#64748b' }}>{placement.student?.email}</div></td>
-                <td style={{ padding: 12, borderBottom: '1px solid #f1f5f9' }}>{placement.student?.department ?? '—'}<div style={{ color: '#64748b' }}>{placement.student?.student_profile?.program ?? '—'}</div></td>
-                <td style={{ padding: 12, borderBottom: '1px solid #f1f5f9' }}>{placement.posting?.title ?? '—'}</td>
-                <td style={{ padding: 12, borderBottom: '1px solid #f1f5f9', textTransform: 'capitalize' }}>{placement.status}</td>
-                <td style={{ padding: 12, borderBottom: '1px solid #f1f5f9' }}>{(isUniversity ? placement.faculty_supervisor?.full_name : placement.site_supervisor?.full_name) ?? 'Not assigned'}</td>
-                <td style={{ padding: 12, borderBottom: '1px solid #f1f5f9', fontWeight: 700 }}>{placement.final_grade === null ? 'Pending' : `${Number(placement.final_grade).toFixed(1)} / 100`}</td>
-              </tr>)}</tbody>
-            </table>
-          </div>
-        )}
-      </Card>
+        {filteredPlacements.length === 0 ? <EmptyState title="No placements match these filters" description="Change or reset the filters to see available records." /> : <div className="analytics-v2__table-wrap"><table><thead><tr>{['Student', 'Department / programme', 'Opportunity', 'Status', isUniversity ? 'Faculty supervisor' : 'Site supervisor', 'Final grade'].map((label) => <th key={label}>{label}</th>)}</tr></thead><tbody>{filteredPlacements.map((placement) => <tr key={placement.id}><td><strong>{placement.student?.full_name ?? 'Student'}</strong><small>{placement.student?.email}</small></td><td>{placement.student?.department ?? '—'}<small>{placement.student?.student_profile?.program ?? '—'}</small></td><td>{placement.posting?.title ?? '—'}</td><td><span className={`analytics-v2__status analytics-v2__status--${placement.status}`}>{placement.status.replace('_', ' ')}</span></td><td>{(isUniversity ? placement.faculty_supervisor?.full_name : placement.site_supervisor?.full_name) ?? 'Not assigned'}</td><td><strong>{placement.final_grade === null ? 'Pending' : `${Number(placement.final_grade).toFixed(1)} / 100`}</strong></td></tr>)}</tbody></table></div>}
+      </section>
     </section>
   );
 }
