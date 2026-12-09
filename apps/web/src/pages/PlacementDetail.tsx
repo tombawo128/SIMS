@@ -384,7 +384,7 @@ export function PlacementDetail() {
   ];
 
   return (
-    <section className={isStudent ? "placement-detail-page student-portal-page" : "placement-detail-page"}>
+    <section className={isStudent ? "placement-detail-page student-portal-page" : isCoordinator ? "placement-detail-page coordinator-workspace coordinator-placement-detail-page" : "placement-detail-page"}>
       <Link
         to="/placements"
         className='placement-detail-mb-4-1'
