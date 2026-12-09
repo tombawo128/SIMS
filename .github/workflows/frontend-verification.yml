@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - backend-hardening
+      - fix/phase-a-placement-workflows-ci-dec-2026
   pull_request:
     branches:
       - main
