@@ -162,9 +162,9 @@ export function People() {
           <Search className='people-pointer-events-none-1' />
           <Input
             className='people-pl-9-1'
+            aria-label="Search people by name or email"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-           
           />
         </div>
       </div>
