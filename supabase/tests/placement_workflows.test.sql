@@ -1,4 +1,4 @@
--- Regression coverage for the student-to-faculty placement workflow and
+-- CI rerun: regression coverage for the student-to-faculty placement workflow and
 -- the automatic final-grade contract used by the frontend.
 begin;
 create extension if not exists pgtap;
