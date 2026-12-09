@@ -146,6 +146,9 @@ select is(
   'weekly rating calculates and persists the average rubric score'
 );
 
+select set_config('request.jwt.claim.sub', '99999999-9999-4999-8999-999999999012', true);
+select set_config('request.jwt.claims', '{"sub":"99999999-9999-4999-8999-999999999012","role":"authenticated"}', true);
+
 select throws_ok(
   $ select public.rate_weekly_log(
        '77777777-7777-4777-8777-777777770001',
