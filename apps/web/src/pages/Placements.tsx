@@ -99,7 +99,7 @@ export function Placements() {
             className='placements-pl-9-1'
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search placements"
+           
           />
         </div>
       </div>
