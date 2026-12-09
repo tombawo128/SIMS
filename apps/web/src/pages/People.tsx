@@ -164,7 +164,7 @@ export function People() {
             className='people-pl-9-1'
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search by name or email"
+           
           />
         </div>
       </div>
