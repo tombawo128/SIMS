@@ -229,18 +229,40 @@ export function WorkspaceAnalytics() {
         </div>
       </header>
 
-      <section className="analytics-v2__filters" aria-label="Analytics filters">
-        <div className="analytics-v2__section-heading">
-          <div><span>REPORT SCOPE</span><h2>Filter your analytics</h2><p>Apply a date range and academic grouping to placement-based reports.</p></div>
-          <button type="button" className="analytics-v2__clear" onClick={() => { setStartDate(''); setEndDate(''); setDepartment('all'); setProgram('all'); }}>Reset filters</button>
+      <section className="analytics-v2__filters analytics-v2__filters--refined" aria-label="Analytics filters">
+        <div className="analytics-v2__filters-header">
+          <div className="analytics-v2__filters-title">
+            <span className="analytics-v2__filters-kicker">REPORT CONFIGURATION</span>
+            <h2>Filter your analytics</h2>
+            <p>Choose the reporting period and academic groups for the data below.</p>
+          </div>
+          <button type="button" className="analytics-v2__clear" onClick={() => { setStartDate(''); setEndDate(''); setDepartment('all'); setProgram('all'); }}>
+            <span aria-hidden="true">↺</span> Clear filters
+          </button>
         </div>
-        <div className="analytics-v2__filter-grid">
-          <label>From date<input type="date" value={startDate} max={endDate || undefined} onChange={(e) => setStartDate(e.target.value)} /></label>
-          <label>To date<input type="date" value={endDate} min={startDate || undefined} onChange={(e) => setEndDate(e.target.value)} /></label>
-          <label>Department<select value={department} onChange={(e) => setDepartment(e.target.value)}><option value="all">All departments</option>{departments.map((d) => <option key={d} value={d}>{d}</option>)}</select></label>
-          <label>Programme<select value={program} onChange={(e) => setProgram(e.target.value)}><option value="all">All programmes</option>{programs.map((p) => <option key={p} value={p}>{p}</option>)}</select></label>
+        <div className="analytics-v2__filter-groups">
+          <div className="analytics-v2__filter-group">
+            <div className="analytics-v2__filter-group-heading">
+              <span className="analytics-v2__filter-index">01</span>
+              <div><strong>Reporting period</strong><small>Choose the placement date range</small></div>
+            </div>
+            <div className="analytics-v2__filter-fields analytics-v2__filter-fields--dates">
+              <label><span>Start date</span><input type="date" value={startDate} max={endDate || undefined} onChange={(e) => setStartDate(e.target.value)} /></label>
+              <label><span>End date</span><input type="date" value={endDate} min={startDate || undefined} onChange={(e) => setEndDate(e.target.value)} /></label>
+            </div>
+          </div>
+          <div className="analytics-v2__filter-group">
+            <div className="analytics-v2__filter-group-heading">
+              <span className="analytics-v2__filter-index">02</span>
+              <div><strong>Academic grouping</strong><small>Narrow results by department or programme</small></div>
+            </div>
+            <div className="analytics-v2__filter-fields">
+              <label><span>Department</span><select value={department} onChange={(e) => setDepartment(e.target.value)}><option value="all">All departments</option>{departments.map((d) => <option key={d} value={d}>{d}</option>)}</select></label>
+              <label><span>Programme</span><select value={program} onChange={(e) => setProgram(e.target.value)}><option value="all">All programmes</option>{programs.map((p) => <option key={p} value={p}>{p}</option>)}</select></label>
+            </div>
+          </div>
         </div>
-        <div className="analytics-v2__filter-footnote">Placement, reporting and academic breakdowns update with these filters. Registered student and supervisor totals are university-wide.</div>
+        <div className="analytics-v2__filter-footnote"><span aria-hidden="true">ⓘ</span><p>These filters update placement, reporting and academic breakdowns. Registered student and supervisor totals remain university-wide.</p></div>
       </section>
 
       <section className="analytics-v2__section">
