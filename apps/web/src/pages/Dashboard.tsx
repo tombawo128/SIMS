@@ -530,7 +530,7 @@ export function Dashboard() {
           <Plus className='dashboard-h-4-1' /> New posting
         </Button>
       </Link>
-    ) : role === 'coordinator' || role === 'faculty_supervisor' ? (
+    ) : role === 'faculty_supervisor' ? (
       <Link to="/placements">
         <Button variant="secondary">View placements</Button>
       </Link>
@@ -745,36 +745,6 @@ export function Dashboard() {
             </>
           ) : (
             <>
-              {role === 'coordinator' && placementsWithoutFaculty.length > 0 ? (
-                <Card>
-                  <CardHeader
-                    title="Placements without a faculty supervisor"
-                    description="Assign a faculty supervisor to keep supervision on track."
-                  />
-                  <div className='dashboard-divide-y-1'>
-                    {placementsWithoutFaculty.map((placement) => (
-                      <Link
-                        key={placement.id}
-                        to={`/placements/${placement.id}`}
-                        className='dashboard-flex-1'
-                      >
-                        <div>
-                          <p className='dashboard-text-sm-1'>
-                            {placement.student?.full_name ?? 'Student'}
-                          </p>
-                          <p className='dashboard-text-xs-2'>
-                            {placement.company?.name} · {placement.posting?.title}
-                          </p>
-                        </div>
-                        <Button size="sm" variant="outline">
-                          Assign
-                        </Button>
-                      </Link>
-                    ))}
-                  </div>
-                </Card>
-              ) : null}
-
               <Card>
                 <CardHeader
                   title="Recent applications"
@@ -834,12 +804,6 @@ export function Dashboard() {
                   <>
                     <QuickLink to="/manage/postings" icon={<Briefcase className='dashboard-h-4-1' />} label="Manage postings" />
                     <QuickLink to="/applications" icon={<FileCheck2 className='dashboard-h-4-1' />} label="Review applications" />
-                    <QuickLink to="/placements" icon={<ClipboardList className='dashboard-h-4-1' />} label="Placements" />
-                  </>
-                ) : role === 'coordinator' ? (
-                  <>
-                    <QuickLink to="/people" icon={<Users className='dashboard-h-4-1' />} label="Students & faculty" />
-                    <QuickLink to="/applications" icon={<FileCheck2 className='dashboard-h-4-1' />} label="Applications" />
                     <QuickLink to="/placements" icon={<ClipboardList className='dashboard-h-4-1' />} label="Placements" />
                   </>
                 ) : (
