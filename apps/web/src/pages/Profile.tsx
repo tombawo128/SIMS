@@ -154,7 +154,7 @@ export function ProfilePage() {
   };
 
   return (
-    <section className="profile-page profile-workspace">
+    <section className={profile.role === "coordinator" ? "profile-page profile-workspace coordinator-workspace" : "profile-page profile-workspace"}>
       <section className="page-hero profile-hero profile-workspace__hero">
         <div className="profile-hero__identity">
           <Avatar name={profile.full_name} className="profile-workspace__avatar" />
