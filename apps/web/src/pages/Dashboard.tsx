@@ -95,9 +95,6 @@ export function Dashboard() {
     ['submitted', 'under_review', 'shortlisted'].includes(application.status),
   );
   const activePlacement = (placements.data ?? []).find((placement) => placement.status === 'active');
-  const placementsWithoutFaculty = (placements.data ?? []).filter(
-    (placement) => placement.status === 'active' && !placement.faculty_supervisor_id,
-  );
   const unreadNotifications = (notifications.data ?? []).filter(
     (notification: AppNotification) => !notification.read_at,
   ).length;
