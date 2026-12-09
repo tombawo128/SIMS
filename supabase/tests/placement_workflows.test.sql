@@ -150,11 +150,11 @@ select set_config('request.jwt.claim.sub', '99999999-9999-4999-8999-999999999012
 select set_config('request.jwt.claims', '{"sub":"99999999-9999-4999-8999-999999999012","role":"authenticated"}', true);
 
 select throws_ok(
-  $ select public.rate_weekly_log(
+  $placement_test$ select public.rate_weekly_log(
        '77777777-7777-4777-8777-777777770001',
        '{"professionalism":4,"technical_skill":4,"communication":4,"initiative":4}'::jsonb,
        'Unauthorised rating attempt.'
-     ) $,
+     ) $placement_test$,
   'P0001',
   'Only the assigned university faculty supervisor can rate this weekly report',
   'unassigned faculty cannot rate another supervisor weekly report'
@@ -219,7 +219,7 @@ select is(
 );
 
 select throws_ok(
-  $ select public.record_grade(
+  $placement_test$ select public.record_grade(
        '66666666-6666-4666-8666-666666660001',
        'Duplicate grade attempt.'
      ) $,
