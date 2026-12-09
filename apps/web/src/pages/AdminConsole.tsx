@@ -166,7 +166,7 @@ export function ActivityLogs() {
     </div>
     <Card className="admin-console-panel">
       <div className="admin-console-toolbar">
-        <div className="admin-console-search"><Search size={17} /><Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search actions, entities, IDs or metadata…" aria-label="Search activity logs" /></div>
+        <div className="admin-console-search"><Search size={17} /><Input value={search} onChange={(event) => setSearch(event.target.value)} aria-label="Search activity logs" /></div>
         <select className="admin-console-select" value={entity} onChange={(event) => setEntity(event.target.value)} aria-label="Filter by entity"><option value="all">All entities</option>{entities.map((value) => <option key={value} value={value}>{value.replaceAll('_', ' ')}</option>)}</select>
         <Button size="sm" variant="secondary" onClick={exportRows} disabled={!filtered.length}><Download size={15} /> Export CSV</Button>
         <Button size="sm" variant="secondary" onClick={() => void logs.refetch()}><RefreshCw size={15} /> Refresh</Button>
