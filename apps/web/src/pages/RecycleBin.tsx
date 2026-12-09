@@ -68,7 +68,7 @@ export function RecycleBin() {
 
     <Card className="admin-console-panel admin-console-recycle-panel">
       <div className="admin-console-toolbar">
-        <div className="admin-console-search"><Search size={17} /><Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search archived records…" aria-label="Search archived records" /></div>
+        <div className="admin-console-search"><Search size={17} /><Input value={search} onChange={(event) => setSearch(event.target.value)} aria-label="Search archived records" /></div>
         <select className="admin-console-select" value={filter} onChange={(event) => setFilter(event.target.value as EntityFilter)} aria-label="Filter archived records">
           <option value="all">All record types</option><option value="user">User accounts</option><option value="university">Universities</option><option value="company">Companies</option>
         </select>
