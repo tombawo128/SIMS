@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap;
 
-select plan(20);
+select plan(19);
 
 select is(
   to_regclass('public.faculty_supervisor_requests') is not null,
