@@ -222,7 +222,7 @@ select throws_ok(
   $placement_test$ select public.record_grade(
        '66666666-6666-4666-8666-666666660001',
        'Duplicate grade attempt.'
-     ) $,
+     ) $placement_test$,
   'P0001',
   'A final grade has already been recorded',
   'completed placement cannot be graded a second time'
