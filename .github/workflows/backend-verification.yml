@@ -7,6 +7,7 @@ on:
       - backend-hardening
       - fix/phase-two-completion
       - fix/issue-27-egress-ci-test-ready
+      - fix/phase-a-placement-workflows-dec-2026
   pull_request:
     branches:
       - main
