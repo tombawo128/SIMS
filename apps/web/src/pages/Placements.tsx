@@ -97,9 +97,9 @@ export function Placements() {
           <Search className='placements-pointer-events-none-1' />
           <Input
             className='placements-pl-9-1'
+            aria-label="Search placements"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-           
           />
         </div>
       </div>
