@@ -92,6 +92,8 @@ Deno.test('integration API tenant resolution rejects unknown types and missing t
     ['unknown', 'university-1', 'company-1'],
     ['university', null, 'company-1'],
     ['company', 'university-1', null],
+    ['university', 'university-1', 'company-1'],
+    ['company', 'university-1', 'company-1'],
     [null, 'university-1', 'company-1'],
   ] as const) {
     if (resolveIntegrationTenant(type, universityId, companyId) !== null) {
