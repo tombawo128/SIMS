@@ -43,7 +43,7 @@ Deno.serve(async (req: Request) => {
   const hash = await sha256(token);
   const { data: key, error: keyError } = await admin.from('integration_api_keys')
     .select('id,integration_id,scopes,expires_at,revoked_at').eq('key_hash', hash).maybeSingle();
-  if (keyError || !isIntegrationApiKeyUsable(key)) {
+  if (keyError || !key || !isIntegrationApiKeyUsable(key)) {
     return json({ error: 'Invalid, expired or revoked API key' }, 401);
   }
   const { data: connection } = await admin.from('integration_connections')
