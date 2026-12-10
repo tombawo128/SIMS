@@ -97,16 +97,21 @@ Deno.serve(async (req: Request) => {
   if (!url || !serviceKey) return json({ error: 'Webhook worker is not configured' }, 500);
   const admin = createClient(url, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
 
-  const body = await req.json().catch(() => ({})) as { limit?: number };
-  const limit = Number.isFinite(body.limit) ? Math.max(1, Math.min(25, Math.floor(body.limit!))) : 10;
-  const { data: deliveries, error } = await admin.rpc('claim_integration_webhook_deliveries', { p_limit: limit });
-  if (error) return json({ error: 'Could not claim webhook deliveries' }, 500);
-
+  // Validate and construct the proxy client before claiming any rows. A bad proxy
+  // configuration must never strand deliveries in the processing state.
   let egressClient: Deno.HttpClient;
   try {
     egressClient = createWebhookEgressClient(egressProxyUrl);
   } catch {
     return json({ error: 'Connection-time webhook egress proxy configuration is invalid' }, 503);
+  }
+
+  const body = await req.json().catch(() => ({})) as { limit?: number };
+  const limit = Number.isFinite(body.limit) ? Math.max(1, Math.min(25, Math.floor(body.limit!))) : 10;
+  const { data: deliveries, error } = await admin.rpc('claim_integration_webhook_deliveries', { p_limit: limit });
+  if (error) {
+    egressClient.close();
+    return json({ error: 'Could not claim webhook deliveries' }, 500);
   }
 
   let delivered = 0;
