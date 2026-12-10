@@ -11,7 +11,7 @@ create or replace function public.assign_faculty_supervisor(
 returns void
 language plpgsql
 security definer
-set search_path to 'public'
+set search_path = ''
 as $function$
 declare
   v_placement public.placements%rowtype;
@@ -76,7 +76,7 @@ returns jsonb
 language plpgsql
 stable
 security definer
-set search_path to 'public'
+set search_path = ''
 as $function$
 begin
   if public.auth_role() is distinct from 'faculty_supervisor'::public.user_role then
@@ -105,7 +105,7 @@ create or replace function public.review_weekly_log(
 returns void
 language plpgsql
 security definer
-set search_path to 'public'
+set search_path = ''
 as $function$
 declare
   v_log public.weekly_logs%rowtype;
