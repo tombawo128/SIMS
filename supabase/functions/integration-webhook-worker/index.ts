@@ -99,14 +99,19 @@ Deno.serve(async (req: Request) => {
 
   const body = await req.json().catch(() => ({})) as { limit?: number };
   const limit = Number.isFinite(body.limit) ? Math.max(1, Math.min(25, Math.floor(body.limit!))) : 10;
-  const { data: deliveries, error } = await admin.rpc('claim_integration_webhook_deliveries', { p_limit: limit });
-  if (error) return json({ error: 'Could not claim webhook deliveries' }, 500);
-
+  // Validate and construct the outbound client before claiming deliveries. A bad proxy
+  // configuration must not strand newly claimed rows until their lease expires.
   let egressClient: Deno.HttpClient;
   try {
     egressClient = createWebhookEgressClient(egressProxyUrl);
   } catch {
     return json({ error: 'Connection-time webhook egress proxy configuration is invalid' }, 503);
+  }
+
+  const { data: deliveries, error } = await admin.rpc('claim_integration_webhook_deliveries', { p_limit: limit });
+  if (error) {
+    egressClient.close();
+    return json({ error: 'Could not claim webhook deliveries' }, 500);
   }
 
   let delivered = 0;
