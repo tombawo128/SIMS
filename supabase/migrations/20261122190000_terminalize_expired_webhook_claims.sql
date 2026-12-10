@@ -30,10 +30,13 @@ begin
     select d.id
     from public.integration_webhook_deliveries d
     join public.integration_webhooks w on w.id = d.webhook_id
+    join public.integration_connections c on c.id = w.integration_id
     where d.status in ('pending', 'processing')
       and d.next_attempt_at <= pg_catalog.now()
       and d.attempts < 8
       and w.status = 'active'
+      -- Suspended tenant integrations must not drain previously queued payloads.
+      and c.status = 'active'
     order by d.next_attempt_at, d.created_at
     for update of d skip locked
     limit greatest(1, least(coalesce(p_limit, 10), 25))
