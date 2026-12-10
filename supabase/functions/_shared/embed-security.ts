@@ -36,10 +36,10 @@ export function resolveEmbedTenant(
   universityId: unknown,
   companyId: unknown,
 ): { organizationType: 'university' | 'company'; id: string } | null {
-  if (organizationType === 'university' && typeof universityId === 'string' && universityId.length > 0) {
+  if (organizationType === 'university' && typeof universityId === 'string' && universityId.length > 0 && (companyId === null || companyId === undefined)) {
     return { organizationType: 'university', id: universityId };
   }
-  if (organizationType === 'company' && typeof companyId === 'string' && companyId.length > 0) {
+  if (organizationType === 'company' && typeof companyId === 'string' && companyId.length > 0 && (universityId === null || universityId === undefined)) {
     return { organizationType: 'company', id: companyId };
   }
   return null;
