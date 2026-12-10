@@ -1,6 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from '../_shared/cors.ts';
-import { extractIntegrationApiKey, hasIntegrationApiScope, isIntegrationApiKeyUsable, parseIntegrationApiLimit, requiredIntegrationApiScope } from '../_shared/integration-api-security.ts';
+import { extractIntegrationApiKey, hasIntegrationApiScope, isIntegrationApiKeyUsable, parseIntegrationApiLimit, requiredIntegrationApiScope, resolveIntegrationTenant } from '../_shared/integration-api-security.ts';
 
 function json(body: unknown, status = 200, extraHeaders: Record<string, string> = {}) {
   return new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, ...extraHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -51,11 +51,15 @@ Deno.serve(async (req: Request) => {
     .eq('id', key.integration_id).maybeSingle();
   if (!connection || connection.status !== 'active') return json({ error: 'Integration connection is suspended' }, 403);
 
-  const isUniversity = connection.organization_type === 'university';
-  const tenantId = isUniversity ? connection.university_id : connection.company_id;
-  if (!tenantId) return json({ error: 'Integration tenant configuration is invalid' }, 403);
-  const tenantTable = isUniversity ? 'universities' : 'companies';
-  const { data: tenant } = await admin.from(tenantTable).select('id,name,status,deleted_at')
+  const tenantConfig = resolveIntegrationTenant(
+    connection.organization_type,
+    connection.university_id,
+    connection.company_id,
+  );
+  if (!tenantConfig) return json({ error: 'Integration tenant configuration is invalid' }, 403);
+  const isUniversity = tenantConfig.organizationType === 'university';
+  const tenantId = tenantConfig.id;
+  const { data: tenant } = await admin.from(tenantConfig.table).select('id,name,status,deleted_at')
     .eq('id', tenantId).maybeSingle();
   if (!tenant || tenant.status !== 'active' || tenant.deleted_at) return json({ error: 'Organisation is not active' }, 403);
 
