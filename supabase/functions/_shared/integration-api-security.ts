@@ -12,7 +12,7 @@ const SCOPE_BY_PATH: Record<string, string> = {
 };
 
 export function extractIntegrationApiKey(authorization: string | null): string | null {
-  const token = (authorization ?? '').replace(/^Bearer\\s+/i, '').trim();
+  const token = (authorization ?? '').replace(/^Bearer\s+/i, '').trim();
   return token.startsWith('sims_live_') ? token : null;
 }
 
