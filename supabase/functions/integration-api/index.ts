@@ -1,5 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from '../_shared/cors.ts';
+import { extractIntegrationApiKey, hasIntegrationApiScope, isIntegrationApiKeyUsable, parseIntegrationApiLimit, requiredIntegrationApiScope, resolveIntegrationTenant } from '../_shared/integration-api-security.ts';
 
 function json(body: unknown, status = 200, extraHeaders: Record<string, string> = {}) {
   return new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, ...extraHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
@@ -35,14 +36,14 @@ Deno.serve(async (req: Request) => {
   const url = Deno.env.get('SUPABASE_URL');
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
   if (!url || !serviceKey) return json({ error: 'Integration API is not configured' }, 500);
-  const token = (req.headers.get('Authorization') ?? '').replace(/^Bearer\s+/i, '').trim();
-  if (!token.startsWith('sims_live_')) return json({ error: 'A valid SIMS integration API key is required' }, 401);
+  const token = extractIntegrationApiKey(req.headers.get('Authorization'));
+  if (!token) return json({ error: 'A valid SIMS integration API key is required' }, 401);
 
   const admin = createClient(url, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
   const hash = await sha256(token);
   const { data: key, error: keyError } = await admin.from('integration_api_keys')
     .select('id,integration_id,scopes,expires_at,revoked_at').eq('key_hash', hash).maybeSingle();
-  if (keyError || !key || key.revoked_at || (key.expires_at && new Date(key.expires_at).getTime() <= Date.now())) {
+  if (keyError || !key || !isIntegrationApiKeyUsable(key)) {
     return json({ error: 'Invalid, expired or revoked API key' }, 401);
   }
   const { data: connection } = await admin.from('integration_connections')
@@ -50,11 +51,15 @@ Deno.serve(async (req: Request) => {
     .eq('id', key.integration_id).maybeSingle();
   if (!connection || connection.status !== 'active') return json({ error: 'Integration connection is suspended' }, 403);
 
-  const isUniversity = connection.organization_type === 'university';
-  const tenantId = isUniversity ? connection.university_id : connection.company_id;
-  if (!tenantId) return json({ error: 'Integration tenant configuration is invalid' }, 403);
-  const tenantTable = isUniversity ? 'universities' : 'companies';
-  const { data: tenant } = await admin.from(tenantTable).select('id,name,status,deleted_at')
+  const tenantConfig = resolveIntegrationTenant(
+    connection.organization_type,
+    connection.university_id,
+    connection.company_id,
+  );
+  if (!tenantConfig) return json({ error: 'Integration tenant configuration is invalid' }, 403);
+  const isUniversity = tenantConfig.organizationType === 'university';
+  const tenantId = tenantConfig.id;
+  const { data: tenant } = await admin.from(tenantConfig.table).select('id,name,status,deleted_at')
     .eq('id', tenantId).maybeSingle();
   if (!tenant || tenant.status !== 'active' || tenant.deleted_at) return json({ error: 'Organisation is not active' }, 403);
 
@@ -73,15 +78,9 @@ Deno.serve(async (req: Request) => {
   await admin.from('integration_api_keys').update({ last_used_at: new Date().toISOString() }).eq('id', key.id);
 
   const path = new URL(req.url).pathname.replace(/^\/functions\/v1\/integration-api/, '').replace(/\/$/, '') || '/';
-  const scopeByPath: Record<string, string> = {
-    '/v1/organisation': 'organisation:read',
-    '/v1/opportunities': 'opportunities:read',
-    '/v1/applications': 'applications:read',
-    '/v1/placements': 'placements:read',
-  };
-  const requiredScope = scopeByPath[path];
+  const requiredScope = requiredIntegrationApiScope(path);
   if (!requiredScope) return json({ error: 'Endpoint not found' }, 404);
-  if (!key.scopes.includes(requiredScope)) {
+  if (!hasIntegrationApiScope(key.scopes, requiredScope)) {
     await recordApiRequest(admin, {
       keyId: key.id, integrationId: connection.id, path, tenantType: connection.organization_type,
       tenantId, statusCode: 403,
@@ -97,8 +96,7 @@ Deno.serve(async (req: Request) => {
     return json({ data: { id: tenant.id, name: tenant.name, type: connection.organization_type, connection: connection.name } });
   }
 
-  const limitParam = Number(new URL(req.url).searchParams.get('limit') ?? '50');
-  const limit = Number.isFinite(limitParam) ? Math.min(Math.max(Math.floor(limitParam), 1), 100) : 50;
+  const limit = parseIntegrationApiLimit(new URL(req.url).searchParams.get('limit'));
   if (path === '/v1/opportunities') {
     const fields = 'id,title,type,description,requirements,location,is_remote,duration_months,stipend,deadline,status,created_at';
     if (!isUniversity) {

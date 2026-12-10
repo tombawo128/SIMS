@@ -3,6 +3,7 @@ import {
   isEmbedRequestOriginAllowed,
   normalizeAllowedEmbedOrigins,
   isPostingVisibleToEmbed,
+  resolveEmbedTenant,
 } from './embed-security.ts';
 
 Deno.test('embed origin normalization accepts only exact HTTPS origins', () => {
@@ -71,4 +72,26 @@ Deno.test('university embeds expose global postings and only that university map
   if (!isPostingVisibleToEmbed(selectedForA, 'university', 'university-a', mapped)) throw new Error('Mapped selected posting should be visible');
   if (isPostingVisibleToEmbed(selectedForB, 'university', 'university-a', mapped)) throw new Error('Posting selected for another university leaked');
   if (isPostingVisibleToEmbed(draft, 'university', 'university-a', mapped)) throw new Error('Draft posting leaked');
+});
+
+
+Deno.test('embed tenant resolution rejects unknown organization types and mismatched tenant IDs', () => {
+  if (resolveEmbedTenant('company', null, 'company-a')?.id !== 'company-a') {
+    throw new Error('Company embed must resolve to its company tenant');
+  }
+  if (resolveEmbedTenant('university', 'university-a', null)?.id !== 'university-a') {
+    throw new Error('University embed must resolve to its university tenant');
+  }
+  for (const [type, universityId, companyId] of [
+    ['unknown', 'university-a', 'company-a'],
+    ['company', 'university-a', null],
+    ['university', null, 'company-a'],
+    ['university', 'university-a', 'company-a'],
+    ['company', 'university-a', 'company-a'],
+    [null, 'university-a', 'company-a'],
+  ] as const) {
+    if (resolveEmbedTenant(type, universityId, companyId) !== null) {
+      throw new Error('Invalid embed tenant configuration must fail closed');
+    }
+  }
 });
