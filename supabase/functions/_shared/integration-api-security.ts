@@ -33,10 +33,10 @@ export function resolveIntegrationTenant(
   universityId: unknown,
   companyId: unknown,
 ): { organizationType: 'university' | 'company'; table: 'universities' | 'companies'; id: string } | null {
-  if (organizationType === 'university' && typeof universityId === 'string' && universityId.length > 0) {
+  if (organizationType === 'university' && typeof universityId === 'string' && universityId.length > 0 && (companyId === null || companyId === undefined)) {
     return { organizationType: 'university', table: 'universities', id: universityId };
   }
-  if (organizationType === 'company' && typeof companyId === 'string' && companyId.length > 0) {
+  if (organizationType === 'company' && typeof companyId === 'string' && companyId.length > 0 && (universityId === null || universityId === undefined)) {
     return { organizationType: 'company', table: 'companies', id: companyId };
   }
   return null;
