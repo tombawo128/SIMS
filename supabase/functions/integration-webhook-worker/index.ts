@@ -108,7 +108,7 @@ Deno.serve(async (req: Request) => {
 
   const body = await req.json().catch(() => ({})) as { limit?: number };
   const limit = Number.isFinite(body.limit) ? Math.max(1, Math.min(25, Math.floor(body.limit!))) : 10;
-  let deliveries: Array<Record<string, unknown>> | null = null;
+  let deliveries: any = null;
   try {
     const claimResult = await admin.rpc('claim_integration_webhook_deliveries', { p_limit: limit });
     if (claimResult.error) {
