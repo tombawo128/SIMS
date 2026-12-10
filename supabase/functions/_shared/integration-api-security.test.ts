@@ -4,6 +4,7 @@ import {
   isIntegrationApiKeyUsable,
   parseIntegrationApiLimit,
   requiredIntegrationApiScope,
+  resolveIntegrationTenant,
 } from './integration-api-security.ts';
 
 Deno.test('integration API key extraction accepts the expected bearer token only', () => {
@@ -76,5 +77,25 @@ Deno.test('integration API pagination limit defaults and clamps safely', () => {
   for (const [input, expected] of cases) {
     const actual = parseIntegrationApiLimit(input);
     if (actual !== expected) throw new Error(`Limit ${String(input)} expected ${expected}, received ${actual}`);
+  }
+});
+
+
+Deno.test('integration API tenant resolution rejects unknown types and missing tenant IDs', () => {
+  if (resolveIntegrationTenant('university', 'university-1', null)?.table !== 'universities') {
+    throw new Error('University connection must resolve only to its university tenant');
+  }
+  if (resolveIntegrationTenant('company', null, 'company-1')?.table !== 'companies') {
+    throw new Error('Company connection must resolve only to its company tenant');
+  }
+  for (const [type, universityId, companyId] of [
+    ['unknown', 'university-1', 'company-1'],
+    ['university', null, 'company-1'],
+    ['company', 'university-1', null],
+    [null, 'university-1', 'company-1'],
+  ] as const) {
+    if (resolveIntegrationTenant(type, universityId, companyId) !== null) {
+      throw new Error('Invalid tenant configuration must fail closed');
+    }
   }
 });
