@@ -158,11 +158,10 @@ Deno.serve(async (req: Request) => {
         continue;
       }
 
-      const terminal = delivery.attempts >= 8;
-      const delaySeconds = Math.min(3600, 15 * (2 ** Math.max(0, delivery.attempts - 1)));
+      const retry = getWebhookRetryTransition(delivery.attempts);
       const updateResult = await updateClaimedWebhookDelivery(admin, delivery.id, delivery.attempts, {
-        status: terminal ? 'failed' : 'pending',
-        next_attempt_at: new Date(Date.now() + delaySeconds * 1000).toISOString(),
+        status: retry.status,
+        next_attempt_at: retry.nextAttemptAt,
         last_status_code: statusCode,
         last_error: errorMessage,
       });
