@@ -28,6 +28,20 @@ export function isIntegrationApiKeyUsable(
   return true;
 }
 
+export function resolveIntegrationTenant(
+  organizationType: unknown,
+  universityId: unknown,
+  companyId: unknown,
+): { organizationType: 'university' | 'company'; table: 'universities' | 'companies'; id: string } | null {
+  if (organizationType === 'university' && typeof universityId === 'string' && universityId.length > 0) {
+    return { organizationType: 'university', table: 'universities', id: universityId };
+  }
+  if (organizationType === 'company' && typeof companyId === 'string' && companyId.length > 0) {
+    return { organizationType: 'company', table: 'companies', id: companyId };
+  }
+  return null;
+}
+
 export function requiredIntegrationApiScope(path: string): string | null {
   return SCOPE_BY_PATH[path] ?? null;
 }
