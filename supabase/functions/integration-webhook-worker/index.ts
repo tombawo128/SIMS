@@ -97,7 +97,12 @@ Deno.serve(async (req: Request) => {
   if (!url || !serviceKey) return json({ error: 'Webhook worker is not configured' }, 500);
   const admin = createClient(url, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
 
-  const body = await req.json().catch(() => ({})) as { limit?: number };
+  const parsedBody = await req.json().catch(() => ({}));
+  // JSON null, arrays, and primitive payloads are not valid worker options.
+  // Treat them as an empty options object instead of throwing on body.limit.
+  const body = parsedBody && typeof parsedBody === 'object' && !Array.isArray(parsedBody)
+    ? parsedBody as { limit?: number }
+    : {};
   const limit = Number.isFinite(body.limit) ? Math.max(1, Math.min(25, Math.floor(body.limit!))) : 10;
   // Validate and construct the outbound client before claiming deliveries. A bad proxy
   // configuration must not strand newly claimed rows until their lease expires.
