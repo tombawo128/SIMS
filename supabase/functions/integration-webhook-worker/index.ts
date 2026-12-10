@@ -1,6 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { isPublicIpv4, isPublicIpv6 } from '../_shared/webhook-ip.ts';
-import { updateClaimedWebhookDelivery } from '../_shared/webhook-delivery-lease.ts';
+import { getWebhookRetryTransition, updateClaimedWebhookDelivery } from '../_shared/webhook-delivery-lease.ts';
 import { createWebhookEgressClient } from '../_shared/webhook-egress.ts';
 
 function json(body: unknown, status = 200) {
@@ -169,7 +169,7 @@ Deno.serve(async (req: Request) => {
       if (!updateResult.ok) {
         console.error('Could not update failed webhook delivery', delivery.id, updateResult.reason, updateResult.code);
         retrying += 1;
-      } else if (terminal) failed += 1;
+      } else if (retry.terminal) failed += 1;
       else retrying += 1;
     }
 
