@@ -1,6 +1,6 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { isPublicIpv4, isPublicIpv6 } from '../_shared/webhook-ip.ts';
-import { updateClaimedWebhookDelivery } from '../_shared/webhook-delivery-lease.ts';
+import { getWebhookRetryTransition, updateClaimedWebhookDelivery } from '../_shared/webhook-delivery-lease.ts';
 import { createWebhookEgressClient } from '../_shared/webhook-egress.ts';
 
 function json(body: unknown, status = 200) {
@@ -97,16 +97,28 @@ Deno.serve(async (req: Request) => {
   if (!url || !serviceKey) return json({ error: 'Webhook worker is not configured' }, 500);
   const admin = createClient(url, serviceKey, { auth: { autoRefreshToken: false, persistSession: false } });
 
-  const body = await req.json().catch(() => ({})) as { limit?: number };
-  const limit = Number.isFinite(body.limit) ? Math.max(1, Math.min(25, Math.floor(body.limit!))) : 10;
-  const { data: deliveries, error } = await admin.rpc('claim_integration_webhook_deliveries', { p_limit: limit });
-  if (error) return json({ error: 'Could not claim webhook deliveries' }, 500);
-
+  // Validate and construct the proxy client before claiming any rows. A bad proxy
+  // configuration must never strand deliveries in the processing state.
   let egressClient: Deno.HttpClient;
   try {
     egressClient = createWebhookEgressClient(egressProxyUrl);
   } catch {
     return json({ error: 'Connection-time webhook egress proxy configuration is invalid' }, 503);
+  }
+
+  const body = await req.json().catch(() => ({})) as { limit?: number };
+  const limit = Number.isFinite(body.limit) ? Math.max(1, Math.min(25, Math.floor(body.limit!))) : 10;
+  let deliveries: any = null;
+  try {
+    const claimResult = await admin.rpc('claim_integration_webhook_deliveries', { p_limit: limit });
+    if (claimResult.error) {
+      egressClient.close();
+      return json({ error: 'Could not claim webhook deliveries' }, 500);
+    }
+    deliveries = claimResult.data;
+  } catch {
+    egressClient.close();
+    return json({ error: 'Could not claim webhook deliveries' }, 500);
   }
 
   let delivered = 0;
@@ -158,18 +170,17 @@ Deno.serve(async (req: Request) => {
         continue;
       }
 
-      const terminal = delivery.attempts >= 8;
-      const delaySeconds = Math.min(3600, 15 * (2 ** Math.max(0, delivery.attempts - 1)));
+      const retry = getWebhookRetryTransition(delivery.attempts);
       const updateResult = await updateClaimedWebhookDelivery(admin, delivery.id, delivery.attempts, {
-        status: terminal ? 'failed' : 'pending',
-        next_attempt_at: new Date(Date.now() + delaySeconds * 1000).toISOString(),
+        status: retry.status,
+        next_attempt_at: retry.nextAttemptAt,
         last_status_code: statusCode,
         last_error: errorMessage,
       });
       if (!updateResult.ok) {
         console.error('Could not update failed webhook delivery', delivery.id, updateResult.reason, updateResult.code);
         retrying += 1;
-      } else if (terminal) failed += 1;
+      } else if (retry.terminal) failed += 1;
       else retrying += 1;
     }
 
