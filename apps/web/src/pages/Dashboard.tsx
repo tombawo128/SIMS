@@ -95,9 +95,6 @@ export function Dashboard() {
     ['submitted', 'under_review', 'shortlisted'].includes(application.status),
   );
   const activePlacement = (placements.data ?? []).find((placement) => placement.status === 'active');
-  const placementsWithoutFaculty = (placements.data ?? []).filter(
-    (placement) => placement.status === 'active' && !placement.faculty_supervisor_id,
-  );
   const unreadNotifications = (notifications.data ?? []).filter(
     (notification: AppNotification) => !notification.read_at,
   ).length;
@@ -327,6 +324,112 @@ export function Dashboard() {
     );
   }
 
+  if (role === 'coordinator') {
+    const coordinatorPlacements = placements.data ?? [];
+    const activeCoordinatorPlacements = coordinatorPlacements.filter((item) => item.status === 'active');
+    const completedCoordinatorPlacements = coordinatorPlacements.filter((item) => item.status === 'completed');
+    const coordinatorApplications = applications.data ?? [];
+    const unassignedPlacements = coordinatorPlacements.filter((item) => item.status === 'active' && !item.faculty_supervisor_id);
+
+    return (
+      <main className="coordinator-dashboard coordinator-workspace">
+        <section className="coordinator-dashboard__hero">
+          <div className="coordinator-dashboard__hero-copy">
+            <span className="coordinator-eyebrow">UNIVERSITY WORKSPACE</span>
+            <h1>University overview</h1>
+            <p>Coordinate students, faculty supervision and internship outcomes across {profile.university?.name ?? 'your university'}.</p>
+            <div className="coordinator-dashboard__hero-actions">
+              <Link to="/people" className="coordinator-action coordinator-action--primary"><Users size={16} /> Manage university people <ArrowRight size={16} /></Link>
+              <Link to="/analytics" className="coordinator-action coordinator-action--secondary">View analytics</Link>
+            </div>
+          </div>
+          <div className="coordinator-dashboard__hero-aside">
+            <span>SUPERVISION STATUS</span>
+            <strong>{universityStats.isLoading ? '—' : universityStats.data?.placements_without_faculty ?? 0}</strong>
+            <p>Active placements still needing a faculty supervisor</p>
+            <Link to="/placements">Review placement assignments <ArrowRight size={14} /></Link>
+          </div>
+        </section>
+
+        {universityStats.isError ? <Alert tone="danger" title="University metrics could not be loaded"><Button size="sm" variant="secondary" onClick={() => void universityStats.refetch()}>Retry metrics</Button></Alert> : null}
+        {applications.isError || placements.isError ? <Alert tone="danger" title="Some workspace records could not be loaded"><Button size="sm" variant="secondary" onClick={() => { void applications.refetch(); void placements.refetch(); }}>Retry records</Button></Alert> : null}
+
+        <section className="coordinator-dashboard__metrics" aria-label="University performance metrics">
+          <StatCard label="Students" value={universityStats.isLoading || universityStats.isError ? '—' : universityStats.data?.students ?? 0} hint="Students in this university" icon={<Users />} />
+          <StatCard label="Faculty supervisors" value={universityStats.isLoading || universityStats.isError ? '—' : universityStats.data?.faculty ?? 0} hint="Available academic supervisors" icon={<GraduationCap />} />
+          <StatCard label="Active placements" value={universityStats.isLoading || universityStats.isError ? '—' : universityStats.data?.active_placements ?? 0} hint="Currently in progress" icon={<ClipboardList />} />
+          <StatCard label="Pending applications" value={universityStats.isLoading || universityStats.isError ? '—' : universityStats.data?.pending_applications ?? 0} hint="Awaiting company decisions" icon={<FileCheck2 />} />
+          <StatCard label="Unassigned placements" value={universityStats.isLoading || universityStats.isError ? '—' : universityStats.data?.placements_without_faculty ?? 0} hint="Need faculty assignment" icon={<UserCheck />} />
+          <StatCard label="Completed placements" value={universityStats.isLoading || universityStats.isError ? '—' : universityStats.data?.completed_placements ?? 0} hint="Successfully completed" icon={<GraduationCap />} />
+        </section>
+
+        <div className="coordinator-dashboard__grid">
+          <div className="coordinator-dashboard__main-column">
+            <Card className="coordinator-panel">
+              <CardHeader title="Placement supervision requiring attention" description="Active placements that do not yet have a university faculty supervisor." actions={<Link to="/placements" className="coordinator-panel__link">All placements <ArrowRight size={14} /></Link>} />
+              {placements.isLoading ? <p className="coordinator-panel__state">Loading placement assignments…</p> : unassignedPlacements.length === 0 ? <EmptyState icon={<UserCheck />} title="All active placements are assigned" description="There are no active placements waiting for a faculty supervisor." /> : (
+                <div className="coordinator-record-list">
+                  {unassignedPlacements.slice(0, 5).map((item) => (
+                    <Link to={`/placements/${item.id}`} key={item.id} className="coordinator-record">
+                      <span className="coordinator-record__icon"><UserCheck size={18} /></span>
+                      <span className="coordinator-record__copy"><strong>{item.student?.full_name ?? 'Student'}</strong><small>{item.posting?.title ?? 'Internship'} · {item.company?.name ?? 'Company'}</small></span>
+                      <Badge tone="amber">Unassigned</Badge><ArrowRight size={16} />
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </Card>
+
+            <Card className="coordinator-panel">
+              <CardHeader title="Recent university applications" description="A read-only view of applications submitted by students in your university." actions={<Link to="/applications" className="coordinator-panel__link">View applications <ArrowRight size={14} /></Link>} />
+              {applications.isLoading ? <p className="coordinator-panel__state">Loading applications…</p> : coordinatorApplications.length === 0 ? <EmptyState icon={<FileCheck2 />} title="No applications yet" description="Student applications will appear here as they are submitted." /> : (
+                <div className="coordinator-record-list">
+                  {coordinatorApplications.slice(0, 5).map((item) => (
+                    <div key={item.id} className="coordinator-record">
+                      <span className="coordinator-record__icon"><FileCheck2 size={18} /></span>
+                      <span className="coordinator-record__copy"><strong>{item.student?.full_name ?? 'Student'}</strong><small>{item.posting?.title ?? 'Opportunity'} · {item.company?.name ?? 'Company'}</small></span>
+                      <Badge tone="slate">{APPLICATION_STATUS_LABELS[item.status]}</Badge>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </Card>
+          </div>
+
+          <aside className="coordinator-dashboard__side-column">
+            <Card className="coordinator-panel coordinator-panel--quick">
+              <CardHeader title="Workspace shortcuts" description="Common university coordination tasks." />
+              <div className="coordinator-quick-links">
+                <QuickLink to="/people" icon={<Users />} label="Students & faculty" />
+                <QuickLink to="/placements" icon={<ClipboardList />} label="Placement register" />
+                <QuickLink to="/applications" icon={<FileCheck2 />} label="Application register" />
+                <QuickLink to="/analytics" icon={<GraduationCap />} label="University analytics" />
+                <QuickLink to="/notifications" icon={<BellIcon />} label="Notifications" />
+              </div>
+            </Card>
+            <Card className="coordinator-panel">
+              <CardHeader title="Placement outcomes" description="Current placement status within your university." />
+              <div className="coordinator-outcome-list">
+                <Row label="Active" value={placements.isLoading || placements.isError ? '—' : activeCoordinatorPlacements.length} />
+                <Row label="Completed" value={placements.isLoading || placements.isError ? '—' : completedCoordinatorPlacements.length} />
+                <Row label="Awaiting faculty" value={placements.isLoading || placements.isError ? '—' : unassignedPlacements.length} />
+              </div>
+              <Link to="/analytics" className="coordinator-panel__footer-link">Explore performance reports <ArrowRight size={14} /></Link>
+            </Card>
+            <Card className="coordinator-panel">
+              <CardHeader title="Latest updates" description="Recent account notifications." actions={<Link to="/notifications" className="coordinator-panel__link">View all</Link>} />
+              {notifications.isLoading ? <p className="coordinator-panel__state">Loading updates…</p> : notifications.isError ? <Alert tone="danger" title="Notifications unavailable"><Button size="sm" variant="secondary" onClick={() => void notifications.refetch()}>Retry</Button></Alert> : (notifications.data ?? []).length === 0 ? <p className="coordinator-panel__state">You are up to date. New university updates will appear here.</p> : (
+                <div className="coordinator-record-list coordinator-record-list--compact">
+                  {(notifications.data ?? []).slice(0, 4).map((item) => <Link to={item.link ?? '/notifications'} key={item.id} className="coordinator-notification"><span className={item.read_at ? 'coordinator-notification__dot is-read' : 'coordinator-notification__dot'} /><span><strong>{item.title}</strong><small>{item.body}</small></span></Link>)}
+                </div>
+              )}
+            </Card>
+          </aside>
+        </div>
+      </main>
+    );
+  }
+
   if (String(role) === 'platform_admin') {
     const tenantRows = [
       { label: 'Universities', count: universities.data?.length ?? 0, loading: universities.isLoading, error: universities.isError, to: '/tenants', icon: <GraduationCap className="platform-dashboard__tenant-icon" /> },
@@ -424,7 +527,7 @@ export function Dashboard() {
           <Plus className='dashboard-h-4-1' /> New posting
         </Button>
       </Link>
-    ) : role === 'coordinator' || role === 'faculty_supervisor' ? (
+    ) : role === 'faculty_supervisor' ? (
       <Link to="/placements">
         <Button variant="secondary">View placements</Button>
       </Link>
@@ -639,36 +742,6 @@ export function Dashboard() {
             </>
           ) : (
             <>
-              {role === 'coordinator' && placementsWithoutFaculty.length > 0 ? (
-                <Card>
-                  <CardHeader
-                    title="Placements without a faculty supervisor"
-                    description="Assign a faculty supervisor to keep supervision on track."
-                  />
-                  <div className='dashboard-divide-y-1'>
-                    {placementsWithoutFaculty.map((placement) => (
-                      <Link
-                        key={placement.id}
-                        to={`/placements/${placement.id}`}
-                        className='dashboard-flex-1'
-                      >
-                        <div>
-                          <p className='dashboard-text-sm-1'>
-                            {placement.student?.full_name ?? 'Student'}
-                          </p>
-                          <p className='dashboard-text-xs-2'>
-                            {placement.company?.name} · {placement.posting?.title}
-                          </p>
-                        </div>
-                        <Button size="sm" variant="outline">
-                          Assign
-                        </Button>
-                      </Link>
-                    ))}
-                  </div>
-                </Card>
-              ) : null}
-
               <Card>
                 <CardHeader
                   title="Recent applications"
@@ -728,12 +801,6 @@ export function Dashboard() {
                   <>
                     <QuickLink to="/manage/postings" icon={<Briefcase className='dashboard-h-4-1' />} label="Manage postings" />
                     <QuickLink to="/applications" icon={<FileCheck2 className='dashboard-h-4-1' />} label="Review applications" />
-                    <QuickLink to="/placements" icon={<ClipboardList className='dashboard-h-4-1' />} label="Placements" />
-                  </>
-                ) : role === 'coordinator' ? (
-                  <>
-                    <QuickLink to="/people" icon={<Users className='dashboard-h-4-1' />} label="Students & faculty" />
-                    <QuickLink to="/applications" icon={<FileCheck2 className='dashboard-h-4-1' />} label="Applications" />
                     <QuickLink to="/placements" icon={<ClipboardList className='dashboard-h-4-1' />} label="Placements" />
                   </>
                 ) : (

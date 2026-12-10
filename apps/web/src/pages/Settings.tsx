@@ -117,7 +117,7 @@ export function SettingsPage() {
   const initials = (profile.full_name || profile.email || 'S').split(/[\\s@._-]+/).filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join('');
 
   return (
-    <div className={`${profile.role === "student" ? "settings-page account-settings-page student-portal-page" : "settings-page account-settings-page admin-settings-page"}${displayPreferences.compact ? " is-compact" : ""}${displayPreferences.reduceMotion ? " is-reduced-motion" : ""}`}>
+    <div className={`${profile.role === "student" ? "settings-page account-settings-page student-portal-page" : profile.role === "coordinator" ? "settings-page account-settings-page coordinator-workspace" : "settings-page account-settings-page admin-settings-page"}${displayPreferences.compact ? " is-compact" : ""}${displayPreferences.reduceMotion ? " is-reduced-motion" : ""}`}>
       <style>{`
         .settings-page{max-width:1160px;margin:0 auto;padding-bottom:36px;color:var(--text,#102C4D)}
         .settings-hero{position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:30px 32px;margin-bottom:24px;border:1px solid var(--border,#DCE2E7);border-radius:22px;background:linear-gradient(115deg,#F7FAFC,#F7FAFC 58%,#F7FAFC)}

@@ -260,7 +260,7 @@ export function Layout() {
           'Workspace');
 
   return (
-    <div className={cn("app-shell workspace-shell", sidebarCollapsed && "workspace-shell--sidebar-collapsed")}>
+    <div className={cn("app-shell workspace-shell", profile.role === "coordinator" && "workspace-shell--coordinator", sidebarCollapsed && "workspace-shell--sidebar-collapsed")}>
       <aside className={cn('app-sidebar', 'workspace-sidebar', isPlatformAdmin && 'workspace-sidebar--admin')} aria-label="Primary navigation">
         <SidebarContent />
       </aside>
