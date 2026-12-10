@@ -2,7 +2,7 @@ begin;
 
 create extension if not exists pgtap;
 
-select plan(29);
+select plan(31);
 
 select ok(to_regclass('public.integration_webhooks') is not null, 'webhook configuration table exists');
 select ok(to_regclass('public.integration_webhook_deliveries') is not null, 'webhook delivery outbox exists');
@@ -127,6 +127,32 @@ select is(
   'delivery worker can atomically claim both queued tenant deliveries'
 );
 
+-- A connection can be suspended after events have already been queued.
+-- Those pending payloads must not be claimed after the tenant revokes access.
+insert into public.integration_webhook_deliveries (
+  id, webhook_id, event_type, payload, status, attempts, next_attempt_at
+) values (
+  '88888888-8888-4888-8888-888888880004',
+  '88888888-8888-4888-8888-888888880001',
+  'application.status_changed',
+  '{}'::jsonb,
+  'pending',
+  0,
+  now() - interval '1 minute'
+);
+update public.integration_connections
+set status = 'suspended'
+where id = '77777777-7777-4777-8777-777777770001';
+select is(
+  (select count(*)::integer from public.claim_integration_webhook_deliveries(1)),
+  0,
+  'worker does not claim queued deliveries for a suspended tenant integration'
+);
+select is(
+  (select status from public.integration_webhook_deliveries where id = '88888888-8888-4888-8888-888888880004'),
+  'pending',
+  'queued delivery remains pending while its tenant integration is suspended'
+);
 
 
 -- Retry ceiling: abandoned processing claims must become terminal, not remain stuck.
