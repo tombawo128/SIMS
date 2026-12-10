@@ -86,6 +86,8 @@ Deno.test('embed tenant resolution rejects unknown organization types and mismat
     ['unknown', 'university-a', 'company-a'],
     ['company', 'university-a', null],
     ['university', null, 'company-a'],
+    ['university', 'university-a', 'company-a'],
+    ['company', 'university-a', 'company-a'],
     [null, 'university-a', 'company-a'],
   ] as const) {
     if (resolveEmbedTenant(type, universityId, companyId) !== null) {
