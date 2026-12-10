@@ -1,5 +1,5 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { buildEmbedContentSecurityPolicy, isEmbedRequestOriginAllowed, isPostingVisibleToEmbed, normalizeAllowedEmbedOrigins } from '../_shared/embed-security.ts';
+import { buildEmbedContentSecurityPolicy, isEmbedRequestOriginAllowed, isPostingVisibleToEmbed, normalizeAllowedEmbedOrigins, resolveEmbedTenant } from '../_shared/embed-security.ts';
 
 function escapeHtml(value: unknown) {
   return String(value ?? '').replace(/[&<>"']/g, character => ({
@@ -59,17 +59,22 @@ Deno.serve(async (req: Request) => {
   const allowedOrigins = normalizeAllowedEmbedOrigins(embed.allowed_origins);
   const requestOrigin = req.headers.get('origin');
   if (!isEmbedRequestOriginAllowed(requestOrigin, allowedOrigins)) return html('Origin not allowed', 403);
-  const tenantId = connection.organization_type === 'university' ? connection.university_id : connection.company_id;
-  if (!tenantId) return html('Embed tenant is invalid', 403);
+  const tenantConfig = resolveEmbedTenant(
+    connection.organization_type,
+    connection.university_id,
+    connection.company_id,
+  );
+  if (!tenantConfig) return html('Embed tenant is invalid', 403);
+  const tenantId = tenantConfig.id;
 
   const fields = 'id,title,description,location,is_remote,deadline,created_at,status,company_id,visibility,company:companies(name)';
   let rows: Array<Record<string, unknown>> = [];
-  if (connection.organization_type === 'company') {
+  if (tenantConfig.organizationType === 'company') {
     const { data, error } = await admin.from('job_postings').select(fields)
       .eq('company_id', tenantId).eq('status', 'published')
       .order('created_at', { ascending: false }).limit(25);
     if (error) return html('Opportunities could not be loaded', 503, allowedOrigins);
-    rows = (data ?? []).filter(item => isPostingVisibleToEmbed(item, 'company', tenantId)).map(item => ({
+    rows = (data ?? []).filter(item => isPostingVisibleToEmbed(item, tenantConfig.organizationType, tenantId)).map(item => ({
       ...item,
       company_name: (item.company as { name?: string } | null)?.name ?? '',
     }));
@@ -90,7 +95,7 @@ Deno.serve(async (req: Request) => {
       selectedPosts = data ?? [];
     }
     rows = [...(publicPosts ?? []), ...selectedPosts]
-      .filter(item => isPostingVisibleToEmbed(item, 'university', tenantId, selectedIds))
+      .filter(item => isPostingVisibleToEmbed(item, tenantConfig.organizationType, tenantId, selectedIds))
       .sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, 25)
       .map(item => ({
         ...item,
