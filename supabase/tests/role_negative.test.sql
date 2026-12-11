@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(21);
+select plan(23);
 
 -- Fixture identities/placements are seeded by the established CI RLS fixture.
 create or replace function public.role_negative_test_as(p_uid uuid)
@@ -111,6 +111,44 @@ reset role;
 select public.role_negative_test_as('99999999-9999-4999-8999-999999999001');
 set local role authenticated;
 select public.set_user_status('99999999-9999-4999-8999-999999999011', 'active');
+
+-- Suspended company administrators retain an authenticated JWT but lose the
+-- active tenant context. Both company workflow RPCs must reject them.
+reset role;
+select public.role_negative_test_as('99999999-9999-4999-8999-999999999001');
+set local role authenticated;
+select public.set_user_status('99999999-9999-4999-8999-999999999041', 'suspended');
+reset role;
+select public.role_negative_test_as('99999999-9999-4999-8999-999999999041');
+set local role authenticated;
+
+select throws_ok(
+  $test$ select public.accept_application(
+       '55555555-5555-4555-8555-555555550004',
+       '99999999-9999-4999-8999-999999999033',
+       '2027-01-01',
+       '2027-03-01'
+     ) $test$,
+  'P0001',
+  'Not authorized to accept applications',
+  'suspended company admin cannot accept applications'
+);
+
+select throws_ok(
+  $test$ select public.review_application(
+       '55555555-5555-4555-8555-555555550004',
+       'under_review',
+       'Suspended company admin cannot review.'
+     ) $test$,
+  'P0001',
+  'Not authorized to review applications',
+  'suspended company admin cannot review applications'
+);
+
+reset role;
+select public.role_negative_test_as('99999999-9999-4999-8999-999999999001');
+set local role authenticated;
+select public.set_user_status('99999999-9999-4999-8999-999999999041', 'active');
 
 reset role;
 select * from finish();
