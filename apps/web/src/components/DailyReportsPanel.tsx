@@ -146,28 +146,28 @@ export function DailyReportsPanel({
   };
 
   return (
-    <div style={{ display: 'grid', gap: 16 }}>
+    <div className="daily-reports-panel">
       {isStudent ? (
-        <Card>
+        <Card className="daily-report-editor">
           <CardHeader title={editingId ? 'Edit daily report' : 'Daily internship report'} description="Record what you worked on each day. Submit the complete week when your entries are ready." />
           {errorText ? <Alert tone="danger">{errorText}</Alert> : null}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))', gap: 12, padding: 16 }}>
+          <div className="daily-report-fields">
             <Field label="Report date" htmlFor="daily-report-date">
               <Input id="daily-report-date" type="date" min={startDate} max={maxReportDate} value={reportDate} disabled={Boolean(editingId) || beforePlacementStart} onChange={(event) => setReportDate(event.target.value)} />
             </Field>
             <Field label="Hours worked" htmlFor="daily-report-hours">
               <Input id="daily-report-hours" type="number" min="0" max="24" step="0.5" value={hours} onChange={(event) => setHours(event.target.value)} />
             </Field>
-            <div style={{ alignSelf: 'end', paddingBottom: 8, fontSize: 13, color: '#64748b' }}>Week {currentWeek} · {weekStatus ? `Weekly status: ${weekStatus.replace('_', ' ')}` : 'Not submitted'}</div>
+            <div className="daily-report-week-context">Week {currentWeek} · {weekStatus ? `Weekly status: ${weekStatus.replace('_', ' ')}` : 'Not submitted'}</div>
           </div>
-          <div style={{ padding: '0 16px 16px', display: 'grid', gap: 12 }}>
+          <div className="daily-report-editor-fields">
             <Field label="Work completed" htmlFor="daily-report-tasks">
               <Textarea id="daily-report-tasks" rows={3} value={tasks} onChange={(event) => setTasks(event.target.value)} placeholder="Describe the tasks, activities, and work completed today." />
             </Field>
             <Field label="Skills or learning outcomes" htmlFor="daily-report-outcomes">
               <Textarea id="daily-report-outcomes" rows={2} value={outcomes} onChange={(event) => setOutcomes(event.target.value)} placeholder="What did you learn or practice?" />
             </Field>
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <div className="daily-report-actions">
               <Button onClick={save} loading={saveReport.isPending} disabled={!canEditWeek || beforePlacementStart || !canAddAnotherDay}><Plus size={16} /> Save daily report</Button>
               {editingId ? <Button variant="secondary" onClick={() => { setEditingId(null); setHours('8'); setTasks(''); setOutcomes(''); setErrorText(''); }}>Cancel edit</Button> : null}
             </div>
@@ -178,7 +178,7 @@ export function DailyReportsPanel({
         </Card>
       ) : null}
 
-      {reportsQuery.isLoading ? <Card>Loading daily reports…</Card> : reportsQuery.isError ? <Alert tone="danger">Could not load daily reports. <Button size="sm" variant="secondary" onClick={() => void reportsQuery.refetch()} loading={reportsQuery.isFetching}>Retry</Button></Alert> : reports.length === 0 ? (
+      {reportsQuery.isLoading ? <Card className="daily-report-loading">Loading daily reports…</Card> : reportsQuery.isError ? <Alert tone="danger">Could not load daily reports. <Button size="sm" variant="secondary" onClick={() => void reportsQuery.refetch()} loading={reportsQuery.isFetching}>Retry</Button></Alert> : reports.length === 0 ? (
         <EmptyState icon={<ClipboardList size={20} />} title="No daily reports yet" description="Daily entries will appear here as the student records their internship activities." />
       ) : grouped.map(([week, entries]) => {
         const status = weeklyLogs.find((log) => log.week_number === week)?.status ?? 'draft';
@@ -189,7 +189,7 @@ export function DailyReportsPanel({
         const weekEnd = weekEndDate.toISOString().slice(0, 10) > endDate ? endDate : weekEndDate.toISOString().slice(0, 10);
         const canSubmitWeek = weekEnd <= today && entries.length >= 3 && entries.length <= 5;
         return (
-          <Card key={week}>
+          <Card key={week} className="daily-report-week-card">
             <CardHeader
               title={`Week ${week} · ${totalHours} hours`}
               description={`${entries.length} of 3–5 required days · ${totalHours} hours · ${status.replace('_', ' ')}`}
@@ -199,19 +199,19 @@ export function DailyReportsPanel({
                 </Button>
               ) : <StatusBadge status={status} label={status.replace('_', ' ')} />}
             />
-            {errorText ? <div style={{ padding: 12 }}><Alert tone="danger">{errorText}</Alert></div> : null}
-            {isStudent && !locked && entries.length < 3 ? <div style={{ padding: '0 16px 12px' }}><Alert tone="warning">Add at least 3 different daily reports before submitting this week. You currently have {entries.length}.</Alert></div> : null}
+            {errorText ? <div className="daily-report-feedback"><Alert tone="danger">{errorText}</Alert></div> : null}
+            {isStudent && !locked && entries.length < 3 ? <div className="daily-report-feedback"><Alert tone="warning">Add at least 3 different daily reports before submitting this week. You currently have {entries.length}.</Alert></div> : null}
             {isStudent && !locked && entries.length > 5 ? <div style={{ padding: '0 16px 12px' }}><Alert tone="danger">A week cannot contain more than 5 daily reports.</Alert></div> : null}
             {isStudent && !locked && !canSubmitWeek && entries.length >= 3 && entries.length <= 5 ? <div style={{ padding: '0 16px 12px' }}><Alert tone="info">You can submit this report after the week ends on {formatDate(weekEnd)}.</Alert></div> : null}
-            <div style={{ display: 'grid', gap: 0 }}>
+            <div className="daily-report-entry-list">
               {entries.map((entry) => (
-                <div key={entry.id} style={{ padding: 16, borderTop: '1px solid #e2e8f0', display: 'grid', gap: 8 }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-                    <strong style={{ display: 'flex', alignItems: 'center', gap: 8 }}><CalendarDays size={15} /> {formatDate(entry.report_date)} · {entry.hours} hours</strong>
+                <div key={entry.id} className="daily-report-entry">
+                  <div className="daily-report-entry-heading">
+                    <strong className="daily-report-entry-date"><CalendarDays size={15} /> {formatDate(entry.report_date)} · {entry.hours} hours</strong>
                     <StatusBadge status={entry.status} label={entry.status.replace('_', ' ')} />
                   </div>
-                  <p style={{ whiteSpace: 'pre-wrap' }}>{entry.tasks}</p>
-                  {entry.learning_outcomes ? <p style={{ color: '#64748b', whiteSpace: 'pre-wrap' }}>Learning: {entry.learning_outcomes}</p> : null}
+                  <p className="daily-report-entry-tasks">{entry.tasks}</p>
+                  {entry.learning_outcomes ? <p className="daily-report-entry-learning">Learning: {entry.learning_outcomes}</p> : null}
                   {entry.supervisor_comment ? <Alert tone={entry.status === 'needs_revision' ? 'warning' : 'info'}>{entry.supervisor_comment}</Alert> : null}
                   {isStudent && !locked && ['draft', 'needs_revision'].includes(entry.status) ? <Button size="sm" variant="secondary" onClick={() => edit(entry)}>Edit entry</Button> : null}
                 </div>
