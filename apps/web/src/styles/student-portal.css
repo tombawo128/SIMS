@@ -327,3 +327,293 @@
   .student-dashboard *::before,
   .student-dashboard *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Phase 3.2 — Student applications */
+.student-applications-page .page-hero,
+.student-placements-page .page-hero,
+.student-placement-detail-page .page-hero {
+  margin-bottom: 22px;
+}
+.student-applications-page .student-application-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+.student-applications-page .student-application-card {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+  padding: 21px;
+  border: 1px solid #E2E9EF;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(16,44,77,.035);
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.student-applications-page .student-application-card:hover {
+  border-color: #B9C6D1;
+  box-shadow: 0 12px 26px rgba(16,44,77,.075);
+  transform: translateY(-2px);
+}
+.student-applications-page .student-application-card__top,
+.student-applications-page .student-application-card__identity,
+.student-applications-page .student-application-card__actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.student-applications-page .student-application-card__identity { justify-content: flex-start; }
+.student-applications-page .student-application-card__identity > div { min-width: 0; }
+.student-applications-page .student-application-card__identity h2 {
+  overflow: hidden;
+  margin: 0;
+  color: #102C4D;
+  font-size: .98rem;
+  font-weight: 850;
+  letter-spacing: -.02em;
+  text-overflow: ellipsis;
+}
+.student-applications-page .student-application-card__identity p {
+  margin: 5px 0 0;
+  color: #718094;
+  font-size: .78rem;
+}
+.student-applications-page .student-application-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #647386;
+  font-size: .72rem;
+}
+.student-applications-page .student-application-card__meta span {
+  padding: 6px 9px;
+  border: 1px solid #E7EDF2;
+  border-radius: 8px;
+  background: #F7FAFC;
+}
+.student-applications-page .student-application-card__actions {
+  justify-content: flex-start;
+  padding-top: 13px;
+  border-top: 1px solid #EDF1F5;
+}
+.student-applications-page .student-application-card__actions > :first-child { margin-right: auto; }
+.student-applications-page .applications-mb-5-1 { margin-bottom: 18px; }
+.student-applications-page :where(button, a):focus-visible,
+.student-placements-page :where(button, a, input):focus-visible,
+.student-placement-detail-page :where(button, a, input, textarea, select):focus-visible {
+  outline: 3px solid #8DA600;
+  outline-offset: 3px;
+}
+
+/* Phase 3.3 — Student placements */
+.student-placements-page .placements-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 13px;
+}
+.student-placements-page .placements-toolbar > div:last-child { width: min(100%, 310px); }
+.student-placements-page .placements-student-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.student-placements-page .placements-student-grid > a {
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid #E2E9EF;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(16,44,77,.035);
+  color: #102C4D;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.student-placements-page .placements-student-grid > a:hover {
+  border-color: #B9C6D1;
+  box-shadow: 0 12px 26px rgba(16,44,77,.075);
+  transform: translateY(-2px);
+}
+.student-placements-page .placements-student-grid > a > div:first-child {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.student-placements-page .placements-student-grid h2 {
+  margin: 5px 0 0;
+  color: #102C4D;
+  font-size: 1.03rem;
+  font-weight: 850;
+  letter-spacing: -.025em;
+}
+.student-placements-page .placements-student-grid > a > p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #647386;
+  font-size: .78rem;
+}
+.student-placements-page .placements-student-grid > a > div:nth-of-type(2) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #EDF1F5;
+}
+.student-placements-page .placements-student-grid > a > div:nth-of-type(2) p:first-child {
+  color: #718094;
+  font-size: .69rem;
+}
+.student-placements-page .placements-student-grid > a > div:nth-of-type(2) p:last-child {
+  margin-top: 5px;
+  color: #102C4D;
+  font-size: .78rem;
+  font-weight: 750;
+}
+.student-placements-page .placements-student-grid > a > p:last-child {
+  justify-content: flex-end;
+  gap: 7px;
+  padding-top: 12px;
+  border-top: 1px solid #EDF1F5;
+  color: #102C4D;
+  font-size: .77rem;
+  font-weight: 800;
+}
+
+/* Phase 3.4 — Weekly reports and placement detail */
+.student-placement-detail-page > a:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #102C4D;
+  font-size: .8rem;
+  font-weight: 800;
+}
+.student-placement-detail-page .placement-detail-mb-6-1 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 13px;
+}
+.student-placement-detail-page .placement-detail-mb-6-1 > * {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #E2E9EF;
+  border-radius: 15px;
+  background: #fff;
+}
+.student-placement-detail-page .placement-detail-mb-6-1 :where(p,span) { overflow-wrap: anywhere; }
+.student-placement-detail-page .placement-detail-mb-6-1 :where(svg) { color: #536900; }
+.student-placement-detail-page .placement-detail-mb-5-1 { margin-bottom: 18px; }
+.student-placement-detail-page .placement-detail-space-y-4-1 { gap: 16px; }
+.student-placement-detail-page .placement-detail-grid-1 { gap: 17px; }
+.student-placement-detail-page .placement-detail-grid-1 > * { min-width: 0; }
+.student-placement-detail-page .placement-detail-grid-1 > .placement-detail-col-span-2-1 { border: 1px solid #E2E9EF; border-radius: 17px; }
+.student-placement-detail-page .placement-detail-flex-4 { gap: 16px; }
+.student-placement-detail-page .placement-detail-grid-3 { gap: 13px; }
+.student-placement-detail-page .placement-detail-grid-3 > div { min-width: 0; overflow-wrap: anywhere; }
+
+/* Daily report editor */
+.student-placement-detail-page .daily-reports-panel {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.student-placement-detail-page .daily-report-editor,
+.student-placement-detail-page .daily-report-week-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #E2E9EF;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(16,44,77,.035);
+}
+.student-placement-detail-page .daily-report-editor > :not(:first-child) { padding-inline: 21px; }
+.student-placement-detail-page .daily-report-fields {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(180px,1fr);
+  align-items: end;
+  gap: 13px;
+  padding: 8px 21px 16px;
+}
+.student-placement-detail-page .daily-report-week-context {
+  padding: 0 0 9px;
+  color: #536900;
+  font-size: .76rem;
+  font-weight: 800;
+}
+.student-placement-detail-page .daily-report-editor-fields {
+  display: grid;
+  gap: 13px;
+  padding: 0 21px 21px;
+}
+.student-placement-detail-page .daily-report-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.student-placement-detail-page .daily-report-feedback { padding: 10px 21px; }
+.student-placement-detail-page .daily-report-entry-list { display: grid; }
+.student-placement-detail-page .daily-report-entry {
+  display: grid;
+  gap: 10px;
+  padding: 17px 21px;
+  border-top: 1px solid #E9EEF3;
+}
+.student-placement-detail-page .daily-report-entry-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.student-placement-detail-page .daily-report-entry-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #102C4D;
+  font-size: .82rem;
+}
+.student-placement-detail-page .daily-report-entry-tasks,
+.student-placement-detail-page .daily-report-entry-learning {
+  margin: 0;
+  color: #40546B;
+  font-size: .8rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.student-placement-detail-page .daily-report-entry-learning { color: #718094; }
+.student-placement-detail-page .daily-report-week-card .card-header { padding: 19px 21px; }
+.student-placement-detail-page .daily-report-week-card .card-header p { color: #718094; }
+
+@media (max-width: 900px) {
+  .student-applications-page .student-application-list,
+  .student-placements-page .placements-student-grid { grid-template-columns: minmax(0,1fr); }
+  .student-placement-detail-page .placement-detail-mb-6-1 { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .student-placement-detail-page .daily-report-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .student-placement-detail-page .daily-report-week-context { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .student-applications-page .student-application-card,
+  .student-placements-page .placements-student-grid > a { padding: 17px; }
+  .student-applications-page .student-application-card__top { align-items: flex-start; flex-direction: column; }
+  .student-applications-page .student-application-card__actions { flex-wrap: wrap; }
+  .student-placements-page .placements-toolbar { align-items: stretch; }
+  .student-placements-page .placements-toolbar > div:last-child { width: 100%; }
+  .student-placements-page .placements-student-grid > a > div:nth-of-type(2) { grid-template-columns: minmax(0,1fr); }
+  .student-placement-detail-page .placement-detail-mb-6-1 { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .student-placement-detail-page .placement-detail-mb-6-1 > * { padding: 13px; }
+  .student-placement-detail-page .daily-report-fields { grid-template-columns: minmax(0,1fr); padding: 8px 16px 14px; }
+  .student-placement-detail-page .daily-report-week-context { grid-column: auto; padding-bottom: 0; }
+  .student-placement-detail-page .daily-report-editor > :not(:first-child) { padding-inline: 16px; }
+  .student-placement-detail-page .daily-report-editor-fields { padding: 0 16px 17px; }
+  .student-placement-detail-page .daily-report-entry { padding: 15px 16px; }
+  .student-placement-detail-page .daily-report-feedback { padding: 9px 16px; }
+  .student-placement-detail-page .daily-report-week-card .card-header { padding: 16px; }
+}
