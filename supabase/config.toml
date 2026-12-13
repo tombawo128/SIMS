@@ -432,3 +432,7 @@ verify_jwt = false
 # The worker authenticates with a dedicated high-entropy header secret.
 [functions.integration-webhook-worker]
 verify_jwt = false
+
+# External integration API uses its scoped SIMS API key as the authentication factor.
+[functions.integration-api]
+verify_jwt = false
