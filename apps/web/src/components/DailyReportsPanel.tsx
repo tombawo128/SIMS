@@ -149,7 +149,7 @@ export function DailyReportsPanel({
     <div className="daily-reports-panel">
       {isStudent ? (
         <Card className="daily-report-editor">
-          <CardHeader title={editingId ? 'Edit daily report' : 'Daily internship report' description="Record what you worked on each day. Submit the complete week when your entries are ready." />
+          <CardHeader title={editingId ? 'Edit daily report' : 'Daily internship report'} description="Record what you worked on each day. Submit the complete week when your entries are ready." />
           {errorText ? <Alert tone="danger">{errorText}</Alert> : null}
           <div className="daily-report-fields">
             <Field label="Report date" htmlFor="daily-report-date">
