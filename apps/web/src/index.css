@@ -38,3 +38,4 @@
 @import './styles/responsive-foundation.css';
 /* Shared workspace theme: Navy #102C4D, Cloud #F7FAFC, Lime #DBFF00. */
 @import './styles/student-portal.css';
+@import './styles/mobile-app-experience.css';
