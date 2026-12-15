@@ -1,0 +1,649 @@
+/* SIMS responsive correction layer — loaded after all legacy/page styles.
+ * Mobile-first presentation fixes only. No routes, roles, queries or workflow rules change.
+ */
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.workspace-shell,
+.workspace-shell *,
+.mobile-nav,
+.mobile-nav *,
+.student-portal-page,
+.student-portal-page * {
+  box-sizing: border-box;
+}
+
+.workspace-shell,
+.workspace-content,
+.workspace-main,
+.workspace-main__inner,
+.app-main,
+.app-main__inner,
+.student-portal-page,
+.student-dashboard {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.workspace-shell :where(img, video, canvas, svg),
+.student-portal-page :where(img, video, canvas) {
+  max-width: 100%;
+}
+
+.workspace-shell :where(input, select, textarea),
+.student-portal-page :where(input, select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.workspace-shell :where(.table-wrap, .table-responsive, .users-table, .admin-recycle-desktop) {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.workspace-shell :where(.table-wrap, .table-responsive, .users-table, .admin-recycle-desktop) table {
+  width: max-content;
+  min-width: 100%;
+}
+
+.workspace-shell :where(.card, .panel, .content-card, .dashboard-card, .stat-card, .admin-workspace-table-card, .users-panel),
+.student-portal-page :where(.card, .settings-card, .settings-aside-card, .student-application-card, .opportunities-grid > a, .placements-student-grid > a, .student-dashboard__panel) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 1023px) {
+  .workspace-content,
+  .workspace-content--admin {
+    width: 100%;
+    padding-left: 0;
+  }
+
+  .workspace-sidebar,
+  .workspace-sidebar--admin {
+    display: none;
+  }
+
+  .mobile-nav {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: block;
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    padding: 0;
+    background: transparent;
+  }
+
+  .mobile-nav__backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgba(9, 25, 43, .58);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+
+  .mobile-nav .mobile-nav__panel,
+  .mobile-nav .mobile-nav__panel--admin {
+    position: relative;
+    display: flex;
+    width: min(20rem, calc(100vw - 36px));
+    max-width: calc(100vw - 36px);
+    min-width: 0;
+    height: 100%;
+    max-height: 100dvh;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 0 22px 22px 0;
+    padding: 0 0 env(safe-area-inset-bottom);
+    background: var(--sims-navy, #102C4D);
+    box-shadow: 18px 0 48px rgba(0, 0, 0, .2);
+  }
+
+  .mobile-nav__close {
+    position: absolute;
+    z-index: 5;
+    top: max(8px, env(safe-area-inset-top));
+    right: 10px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid rgba(255,255,255,.18);
+    background: rgba(255,255,255,.08);
+    color: #fff;
+  }
+
+  .mobile-nav .mobile-nav__panel > .sidebar {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    overflow: hidden;
+    padding-top: max(62px, calc(env(safe-area-inset-top) + 56px));
+  }
+
+  .mobile-nav .mobile-nav__panel > .sidebar .sidebar__tenant {
+    flex: 0 0 auto;
+    margin-top: 0;
+  }
+
+  .mobile-nav .mobile-nav__panel > .sidebar .sidebar__nav {
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 18px;
+  }
+
+  .mobile-nav .mobile-nav__panel > .sidebar .sidebar__footer {
+    flex: 0 0 auto;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  .mobile-nav .mobile-nav__panel > .admin-sidebar {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    min-height: 0;
+    flex: 1 1 auto;
+  }
+
+  .mobile-nav .mobile-nav__panel--admin .admin-sidebar__brand {
+    min-height: 82px;
+    padding-top: max(68px, calc(env(safe-area-inset-top) + 56px));
+  }
+
+  .mobile-nav .mobile-nav__panel--admin .admin-sidebar__navigation {
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: 20px;
+  }
+
+  .mobile-nav .mobile-nav__panel--admin .admin-sidebar__footer {
+    flex: 0 0 auto;
+    padding-bottom: max(17px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 767px) {
+  .workspace-topbar {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 60px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: max(8px, env(safe-area-inset-top)) 12px 8px;
+  }
+
+  .workspace-topbar__left {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .workspace-topbar__left > .layout-fill,
+  .workspace-breadcrumb__role,
+  .workspace-breadcrumb__divider {
+    display: none !important;
+  }
+
+  .workspace-breadcrumb {
+    display: flex;
+    min-width: 0;
+    flex: 1 1 auto;
+    align-items: center;
+  }
+
+  .workspace-breadcrumb strong {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    font-size: .98rem;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .workspace-topbar__right {
+    display: flex;
+    min-width: 0;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .workspace-account {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    flex: 0 0 40px;
+    place-items: center;
+    padding: 3px;
+  }
+
+  .workspace-account > span,
+  .workspace-account > svg {
+    display: none !important;
+  }
+
+  .workspace-account > .avatar {
+    display: grid;
+  }
+
+  .app-header__menu,
+  .bell__button {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    flex: 0 0 40px;
+    place-items: center;
+  }
+
+  .workspace-main,
+  .app-main {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 17px 14px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .workspace-main__inner,
+  .app-main__inner {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .workspace-shell :where(.page-header, .admin-workspace-toolbar, .admin-workspace-table-toolbar) {
+    display: flex;
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .workspace-shell :where(.page-header > *, .admin-workspace-toolbar > *, .admin-workspace-table-toolbar > *) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .workspace-shell :where(.page-header__title, .page-header h1, .page-hero h1, .dashboard-overview h1) {
+    font-size: clamp(1.45rem, 6vw, 1.8rem) !important;
+    line-height: 1.16;
+    overflow-wrap: anywhere;
+  }
+
+  .workspace-shell :where(.page-header__description, .page-header p, .page-hero p) {
+    font-size: .9rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  .workspace-shell :where(.page-hero, .dashboard-overview, .profile-hero, .settings-hero, .admin-workspace-hero, .admin-module-hero, .admin-page-hero) {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 13px;
+    padding: 19px 16px !important;
+    border-radius: 16px !important;
+  }
+
+  .workspace-shell .page-hero__aside {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 0 0;
+    border-top: 1px solid rgba(255,255,255,.22);
+    border-left: 0;
+    text-align: left;
+  }
+
+  .workspace-shell :where(.toolbar-actions, .form-actions, .admin-workspace-toolbar__actions, .page-header__actions, .page-hero__actions) {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .workspace-shell :where(.toolbar-actions > *, .form-actions > *, .admin-workspace-toolbar__actions > *, .page-header__actions > *, .page-hero__actions > *) {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 140px;
+  }
+
+  .workspace-shell :where(button, .btn, .button, [role="button"]) {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 42px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .workspace-shell :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 16px !important;
+  }
+
+  .workspace-shell :where(.form-grid, .form-row, .profile-grid, .settings-grid, .admin-workspace-analytics-grid, .admin-module-grid, .admin-module-summary, .dashboard-main-grid, .dashboard-grid, .dashboard-grid-1, .opportunities-grid, .placements-student-grid, .applications-grid) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .workspace-shell :where(.table-wrap, .table-responsive, .users-table, .admin-recycle-desktop) {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+
+  .workspace-shell :where(.table-wrap, .table-responsive, .users-table, .admin-recycle-desktop) table {
+    width: max-content;
+    min-width: 620px;
+  }
+
+  .workspace-shell :where(.tabs, [role="tablist"]) {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    white-space: nowrap;
+  }
+
+  .workspace-shell :where(.modal, [role="dialog"]) {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top));
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .bell__dropdown {
+    position: fixed;
+    top: calc(64px + env(safe-area-inset-top));
+    right: 10px;
+    left: 10px;
+    width: auto;
+    max-width: none;
+    max-height: calc(100dvh - 78px - env(safe-area-inset-top));
+    overflow: auto;
+  }
+
+  .bell__items,
+  .bell__list {
+    max-height: calc(100dvh - 220px);
+    overflow-y: auto;
+  }
+
+  /* Undo desktop-sized student portal spacing applied later in the legacy cascade. */
+  .student-portal-page,
+  .student-dashboard.student-portal-page {
+    width: 100%;
+    min-height: 0;
+    gap: 17px;
+    margin: 0;
+  }
+
+  .student-portal-page :where(.page-hero, .settings-hero, .dashboard-overview, .profile-hero, .student-dashboard__welcome) {
+    width: 100%;
+    min-height: 0;
+    padding: 19px 16px !important;
+    border-radius: 16px !important;
+  }
+
+  .student-portal-page :where(.card, .settings-card, .settings-aside-card, .student-application-card, .opportunities-grid > a, .placements-student-grid > a, .student-dashboard__panel) {
+    min-width: 0;
+    padding: 16px !important;
+    border-radius: 15px;
+  }
+
+  .student-portal-page :where(.card-header__title, .student-dashboard__panel-heading h2, .settings-card h2, .settings-card h3) {
+    font-size: 1.04rem;
+  }
+
+  .student-portal-page :where(p, li, label, .form-hint, .muted) {
+    font-size: .9rem;
+    line-height: 1.55;
+  }
+
+  .student-portal-page :where(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 16px;
+  }
+
+  .student-portal-page :where(button, .btn) {
+    min-height: 42px;
+    font-size: .88rem;
+  }
+
+  .student-portal-page .student-dashboard__welcome {
+    min-height: 0;
+    padding: 21px 18px !important;
+    gap: 13px;
+  }
+
+  .student-portal-page .student-dashboard__welcome-art {
+    display: none !important;
+  }
+
+  .student-portal-page .student-dashboard__welcome-copy {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .student-portal-page .student-dashboard__welcome h1 {
+    font-size: clamp(1.55rem, 7vw, 1.95rem);
+  }
+
+  .student-portal-page .student-dashboard__welcome-actions {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .student-portal-page .student-dashboard__welcome-actions > * {
+    min-width: 0;
+    flex: 1 1 135px;
+  }
+
+  .student-portal-page .student-dashboard__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    min-height: 0;
+    gap: 9px;
+  }
+
+  .student-portal-page .student-dashboard__stat {
+    min-width: 0;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 8px;
+    padding: 12px 10px !important;
+  }
+
+  .student-portal-page .student-dashboard__stat-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .student-portal-page .student-dashboard__stat > strong {
+    font-size: 1.35rem;
+  }
+
+  .student-portal-page .student-dashboard__main,
+  .student-portal-page .student-dashboard__primary-column,
+  .student-portal-page .student-dashboard__side-column {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 13px;
+  }
+
+  .student-portal-page .student-dashboard__panel {
+    padding: 16px !important;
+  }
+
+  .student-portal-page :where(.student-application-list, .placements-student-grid, .opportunities-grid) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px;
+  }
+
+  .student-portal-page :where(.student-application-card__top, .student-application-card__identity, .student-application-card__actions, .placements-toolbar, .student-application-card__meta) {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .student-portal-page .student-application-card__actions > *,
+  .student-portal-page .placements-toolbar > * {
+    min-width: 0;
+    max-width: 100%;
+    flex: 1 1 130px;
+  }
+
+  .student-portal-page .placement-detail-mb-6-1 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px;
+  }
+
+  .student-portal-page .placement-detail-mb-6-1 > * {
+    min-width: 0;
+    padding: 12px !important;
+  }
+
+  .student-portal-page .daily-reports-panel,
+  .student-portal-page .daily-report-editor,
+  .student-portal-page .daily-report-week-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .student-portal-page .daily-report-fields,
+  .student-portal-page .daily-report-editor-fields {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 11px;
+  }
+
+  .student-portal-page .daily-report-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .student-portal-page .daily-report-actions > * {
+    min-width: 0;
+    flex: 1 1 145px;
+  }
+
+  .student-portal-page .daily-report-entry {
+    min-width: 0;
+    padding: 14px 15px;
+  }
+
+  .student-portal-page .daily-report-entry-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .student-portal-page .daily-report-entry-tasks,
+  .student-portal-page .daily-report-entry-learning {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 390px) {
+  .workspace-topbar {
+    gap: 6px;
+    padding-inline: 9px;
+  }
+
+  .workspace-topbar__left,
+  .workspace-topbar__right {
+    gap: 6px;
+  }
+
+  .workspace-main,
+  .app-main {
+    padding-inline: 10px;
+  }
+
+  .workspace-shell :where(.page-hero, .dashboard-overview, .profile-hero, .settings-hero, .admin-workspace-hero, .admin-module-hero, .admin-page-hero) {
+    padding: 16px 14px !important;
+  }
+
+  .student-portal-page .student-dashboard__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .student-portal-page .student-dashboard__stat {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding: 11px !important;
+  }
+
+  .student-portal-page .student-dashboard__stat > strong {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .student-portal-page .student-dashboard__stats,
+  .student-portal-page .placement-detail-mb-6-1 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .student-portal-page .student-dashboard__stat {
+    grid-template-columns: 32px minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .mobile-nav {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-nav *,
+  .workspace-shell *,
+  .student-portal-page * {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

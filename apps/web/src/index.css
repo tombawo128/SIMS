@@ -38,3 +38,6 @@
 @import './styles/responsive-foundation.css';
 /* Shared workspace theme: Navy #102C4D, Cloud #F7FAFC, Lime #DBFF00. */
 @import './styles/student-portal.css';
+
+/* Final responsive correction layer: must remain last in the cascade. */
+@import './styles/mobile-workspace-corrections.css';
