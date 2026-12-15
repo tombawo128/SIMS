@@ -1,0 +1,408 @@
+/* SIMS mobile-first workspace refinement.
+ * Loaded after the existing theme so mobile behavior is consistent across roles.
+ * Presentation only: no route, permission, query, or workflow changes.
+ */
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.workspace-shell,
+.workspace-content,
+.workspace-main,
+.workspace-main__inner,
+.app-main,
+.app-main__inner,
+.student-portal-page,
+.student-dashboard-page,
+.student-dashboard,
+.applications-page,
+.placements-page,
+.placement-detail-page,
+.postings-page,
+.profile-page,
+.settings-page,
+.notifications-page {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.workspace-shell :where(*),
+.student-portal-page :where(*),
+.student-dashboard-page :where(*) {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.workspace-shell :where(img, video, canvas, svg) {
+  max-width: 100%;
+}
+
+.workspace-shell :where(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.workspace-shell :where(.table-wrap, .users-table, .admin-recycle-desktop, [data-scrollable="true"]) {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.workspace-shell :where(table) {
+  max-width: 100%;
+}
+
+.workspace-shell :where(.page-header, .page-hero, .admin-workspace-toolbar, .admin-workspace-hero, .admin-module-hero) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.workspace-shell :where(.page-header__title, .page-header__description, .page-hero h1, .page-hero p) {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1023px) {
+  .workspace-shell {
+    display: block;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .workspace-content,
+  .workspace-content--admin,
+  .workspace-main,
+  .app-main {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .workspace-sidebar {
+    display: none;
+  }
+
+  .workspace-main {
+    padding-inline: clamp(14px, 3vw, 24px);
+  }
+
+  .workspace-topbar {
+    position: sticky;
+    z-index: 30;
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    padding-inline: clamp(14px, 3vw, 24px);
+    padding-top: max(8px, env(safe-area-inset-top));
+    background: rgba(247, 250, 252, .96);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .mobile-nav__panel {
+    width: min(21rem, calc(100vw - 28px));
+    max-width: calc(100vw - 28px);
+    height: 100%;
+    max-height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@media (max-width: 720px) {
+  .workspace-topbar {
+    display: flex;
+    min-height: 60px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 14px;
+  }
+
+  .workspace-topbar__left,
+  .workspace-topbar__right {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .workspace-topbar__left {
+    flex: 1 1 auto;
+  }
+
+  .workspace-topbar__right {
+    flex: 0 0 auto;
+  }
+
+  .workspace-breadcrumb {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .workspace-breadcrumb strong {
+    display: block;
+    max-width: min(48vw, 240px);
+    overflow: hidden;
+    font-size: .94rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .workspace-breadcrumb__role,
+  .workspace-breadcrumb__divider,
+  .workspace-topbar__left > .layout-fill {
+    display: none;
+  }
+
+  .workspace-account {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    place-items: center;
+    padding: 3px;
+  }
+
+  .workspace-account > span,
+  .workspace-account > svg {
+    display: none;
+  }
+
+  .workspace-account > .avatar {
+    display: grid;
+  }
+
+  .app-header__menu,
+  .bell__button {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+  }
+
+  .workspace-main {
+    padding: 16px 14px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .workspace-main__inner {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    gap: 16px;
+  }
+
+  .workspace-shell .page-header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .workspace-shell .page-header__title {
+    font-size: clamp(1.45rem, 6vw, 1.8rem);
+    line-height: 1.15;
+  }
+
+  .workspace-shell .page-header__description {
+    font-size: .88rem;
+    line-height: 1.55;
+  }
+
+  .workspace-shell :where(.page-hero, .admin-workspace-hero, .admin-module-hero, .admin-page-hero, .profile-hero, .settings-hero, .dashboard-overview) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 20px 18px !important;
+    border-radius: 17px !important;
+  }
+
+  .workspace-shell :where(.page-hero h1, .dashboard-overview h1, .profile-hero h1, .settings-hero h1) {
+    font-size: clamp(1.55rem, 7vw, 2rem);
+    line-height: 1.12;
+  }
+
+  .workspace-shell :where(.page-hero p, .dashboard-overview p, .profile-hero p, .settings-hero p) {
+    font-size: .88rem;
+    line-height: 1.55;
+  }
+
+  .workspace-shell .page-hero__aside {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 0 0 !important;
+    border-top: 1px solid rgba(255,255,255,.24);
+    border-left: 0 !important;
+    text-align: left;
+  }
+
+  .workspace-shell :where(.page-header__actions, .page-hero__actions, .toolbar-actions, .admin-workspace-toolbar__actions, .form-actions) {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .workspace-shell :where(.page-header__actions > *, .page-hero__actions > *, .toolbar-actions > *, .admin-workspace-toolbar__actions > *, .form-actions > *) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .workspace-shell :where(.card, .settings-card, .settings-aside-card, .admin-workspace-table-card, .users-panel) {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    border-radius: 15px;
+  }
+
+  .workspace-shell :where(.form-row, .form-grid, .settings-grid, .profile-grid, .profile-grid-2) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .workspace-shell :where(.table-wrap, .users-table, .admin-workspace-page .table-wrap) {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .workspace-shell :where(.table, table) {
+    min-width: 600px;
+  }
+
+  .workspace-shell :where(.modal, [role="dialog"]) {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top));
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .student-portal-page,
+  .student-dashboard-page,
+  .student-dashboard,
+  .applications-page,
+  .placements-page,
+  .placement-detail-page {
+    gap: 16px;
+    padding-inline: 0;
+  }
+
+  .student-portal-page :where(.page-hero, .dashboard-overview, .profile-hero, .settings-hero) {
+    margin-bottom: 16px;
+    padding: 20px 18px !important;
+  }
+
+  .student-portal-page :where(.student-application-list, .placements-student-grid, .dashboard-grid-1, .placement-detail-grid-1, .placement-detail-grid-2, .placement-detail-grid-3, .placement-detail-grid-4, .placement-detail-grid-5) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .student-portal-page :where(.student-application-card, .placements-student-grid > a, .card) {
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+  }
+
+  .student-portal-page :where(.student-application-card__top, .student-application-card__identity, .student-application-card__actions, .placements-toolbar, .placement-detail-page .page-hero__actions) {
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .student-portal-page :where(.student-application-card__actions > *, .placements-toolbar > * ) {
+    max-width: 100%;
+  }
+
+  .daily-reports-panel,
+  .daily-report-editor,
+  .daily-report-week-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .daily-report-fields,
+  .daily-report-editor-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .daily-report-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .daily-report-actions > button {
+    width: 100%;
+  }
+
+  .daily-report-entry-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .student-dashboard__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .student-dashboard__main,
+  .student-dashboard__side-column {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .student-dashboard__panel {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 390px) {
+  .workspace-topbar {
+    gap: 6px;
+    padding-inline: 10px;
+  }
+
+  .workspace-topbar__left,
+  .workspace-topbar__right {
+    gap: 6px;
+  }
+
+  .workspace-main {
+    padding-inline: 10px;
+  }
+
+  .student-dashboard__stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workspace-shell :where(.page-hero, .admin-workspace-hero, .admin-module-hero, .admin-page-hero, .profile-hero, .settings-hero, .dashboard-overview) {
+    padding: 17px 15px !important;
+  }
+
+  .workspace-shell :where(.btn, button) {
+    min-height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-shell *,
+  .student-portal-page *,
+  .student-dashboard-page * {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
