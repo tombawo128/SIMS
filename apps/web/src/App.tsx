@@ -98,10 +98,11 @@ export function App() {
                 <Route path="/admin/analytics" element={<AdminAnalytics />} />
               </Route>
 
-              {/* Catch‑all for protected area */}
-              <Route path="*" element={<NotFound />} />
             </Route>
           </Route>
+
+          {/* Global fallback: public and protected unknown URLs must render a real 404 page. */}
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
     </>
