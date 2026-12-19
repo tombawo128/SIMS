@@ -1,6 +1,6 @@
 begin;
 create extension if not exists pgtap;
-select plan(23);
+select plan(24);
 
 -- Fixture identities/placements are seeded by the established CI RLS fixture.
 create or replace function public.role_negative_test_as(p_uid uuid)
@@ -41,6 +41,7 @@ select is(has_table_privilege('authenticated','public.integration_connections','
 select is(has_table_privilege('authenticated','public.integration_api_keys','select'),false,'student role has no direct SELECT privilege on integration credentials');
 select is(has_table_privilege('authenticated','public.provision_tickets','select'),false,'student role has no direct SELECT privilege on privileged provision tickets');
 select throws_ok($test$select public.record_grade('66666666-6666-4666-8666-666666660001','unauthorized student grade')$test$,'P0001','Only the assigned university faculty supervisor can record the official final grade','student cannot finalize placement grade');
+select is(to_regprocedure('public.record_grade(uuid,numeric,text)') is null, true, 'legacy manual grading RPC overload is absent');
 
 -- Platform admin: privileged function execution is gated by grants, not arbitrary authenticated callers.
 select throws_ok($test$select public.set_user_status('99999999-9999-4999-8999-999999999023','suspended')$test$,'P0001','Only a general administrator can manage user accounts','student cannot invoke platform account-status changes');
