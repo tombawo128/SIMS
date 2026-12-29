@@ -1234,3 +1234,79 @@ tbody tr:hover { background:#FBFAF7!important; }
     border-radius:13px!important;
   }
 }
+
+
+/* STUDENT OPPORTUNITIES PAGE — override legacy dark hero styling. */
+.opportunities-page.student-portal-page .page-hero,
+.student-portal-page .page-hero--opportunities {
+  background:#FFFFFF!important;
+  background-image:none!important;
+  color:#202020!important;
+  border:1px solid #E8E5DE!important;
+  border-top:3px solid #C5A04A!important;
+  border-radius:16px!important;
+  box-shadow:0 10px 30px rgba(25,25,25,.035)!important;
+}
+.opportunities-page.student-portal-page .page-hero :where(h1,h2,strong) {
+  color:#171717!important;
+}
+.opportunities-page.student-portal-page .page-hero :where(p,span,small) {
+  color:#68645D!important;
+}
+.opportunities-page.student-portal-page .page-hero .page-hero__eyebrow {
+  color:#98732F!important;
+}
+.opportunities-page.student-portal-page .page-hero__aside {
+  background:#FAF9F6!important;
+  border:1px solid #E8D8B4!important;
+  border-radius:13px!important;
+}
+.opportunities-page.student-portal-page .page-hero__aside strong {
+  color:#806126!important;
+}
+
+/* Student dashboard primary and secondary calls to action. */
+.student-dashboard__welcome-actions .student-dashboard__primary-action {
+  background:#171717!important;
+  border:1px solid #171717!important;
+  color:#FFFFFF!important;
+}
+.student-dashboard__welcome-actions .student-dashboard__primary-action :where(svg) {
+  color:#FFFFFF!important;
+}
+.student-dashboard__welcome-actions .student-dashboard__primary-action:hover {
+  background:#34312B!important;
+  border-color:#34312B!important;
+  color:#FFFFFF!important;
+}
+.student-dashboard__welcome-actions .student-dashboard__secondary-action {
+  background:#FFFFFF!important;
+  border:1px solid #D8C49A!important;
+  color:#72551D!important;
+}
+.student-dashboard__welcome-actions .student-dashboard__secondary-action:hover {
+  background:#F7F1E4!important;
+  border-color:#C5A04A!important;
+  color:#72551D!important;
+}
+.student-dashboard__quick-links a {
+  background:#FFFFFF!important;
+  border:1px solid #E8E5DE!important;
+  color:#292929!important;
+}
+.student-dashboard__quick-links a :where(span,svg) {
+  color:#806126!important;
+}
+.student-dashboard__quick-links a:hover {
+  background:#F7F1E4!important;
+  border-color:#D8C49A!important;
+  color:#171717!important;
+}
+.student-dashboard__quick-links a:hover :where(span,svg) {
+  color:#72551D!important;
+}
+.student-dashboard__quick-links a:focus-visible,
+.student-dashboard__welcome-actions a:focus-visible {
+  outline:3px solid #C5A04A!important;
+  outline-offset:3px!important;
+}
