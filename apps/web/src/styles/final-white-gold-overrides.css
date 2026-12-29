@@ -359,3 +359,158 @@ tbody tr:hover { background:#FBFAF7!important; }
 @media(max-width:1023px) {
   .mobile-nav__panel--admin .admin-sidebar { background:#FFFFFF!important; }
 }
+
+
+/* STUDENT PORTAL CORRECTION — apply the same white / black / muted-gold system
+   to every student workflow, not only the shared dashboard shell. */
+.student-dashboard,
+.student-applications-page,
+.student-placements-page,
+.student-placement-detail-page {
+  color:#202020!important;
+}
+.student-dashboard__welcome {
+  background:#FFFFFF!important;
+  color:#202020!important;
+  border:1px solid #E8E5DE!important;
+  border-top:3px solid #C5A04A!important;
+  box-shadow:0 10px 30px rgba(25,25,25,.035)!important;
+}
+.student-dashboard__welcome h1,
+.student-dashboard__panel-heading h2,
+.student-dashboard__stat strong,
+.student-dashboard__opportunity-copy strong,
+.student-dashboard__application-copy strong,
+.student-dashboard__placement-meta strong,
+.student-dashboard__notification strong,
+.student-dashboard__tip strong {
+  color:#171717!important;
+}
+.student-dashboard__welcome p,
+.student-dashboard__muted,
+.student-dashboard__state,
+.student-dashboard__stat-label,
+.student-dashboard__stat small,
+.student-dashboard__opportunity-copy small,
+.student-dashboard__application-copy small,
+.student-dashboard__notification small,
+.student-dashboard__placement-meta small {
+  color:#68645D!important;
+}
+.student-dashboard__eyebrow,
+.student-dashboard__tip a { color:#98732F!important; }
+.student-dashboard__welcome-art,
+.student-dashboard__welcome-decoration { opacity:.12!important; }
+.student-dashboard__primary-action {
+  background:#171717!important;
+  border:1px solid #171717!important;
+  color:#FFFFFF!important;
+}
+.student-dashboard__primary-action:hover { background:#34312B!important; }
+.student-dashboard__stat,
+.student-dashboard__panel,
+.student-dashboard__placement-summary,
+.student-dashboard__opportunity,
+.student-dashboard__application,
+.student-dashboard__notification,
+.student-dashboard__tip {
+  border-color:#E8E5DE!important;
+}
+.student-dashboard__stat,
+.student-dashboard__panel,
+.student-dashboard__placement-summary {
+  background:#FFFFFF!important;
+  color:#202020!important;
+}
+.student-dashboard__stat-icon,
+.student-dashboard__opportunity-arrow,
+.student-dashboard__tip>span {
+  background:#F7F1E4!important;
+  color:#806126!important;
+}
+.student-dashboard__progress-track,
+.student-dashboard__placement-progress {
+  background:#F1EBDD!important;
+}
+.student-dashboard__progress-track span,
+.student-dashboard__notification-dot:not(.is-read) {
+  background:#C5A04A!important;
+}
+.student-dashboard__quick-links a {
+  background:#FFFFFF!important;
+  border-color:#E8E5DE!important;
+  color:#292929!important;
+}
+.student-dashboard__quick-links a:hover {
+  background:#F7F1E4!important;
+  border-color:#D8C49A!important;
+  color:#72551D!important;
+}
+.student-dashboard__tip {
+  background:#FAF9F6!important;
+  border-color:#E8E5DE!important;
+}
+.student-dashboard__tip p { color:#68645D!important; }
+
+/* Applications, placements and placement detail pages. */
+.student-applications-page .student-application-card,
+.student-placements-page .placements-student-grid>a,
+.student-placement-detail-page .placement-detail-mb-6-1>*,
+.student-placement-detail-page .daily-report-editor,
+.student-placement-detail-page .daily-report-week-card {
+  background:#FFFFFF!important;
+  border-color:#E8E5DE!important;
+  color:#202020!important;
+  box-shadow:0 5px 18px rgba(25,25,25,.035)!important;
+}
+.student-applications-page .student-application-card:hover,
+.student-placements-page .placements-student-grid>a:hover {
+  border-color:#D8C49A!important;
+  box-shadow:0 12px 26px rgba(25,25,25,.06)!important;
+}
+.student-applications-page .student-application-card__identity h2,
+.student-placements-page .placements-student-grid h2,
+.student-placements-page .placements-student-grid> a > div:nth-of-type(2) p:last-child,
+.student-placements-page .placements-student-grid> a > p:last-child,
+.student-placement-detail-page .daily-report-entry-date,
+.student-placement-detail-page>a:first-child {
+  color:#171717!important;
+}
+.student-applications-page .student-application-card__identity p,
+.student-applications-page .student-application-card__meta,
+.student-placements-page .placements-student-grid>a>p,
+.student-placement-detail-page .daily-report-week-context,
+.student-placement-detail-page .daily-report-entry-learning {
+  color:#68645D!important;
+}
+.student-applications-page .student-application-card__meta span {
+  background:#FAF9F6!important;
+  border-color:#E8E5DE!important;
+  color:#55514A!important;
+}
+.student-applications-page .student-application-card__actions,
+.student-placements-page .placements-student-grid>a>div:nth-of-type(2),
+.student-placements-page .placements-student-grid>a>p:last-child,
+.student-placement-detail-page .daily-report-entry {
+  border-color:#E8E5DE!important;
+}
+.student-placement-detail-page .placement-detail-mb-6-1 :where(svg) {
+  color:#98732F!important;
+}
+.student-placement-detail-page .daily-report-entry-tasks {
+  color:#292929!important;
+}
+.student-applications-page :where(button,a):focus-visible,
+.student-placements-page :where(button,a,input):focus-visible,
+.student-placement-detail-page :where(button,a,input,textarea,select):focus-visible {
+  outline-color:#C5A04A!important;
+}
+.student-applications-page .placements-toolbar,
+.student-placements-page .placements-toolbar {
+  color:#202020!important;
+}
+.student-dashboard .badge,
+.student-applications-page .badge,
+.student-placements-page .badge {
+  border-color:#E8D8B4!important;
+}
