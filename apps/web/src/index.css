@@ -41,3 +41,6 @@
 
 /* Premium white / black / gold visual direction. Keep last so legacy page styles cannot override it. */
 @import './styles/premium-white-gold.css';
+
+/* Full-product pass: all public, student, company, university and admin screens. */
+@import './styles/full-product-white-gold.css';
