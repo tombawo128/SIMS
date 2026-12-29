@@ -514,3 +514,150 @@ tbody tr:hover { background:#FBFAF7!important; }
 .student-placements-page .badge {
   border-color:#E8D8B4!important;
 }
+
+
+/* STUDENT PORTAL FINAL LAYOUT + CONTRAST REPAIR.
+   The white welcome panel previously retained a white heading, making it unreadable.
+   Student grids also need explicit tablet/mobile collapse rules. */
+.student-dashboard__welcome {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:clamp(18px,3vw,32px)!important;
+  min-width:0!important;
+  background:#FFFFFF!important;
+  color:#202020!important;
+}
+.student-dashboard__welcome-copy { min-width:0!important; flex:1 1 560px!important; }
+.student-dashboard__welcome h1 { color:#171717!important; }
+.student-dashboard__welcome p { color:#68645D!important; }
+.student-dashboard__eyebrow { color:#98732F!important; }
+.student-dashboard__welcome-art { flex:0 1 230px!important; }
+.student-dashboard__art-card {
+  background:#F7F1E4!important;
+  border-color:#E8D8B4!important;
+  color:#806126!important;
+}
+.student-dashboard__art-card strong { color:#171717!important; }
+.student-dashboard__art-card span { color:#68645D!important; }
+.student-dashboard__secondary-action {
+  background:#FFFFFF!important;
+  border-color:#D8C49A!important;
+  color:#72551D!important;
+}
+.student-dashboard__secondary-action:hover {
+  background:#F7F1E4!important;
+  border-color:#C5A04A!important;
+  color:#72551D!important;
+}
+.student-dashboard__company-mark,
+.student-dashboard__empty-icon,
+.student-dashboard__opportunity-icon,
+.student-dashboard__application-mark {
+  background:#F7F1E4!important;
+  color:#806126!important;
+}
+.student-dashboard__placement-title h3,
+.student-dashboard__text-link { color:#171717!important; }
+.student-dashboard__opportunity,
+.student-dashboard__application,
+.student-dashboard__notification { border-color:#EEECE7!important; }
+.student-dashboard__progress strong { color:#72551D!important; }
+
+/* Keep student content grids readable at every viewport width. */
+.student-applications-page .student-application-list,
+.student-placements-page .placements-student-grid {
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+}
+.student-applications-page .student-application-card,
+.student-placements-page .placements-student-grid>a {
+  min-width:0!important;
+  height:100%!important;
+  overflow-wrap:anywhere!important;
+}
+.student-applications-page .student-application-card__top,
+.student-applications-page .student-application-card__identity,
+.student-applications-page .student-application-card__actions {
+  min-width:0!important;
+  flex-wrap:wrap!important;
+}
+.student-applications-page .student-application-card__identity h2,
+.student-placements-page .placements-student-grid h2 {
+  overflow-wrap:anywhere!important;
+  white-space:normal!important;
+}
+.student-placements-page .placements-student-grid>a>div:nth-of-type(2) {
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+.student-placement-detail-page .placement-detail-mb-6-1 {
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+}
+.student-placement-detail-page .placement-detail-grid-1 {
+  grid-template-columns:minmax(0,2fr) minmax(260px,1fr)!important;
+}
+.student-placement-detail-page .placement-detail-grid-1>.placement-detail-col-span-2-1 {
+  grid-column:1!important;
+}
+.student-placement-detail-page .placement-detail-grid-1>* {
+  min-width:0!important;
+  overflow-wrap:anywhere!important;
+}
+.student-placement-detail-page :where(input,textarea,select) {
+  max-width:100%!important;
+  min-width:0!important;
+}
+@media(max-width:900px) {
+  .student-placement-detail-page .placement-detail-mb-6-1 {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .student-placement-detail-page .placement-detail-grid-1 {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .student-placement-detail-page .placement-detail-grid-1>.placement-detail-col-span-2-1 {
+    grid-column:auto!important;
+  }
+}
+@media(max-width:720px) {
+  .student-applications-page .student-application-list,
+  .student-placements-page .placements-student-grid {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .student-dashboard__welcome {
+    align-items:flex-start!important;
+    flex-direction:column!important;
+    padding:24px 21px!important;
+  }
+  .student-dashboard__welcome-art { display:none!important; }
+  .student-dashboard__welcome-actions {
+    align-items:stretch!important;
+    flex-direction:column!important;
+  }
+  .student-dashboard__welcome-actions a {
+    width:100%!important;
+    justify-content:center!important;
+  }
+  .student-dashboard__stats { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  .student-placement-detail-page .placement-detail-mb-6-1 {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:420px) {
+  .student-dashboard__stats,
+  .student-placement-detail-page .placement-detail-mb-6-1 {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .student-applications-page .student-application-card,
+  .student-placements-page .placements-student-grid>a {
+    padding:17px!important;
+  }
+  .student-applications-page .student-application-card__actions {
+    align-items:stretch!important;
+    flex-direction:column!important;
+  }
+  .student-applications-page .student-application-card__actions>* {
+    width:100%!important;
+    margin-right:0!important;
+    justify-content:center!important;
+  }
+}
