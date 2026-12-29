@@ -143,6 +143,13 @@ function SidebarContent({ onNavigate, onSignout, signingOut }: { onNavigate?: ()
   const tenant = profile.university?.name ?? profile.company?.name ?? 'SIMS workspace';
   return (
     <div className="sidebar">
+      <Link to="/dashboard" className="sidebar__brand" onClick={onNavigate} aria-label="SIMS workspace home">
+        <span className="sidebar__brand-mark">S</span>
+        <span className="sidebar__brand-copy">
+          <strong>SIMS<span>.</span></strong>
+          <small>Internship management</small>
+        </span>
+      </Link>
       <div className="sidebar__tenant">
         <p className="sidebar__tenant-name">{tenant}</p>
         <p className="sidebar__tenant-role">{ROLE_LABELS[profile.role]}</p>
