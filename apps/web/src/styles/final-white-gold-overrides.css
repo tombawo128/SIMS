@@ -1470,3 +1470,88 @@ tbody tr:hover { background:#FBFAF7!important; }
   border-color:#454545!important;
   opacity:.7!important;
 }
+
+
+/* UNIVERSAL ACCOUNT PROFILE STRIP — student, company, university and platform admin.
+   Keep the user identity area light; reserve gold for the avatar and sign-out action. */
+.app-shell .app-sidebar .sidebar__footer,
+.app-shell .app-sidebar .admin-sidebar__footer,
+.app-shell .mobile-nav__panel .sidebar__footer,
+.app-shell .mobile-nav__panel .admin-sidebar__footer {
+  padding:14px!important;
+  background:#FFFFFF!important;
+  border-top:1px solid #E8E5DE!important;
+}
+.app-shell .app-sidebar .sidebar__user,
+.app-shell .app-sidebar .admin-sidebar__user,
+.app-shell .mobile-nav__panel .sidebar__user,
+.app-shell .mobile-nav__panel .admin-sidebar__user {
+  min-width:0!important;
+  padding:10px!important;
+  gap:10px!important;
+  border:1px solid #E8D8B4!important;
+  border-radius:14px!important;
+  background:#FAF9F6!important;
+  box-shadow:0 3px 12px rgba(25,25,25,.045)!important;
+}
+.app-shell .app-sidebar .sidebar__user-name,
+.app-shell .app-sidebar .admin-sidebar__user-copy strong,
+.app-shell .mobile-nav__panel .sidebar__user-name,
+.app-shell .mobile-nav__panel .admin-sidebar__user-copy strong {
+  color:#171717!important;
+}
+.app-shell .app-sidebar .sidebar__user-email,
+.app-shell .app-sidebar .admin-sidebar__user-copy span,
+.app-shell .mobile-nav__panel .sidebar__user-email,
+.app-shell .mobile-nav__panel .admin-sidebar__user-copy span {
+  color:#68645D!important;
+}
+.app-shell .app-sidebar .avatar--sidebar,
+.app-shell .mobile-nav__panel .avatar--sidebar {
+  background:#F7F1E4!important;
+  color:#806126!important;
+  border:1px solid #E8D8B4!important;
+}
+.app-shell .app-sidebar .sidebar__user button.sidebar__signout,
+.app-shell .app-sidebar .admin-sidebar__user button.admin-sidebar__signout,
+.app-shell .mobile-nav__panel .sidebar__user button.sidebar__signout,
+.app-shell .mobile-nav__panel .admin-sidebar__user button.admin-sidebar__signout {
+  flex:0 0 38px!important;
+  width:38px!important;
+  min-width:38px!important;
+  height:38px!important;
+  min-height:38px!important;
+  border:1px solid #D8C49A!important;
+  border-radius:11px!important;
+  background:#C5A04A!important;
+  color:#171717!important;
+  box-shadow:none!important;
+}
+.app-shell .app-sidebar .sidebar__user button.sidebar__signout svg,
+.app-shell .app-sidebar .admin-sidebar__user button.admin-sidebar__signout svg,
+.app-shell .mobile-nav__panel .sidebar__user button.sidebar__signout svg,
+.app-shell .mobile-nav__panel .admin-sidebar__user button.admin-sidebar__signout svg {
+  color:#171717!important;
+}
+.app-shell .app-sidebar .sidebar__user button.sidebar__signout:hover:not(:disabled),
+.app-shell .app-sidebar .admin-sidebar__user button.admin-sidebar__signout:hover:not(:disabled),
+.app-shell .mobile-nav__panel .sidebar__user button.sidebar__signout:hover:not(:disabled),
+.app-shell .mobile-nav__panel .admin-sidebar__user button.admin-sidebar__signout:hover:not(:disabled) {
+  background:#171717!important;
+  border-color:#171717!important;
+  color:#FFFFFF!important;
+}
+.app-shell .app-sidebar .sidebar__user button.sidebar__signout:hover:not(:disabled) svg,
+.app-shell .app-sidebar .admin-sidebar__user button.admin-sidebar__signout:hover:not(:disabled) svg,
+.app-shell .mobile-nav__panel .sidebar__user button.sidebar__signout:hover:not(:disabled) svg,
+.app-shell .mobile-nav__panel .admin-sidebar__user button.admin-sidebar__signout:hover:not(:disabled) svg {
+  color:#FFFFFF!important;
+}
+.app-shell .app-sidebar .sidebar__user button.sidebar__signout:disabled,
+.app-shell .app-sidebar .admin-sidebar__user button.admin-sidebar__signout:disabled,
+.app-shell .mobile-nav__panel .sidebar__user button.sidebar__signout:disabled,
+.app-shell .mobile-nav__panel .admin-sidebar__user button.admin-sidebar__signout:disabled {
+  background:#E8E5DE!important;
+  border-color:#E8E5DE!important;
+  color:#68645D!important;
+}
