@@ -678,3 +678,58 @@
     animation: none;
   }
 }
+
+/* Compact account-status filters on phones without hiding any status option. */
+@media (max-width: 767px) {
+  .users .users-tabs {
+    display: grid;
+    width: 100%;
+    max-width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 5px;
+    padding: 6px;
+    margin-bottom: 0.75rem;
+    border-radius: 14px;
+  }
+
+  .users .users-tabs .tabs__item {
+    display: inline-flex;
+    width: 100%;
+    min-width: 0;
+    min-height: 32px;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px 6px;
+    font-size: 0.72rem;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .users .users-tabs .tabs__count {
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    font-size: 0.65rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .users .users-tabs {
+    gap: 4px;
+    padding: 5px;
+  }
+
+  .users .users-tabs .tabs__item {
+    min-height: 30px;
+    gap: 4px;
+    padding: 4px;
+    font-size: 0.68rem;
+  }
+
+  .users .users-tabs .tabs__count {
+    min-width: 16px;
+    height: 16px;
+    font-size: 0.62rem;
+  }
+}
