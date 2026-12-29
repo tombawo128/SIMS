@@ -4,7 +4,7 @@ import { Layout } from '@/components/Layout';
 import { ProtectedRoute, PublicOnlyRoute, RoleRoute } from '@/components/guards';
 import { Landing } from '@/pages/Landing';
 import { NotFound } from '@/pages/NotFound';
-import { Login } from '@/pages/Login';
+import Login from '@/pages/Login';
 import { Signup } from '@/pages/Signup';
 import { ForgotPassword } from '@/pages/ForgotPassword';
 import { ResetPassword } from '@/pages/ResetPassword';
