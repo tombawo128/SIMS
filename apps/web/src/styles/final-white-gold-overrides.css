@@ -1418,3 +1418,55 @@ tbody tr:hover { background:#FBFAF7!important; }
   border-color:#454545!important;
   opacity:.7!important;
 }
+
+/* FINAL LOGOUT BUTTON FIX — override legacy sidebar and topbar button rules. */
+.app-shell .app-sidebar .sidebar__user button.sidebar__signout,
+.app-shell .app-sidebar .admin-sidebar__user button.admin-sidebar__signout,
+.app-shell .mobile-nav__panel .sidebar__user button.sidebar__signout,
+.app-shell .mobile-nav__panel .admin-sidebar__user button.admin-sidebar__signout,
+.app-shell .workspace-topbar button.workspace-signout-button {
+  background:#202020!important;
+  background-color:#202020!important;
+  color:#FFFFFF!important;
+  border:1px solid #202020!important;
+  border-radius:10px!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.12)!important;
+  opacity:1!important;
+}
+.app-shell .app-sidebar .sidebar__user button.sidebar__signout svg,
+.app-shell .app-sidebar .admin-sidebar__user button.admin-sidebar__signout svg,
+.app-shell .mobile-nav__panel .sidebar__user button.sidebar__signout svg,
+.app-shell .mobile-nav__panel .admin-sidebar__user button.admin-sidebar__signout svg,
+.app-shell .workspace-topbar button.workspace-signout-button svg,
+.app-shell .workspace-topbar button.workspace-signout-button span {
+  color:#FFFFFF!important;
+}
+.app-shell .app-sidebar .sidebar__user button.sidebar__signout:hover:not(:disabled),
+.app-shell .app-sidebar .admin-sidebar__user button.admin-sidebar__signout:hover:not(:disabled),
+.app-shell .mobile-nav__panel .sidebar__user button.sidebar__signout:hover:not(:disabled),
+.app-shell .mobile-nav__panel .admin-sidebar__user button.admin-sidebar__signout:hover:not(:disabled),
+.app-shell .workspace-topbar button.workspace-signout-button:hover:not(:disabled) {
+  background:#806126!important;
+  background-color:#806126!important;
+  color:#FFFFFF!important;
+  border-color:#806126!important;
+}
+.app-shell .app-sidebar .sidebar__user button.sidebar__signout:hover:not(:disabled) svg,
+.app-shell .app-sidebar .admin-sidebar__user button.admin-sidebar__signout:hover:not(:disabled) svg,
+.app-shell .mobile-nav__panel .sidebar__user button.sidebar__signout:hover:not(:disabled) svg,
+.app-shell .mobile-nav__panel .admin-sidebar__user button.admin-sidebar__signout:hover:not(:disabled) svg,
+.app-shell .workspace-topbar button.workspace-signout-button:hover:not(:disabled) svg,
+.app-shell .workspace-topbar button.workspace-signout-button:hover:not(:disabled) span {
+  color:#FFFFFF!important;
+}
+.app-shell .app-sidebar .sidebar__user button.sidebar__signout:disabled,
+.app-shell .app-sidebar .admin-sidebar__user button.admin-sidebar__signout:disabled,
+.app-shell .mobile-nav__panel .sidebar__user button.sidebar__signout:disabled,
+.app-shell .mobile-nav__panel .admin-sidebar__user button.admin-sidebar__signout:disabled,
+.app-shell .workspace-topbar button.workspace-signout-button:disabled {
+  background:#454545!important;
+  background-color:#454545!important;
+  color:#FFFFFF!important;
+  border-color:#454545!important;
+  opacity:.7!important;
+}
