@@ -191,3 +191,171 @@ tbody tr:hover { background:#FBFAF7!important; }
   .platform-dashboard__hero,.admin-console-hero,.admin-workspace-hero,
   .admin-module-hero,.admin-page-hero { border-radius:13px!important; }
 }
+
+
+/* ADMIN-SIDE CORRECTION — target the actual platform-admin class names. */
+:root {
+  --teal-deep:#171717;
+  --teal:#242424;
+  --teal-soft:#F1EBDD;
+  --sun:#C5A04A;
+  --sun-soft:#F7F1E4;
+  --ink:#202020;
+  --muted:#68645D;
+  --faint:#89847A;
+  --line:#E8E5DE;
+  --bg:#F7F7F5;
+  --paper:#FFFFFF;
+  --on-dark:#E5E2DB;
+  --on-dark-faint:#89847A;
+  --status-info:#806126;
+  --status-info-bg:#F7F1E4;
+  --shadow-floating:0 18px 44px -28px rgba(20,20,20,.16);
+  --sims-status-info:#806126;
+  --sims-status-info-bg:#F7F1E4;
+}
+/* Platform admin navigation must be light, including its mobile drawer. */
+.admin-sidebar,
+.mobile-nav__panel--admin,
+.workspace-sidebar--admin .admin-sidebar {
+  background:#FFFFFF!important;
+  color:#202020!important;
+  border-color:#E8E5DE!important;
+}
+.admin-sidebar__brand { color:#171717!important; }
+.admin-sidebar__brand-copy strong { color:#171717!important; }
+.admin-sidebar__brand-copy small,
+.admin-sidebar__workspace-label,
+.admin-sidebar__group-title,
+.admin-sidebar__user-copy span { color:#77736B!important; }
+.admin-sidebar__workspace {
+  background:#FAF9F6!important;
+  border:1px solid #E8E5DE!important;
+}
+.admin-sidebar__workspace strong,
+.admin-sidebar__workspace>span:last-child,
+.admin-sidebar__user-copy strong { color:#292929!important; }
+.admin-sidebar__navigation .nav-link,
+.admin-sidebar__navigation .nav-link--inactive { color:#55514A!important; }
+.admin-sidebar__navigation .nav-link--inactive:hover {
+  background:#F7F6F2!important; border-color:#E8E5DE!important; color:#171717!important;
+}
+.admin-sidebar__navigation .nav-link--active,
+.admin-sidebar__navigation .nav-link--active:hover {
+  background:#F7F1E4!important; border-color:#E8D8B4!important;
+  color:#72551D!important; box-shadow:inset 3px 0 #C5A04A!important;
+}
+.admin-sidebar__footer { background:#FAF9F6!important; border-color:#E8E5DE!important; }
+.admin-sidebar__signout { color:#68645D!important; }
+.admin-sidebar__signout:hover { background:#F1EBDD!important; color:#171717!important; }
+.admin-sidebar__brand-mark,.admin-sidebar .avatar--sidebar {
+  background:#C5A04A!important; color:#171717!important;
+}
+.admin-sidebar a:focus-visible,.admin-sidebar button:focus-visible {
+  outline-color:#C5A04A!important;
+}
+/* Every admin page hero previously inherited a dark teal fill. */
+.page-hero,.admin-workspace-hero,.admin-module-hero,.admin-page-hero,
+.profile-hero,.admin-console-hero {
+  background:#FFFFFF!important; color:#202020!important;
+  border:1px solid #E8E5DE!important; border-top:3px solid #C5A04A!important;
+  border-radius:18px!important;
+  box-shadow:0 10px 30px rgba(25,25,25,.035)!important;
+}
+.page-hero h1,.admin-workspace-hero h1,.admin-module-hero h1,
+.admin-page-hero h1,.profile-hero h1,.admin-console-hero h1 {
+  color:#171717!important;
+}
+.page-hero p,.admin-workspace-hero p,.admin-module-hero p,
+.admin-page-hero p,.profile-hero p,.admin-console-hero p {
+  color:#68645D!important;
+}
+.page-hero__eyebrow,.admin-workspace-hero__eyebrow,
+.admin-module-hero__eyebrow,.admin-console-hero__eyebrow {
+  color:#98732F!important;
+}
+.page-hero__aside { border-color:#E8E5DE!important; }
+.page-hero__aside strong,.admin-console-hero__aside strong { color:#98732F!important; }
+.page-hero__aside>span,.page-hero__aside small,
+.admin-console-hero__aside span,.admin-console-hero__aside small { color:#68645D!important; }
+.page-hero .btn--secondary { border-color:#D8C49A!important; color:#72551D!important; }
+.admin-workspace-hero__icon,.admin-module-hero__icon {
+  background:#F7F1E4!important; color:#806126!important;
+}
+/* Admin dashboard, governance, users, tenants, analytics and recycle-bin surfaces. */
+.admin-workspace-page,.admin-recycle-page,.admin-module-page,.admin-console,
+.users-page,.tenants-page,.notifications-page,.profile-page,
+.admin-console-page,.admin-analytics-page {
+  color:#202020!important;
+}
+.admin-workspace-metrics,.admin-workspace-table-card,.users-panel,
+.admin-console-panel,.admin-console-record,.admin-broadcast-card,
+.admin-alert-card,.admin-console-note,.admins-quota,.admin-row,
+.users-drawer,.users-drawer__header,.users-drawer__body {
+  background:#FFFFFF!important; border-color:#E8E5DE!important; color:#202020!important;
+}
+.admin-workspace-table-toolbar,.admin-workspace-table-foot,
+.admin-console-table th,.admin-console-table thead th,
+.admin-workspace-page .table th,.admin-workspace-page .th {
+  background:#FAF9F6!important; border-color:#E8E5DE!important; color:#68645D!important;
+}
+.admin-workspace-table-card::before,.users-panel::before { background:#C5A04A!important; }
+.admin-console-icon,.admin-alert-card__icon,.admins-quota__icon {
+  background:#F7F1E4!important; color:#806126!important;
+}
+.admin-console-pill,.admin-log-action {
+  background:#F7F1E4!important; color:#72551D!important;
+}
+.admin-console-filter-tabs button.is-active {
+  border-color:#C5A04A!important; background:#171717!important; color:#FFFFFF!important;
+}
+.admin-console-track { background:#F1EBDD!important; }
+.admin-console-track>span,.admin-console-track--stacked>span { background:#171717!important; }
+.admin-console-track--stacked>i { background:#C5A04A!important; }
+.admin-workspace-form .admin-workspace-textarea,
+.admin-console-textarea,.admin-console-select {
+  background:#FFFFFF!important; color:#202020!important; border-color:#E3E0D9!important;
+}
+.admin-workspace-textarea:focus,.admin-console-textarea:focus,
+.admin-console-select:focus {
+  border-color:#C5A04A!important; background:#FFFFFF!important;
+  box-shadow:0 0 0 3px rgba(197,160,74,.14)!important;
+}
+.admin-workspace-metrics .stat-card__value,.admin-workspace-metrics .stat-card__label,
+.admin-workspace-toolbar strong,.admin-console-panel__heading h2,
+.admin-console-section-heading h2,.admin-console-record__top h3,
+.admin-console-table td,.admin-broadcast-card h2,.admin-alert-card h3 {
+  color:#202020!important;
+}
+.admin-workspace-metrics .stat-card__icon,.admin-workspace-metrics .stat-card__icon svg {
+  background:#F7F1E4!important; color:#806126!important;
+}
+.admin-log-action,.users-row--selected { background:#F7F1E4!important; color:#72551D!important; }
+.users-row--selected:hover,.users-row:hover { background:#FAF9F6!important; }
+.users-identity__name,.users-drawer__name,.users-detail-grid dd { color:#202020!important; }
+.users-link { color:#806126!important; }
+.users-link:hover { color:#72551D!important; }
+.admins-slot--filled { background:#C5A04A!important; }
+.admins-quota__icon,.admins-slot--filled { color:#72551D!important; }
+.admin-undo,.users-undo { background:#171717!important; border-color:#171717!important; }
+.admin-undo button,.users-undo__btn { background:#C5A04A!important; color:#171717!important; }
+.admin-workspace-page .btn--primary,.admin-console-page .btn--primary,
+.admin-module-page .btn--primary,.users-page .btn--primary,
+.tenants-page .btn--primary,.admin-recycle-page .btn--primary {
+  background:#171717!important; border-color:#171717!important; color:#FFFFFF!important;
+}
+.admin-workspace-page .btn--secondary,.admin-console-page .btn--secondary,
+.admin-module-page .btn--secondary,.users-page .btn--secondary,
+.tenants-page .btn--secondary,.admin-recycle-page .btn--secondary {
+  background:#FFFFFF!important; border-color:#D8C49A!important; color:#72551D!important;
+}
+.admin-workspace-page input,.admin-workspace-page select,.admin-workspace-page textarea,
+.admin-console-page input,.admin-console-page select,.admin-console-page textarea,
+.admin-module-page input,.admin-module-page select,.admin-module-page textarea,
+.users-page input,.users-page select,.users-page textarea,
+.tenants-page input,.tenants-page select,.tenants-page textarea {
+  background:#FFFFFF!important; color:#202020!important; border-color:#E3E0D9!important;
+}
+@media(max-width:1023px) {
+  .mobile-nav__panel--admin .admin-sidebar { background:#FFFFFF!important; }
+}
