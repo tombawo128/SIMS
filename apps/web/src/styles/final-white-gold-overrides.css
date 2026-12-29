@@ -934,3 +934,175 @@ tbody tr:hover { background:#FBFAF7!important; }
   .student-dashboard__placement-meta { grid-template-columns:minmax(0,1fr)!important; }
   .student-dashboard__application { align-items:flex-start!important; flex-wrap:wrap!important; }
 }
+
+
+/* ADMIN SIDEBAR — align navigation and sign-out with the white / black / gold system. */
+.admin-sidebar {
+  background:#FFFFFF!important;
+  color:#202020!important;
+  border-right:1px solid #E8E5DE!important;
+}
+.admin-sidebar__brand { color:#171717!important; border-bottom:1px solid #F0EEE9!important; }
+.admin-sidebar__brand-mark { background:#171717!important; color:#D8B96F!important; }
+.admin-sidebar__brand-copy strong,
+.admin-sidebar__workspace strong,
+.admin-sidebar__user-copy strong { color:#171717!important; }
+.admin-sidebar__brand-copy small,
+.admin-sidebar__workspace-label,
+.admin-sidebar__user-copy span,
+.admin-sidebar__group-title { color:#89847A!important; }
+.admin-sidebar__workspace {
+  background:#FAF9F6!important;
+  border:1px solid #E8E5DE!important;
+}
+.admin-sidebar__workspace > span:last-child { color:#68645D!important; }
+.admin-sidebar__navigation { scrollbar-color:#D8D1C3 transparent!important; }
+.admin-sidebar__navigation .nav-link {
+  color:#55514A!important;
+  border-color:transparent!important;
+}
+.admin-sidebar__navigation .nav-link--inactive:hover {
+  background:#F7F6F2!important;
+  border-color:#EEECE7!important;
+  color:#171717!important;
+}
+.admin-sidebar__navigation .nav-link--active,
+.admin-sidebar__navigation .nav-link--active:hover {
+  background:#F7F1E4!important;
+  border-color:#E8D8B4!important;
+  color:#72551D!important;
+  box-shadow:inset 3px 0 0 #C5A04A!important;
+}
+.admin-sidebar__footer {
+  background:#FFFFFF!important;
+  border-top:1px solid #E8E5DE!important;
+}
+.admin-sidebar .avatar--sidebar { background:#F7F1E4!important; color:#806126!important; }
+.admin-sidebar__signout {
+  width:auto!important;
+  min-width:38px!important;
+  padding:0 11px!important;
+  border:1px solid #E8D8B4!important;
+  background:#FFFFFF!important;
+  color:#72551D!important;
+}
+.admin-sidebar__signout:hover {
+  background:#171717!important;
+  border-color:#171717!important;
+  color:#FFFFFF!important;
+}
+.mobile-nav__panel--admin { background:#FFFFFF!important; }
+
+/* ADMIN SETTINGS — replace the legacy teal hero, switches and cards. */
+.settings-page { color:#202020!important; }
+.settings-page .settings-hero {
+  background:#FFFFFF!important;
+  color:#202020!important;
+  border:1px solid #E8E5DE!important;
+  border-top:3px solid #C5A04A!important;
+  border-radius:16px!important;
+  box-shadow:0 10px 30px rgba(25,25,25,.035)!important;
+}
+.settings-page .settings-eyebrow { color:#98732F!important; }
+.settings-page .settings-hero h1 { color:#171717!important; }
+.settings-page .settings-hero p { color:#68645D!important; }
+.settings-page .settings-hero-mark {
+  background:#F7F1E4!important;
+  border:1px solid #E8D8B4!important;
+  color:#806126!important;
+}
+.settings-page .settings-card,
+.settings-page .settings-aside-card {
+  background:#FFFFFF!important;
+  border:1px solid #E8E5DE!important;
+  border-radius:15px!important;
+  box-shadow:0 6px 22px rgba(25,25,25,.035)!important;
+}
+.settings-page .settings-main > .settings-card:first-child::before { background:#C5A04A!important; }
+.settings-page .settings-card-head { border-color:#EEECE7!important; }
+.settings-page .settings-icon,
+.settings-page .settings-row-icon,
+.settings-page .settings-master-symbol {
+  background:#F7F1E4!important;
+  color:#806126!important;
+}
+.settings-page .settings-master { background:#FAF9F6!important; border:1px solid #EEECE7!important; }
+.settings-page .settings-row { border-color:#EEECE7!important; }
+.settings-page .settings-switch input:checked + span { background:#C5A04A!important; }
+.settings-page .settings-switch span { background:#D8D4CB!important; }
+.settings-page .settings-switch input:focus-visible + span {
+  outline:3px solid #C5A04A!important;
+  outline-offset:3px!important;
+}
+.settings-page .settings-avatar { background:#171717!important; color:#D8B96F!important; }
+.settings-page .settings-role { background:#F7F1E4!important; color:#72551D!important; }
+.settings-page .settings-meta { border-color:#EEECE7!important; }
+.settings-page .settings-meta-item svg,
+.settings-page .settings-help-title svg,
+.settings-page .settings-profile-link { color:#806126!important; }
+.settings-page .settings-profile-link:hover { color:#72551D!important; }
+.settings-page :where(input,select,textarea) {
+  background:#FFFFFF!important;
+  border-color:#E3E0D9!important;
+  color:#202020!important;
+}
+.settings-page :where(input,select,textarea):focus {
+  border-color:#C5A04A!important;
+  box-shadow:0 0 0 3px rgba(197,160,74,.14)!important;
+}
+.settings-page :where(button,a):focus-visible {
+  outline:3px solid #C5A04A!important;
+  outline-offset:3px!important;
+}
+
+/* STUDENT DASHBOARD — final visual hierarchy and responsive refinement. */
+.student-dashboard__welcome {
+  border-radius:20px!important;
+  box-shadow:0 14px 34px rgba(25,25,25,.055)!important;
+}
+.student-dashboard__stats { align-items:stretch!important; }
+.student-dashboard__stat {
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:space-between!important;
+  min-height:132px!important;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+.student-dashboard__stat:hover {
+  transform:translateY(-2px)!important;
+  border-color:#D8C49A!important;
+  box-shadow:0 10px 24px rgba(25,25,25,.06)!important;
+}
+.student-dashboard__panel-heading {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  padding-bottom:14px!important;
+  border-bottom:1px solid #EEECE7!important;
+}
+.student-dashboard__placement-summary { padding:20px!important; }
+.student-dashboard__quick-links { display:grid!important; gap:9px!important; }
+.student-dashboard__quick-links a {
+  min-height:48px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  padding:12px 14px!important;
+  border-radius:11px!important;
+  text-decoration:none!important;
+  transition:background .18s ease,border-color .18s ease,color .18s ease!important;
+}
+.student-dashboard__notification {
+  padding:13px 0!important;
+}
+@media(max-width:720px) {
+  .admin-sidebar__signout { min-height:38px!important; }
+  .student-dashboard__welcome { border-radius:16px!important; }
+  .student-dashboard__stat { min-height:116px!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .student-dashboard__stat,
+  .student-dashboard__quick-links a { transition:none!important; }
+}
