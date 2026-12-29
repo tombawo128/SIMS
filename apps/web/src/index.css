@@ -47,3 +47,6 @@
 
 /* Final consistency pass: overrides legacy page-specific navy / teal / lime rules. */
 @import './styles/final-white-gold-overrides.css';
+
+/* Global viewport, compact mobile controls and overflow guardrails. Keep last. */
+@import './styles/global-responsive-guardrails.css';
