@@ -56,6 +56,12 @@ export function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<Layout />}>
               <Route path="/dashboard" element={<Dashboard />} />
+              {/* Student dashboard aliases. The dashboard content is role-aware,
+                  so these routes expose the student workspace only to student accounts. */}
+              <Route element={<RoleRoute allow={['student']} />}>
+                <Route path="/student" element={<Dashboard />} />
+                <Route path="/student/dashboard" element={<Dashboard />} />
+              </Route>
               <Route path="/postings" element={<Postings />} />
               <Route path="/postings/:id" element={<PostingDetail />} />
               <Route path="/profile" element={<ProfilePage />} />
