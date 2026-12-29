@@ -1106,3 +1106,66 @@ tbody tr:hover { background:#FBFAF7!important; }
   .student-dashboard__stat,
   .student-dashboard__quick-links a { transition:none!important; }
 }
+
+
+/* GLOBAL SIGN-OUT CONTROL — consistent across every role and workspace shell. */
+:where(
+  .sidebar__signout,
+  .admin-sidebar__signout,
+  .workspace-sidebar__signout,
+  .student-sidebar__signout,
+  .sidebar__logout,
+  .logout-button,
+  .signout-button,
+  .sign-out-button,
+  button[aria-label*="logout" i],
+  button[aria-label*="log out" i],
+  button[data-testid*="logout" i],
+  [data-action="logout"]
+) {
+  color:#72551D!important;
+  background:#FFFFFF!important;
+  border:1px solid #E8D8B4!important;
+  border-radius:10px!important;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease!important;
+}
+:where(
+  .sidebar__signout,
+  .admin-sidebar__signout,
+  .workspace-sidebar__signout,
+  .student-sidebar__signout,
+  .sidebar__logout,
+  .logout-button,
+  .signout-button,
+  .sign-out-button,
+  button[aria-label*="logout" i],
+  button[aria-label*="log out" i],
+  button[data-testid*="logout" i],
+  [data-action="logout"]
+):hover {
+  color:#FFFFFF!important;
+  background:#171717!important;
+  border-color:#171717!important;
+}
+:where(
+  .sidebar__signout,
+  .admin-sidebar__signout,
+  .workspace-sidebar__signout,
+  .student-sidebar__signout,
+  .sidebar__logout,
+  .logout-button,
+  .signout-button,
+  .sign-out-button,
+  button[aria-label*="logout" i],
+  button[aria-label*="log out" i],
+  button[data-testid*="logout" i],
+  [data-action="logout"]
+):focus-visible {
+  outline:3px solid #C5A04A!important;
+  outline-offset:3px!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  :where(.sidebar__signout,.admin-sidebar__signout,.workspace-sidebar__signout,.student-sidebar__signout,.sidebar__logout,.logout-button,.signout-button,.sign-out-button,button[aria-label*="logout" i],button[aria-label*="log out" i],button[data-testid*="logout" i],[data-action="logout"]) {
+    transition:none!important;
+  }
+}
