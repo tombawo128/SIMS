@@ -341,3 +341,59 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
 }
+
+/* Product-wide container density: keep student, company, university and admin pages compact. */
+@media (max-width: 1023px) {
+  .workspace-shell :where(.workspace-main, .workspace-main__inner),
+  .app-shell :where(.app-main, .app-main__inner) {
+    min-width: 0;
+  }
+
+  .workspace-shell :where(.card, .ui-card, .panel, .content-card, .dashboard-card, .stat-card, .admin-console-panel, .admin-console-record, .admin-workspace-table-card, .users-panel, .integration-card, .integration-panel, .student-card),
+  .app-shell :where(.card, .ui-card, .panel, .content-card, .dashboard-card, .stat-card, .admin-console-panel, .admin-console-record, .admin-workspace-table-card, .users-panel, .integration-card, .integration-panel, .student-card) {
+    padding: 13px !important;
+  }
+
+  .workspace-shell :where(.filter-bar, .filters-bar, .filters-panel, .status-filters, .status-filter-group, .users-tabs, .tabs, [role="tablist"], .admin-workspace-filters, .admin-workspace-toolbar),
+  .app-shell :where(.filter-bar, .filters-bar, .filters-panel, .status-filters, .status-filter-group, .tabs, [role="tablist"], .admin-workspace-filters, .admin-workspace-toolbar) {
+    min-width: 0;
+    max-width: 100%;
+    gap: 7px;
+    padding: 9px;
+    border-radius: 12px;
+  }
+
+  .workspace-shell :where(.page-hero, .dashboard-overview, .profile-hero, .settings-hero, .admin-workspace-hero, .admin-module-hero, .admin-page-hero, .admin-console-hero, .people-hero, .users-hero),
+  .app-shell :where(.page-hero, .dashboard-overview, .profile-hero, .settings-hero, .admin-workspace-hero, .admin-module-hero, .admin-page-hero, .admin-console-hero, .people-hero, .users-hero) {
+    padding: 16px !important;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .workspace-shell :where(.card, .ui-card, .panel, .content-card, .dashboard-card, .stat-card, .admin-console-panel, .admin-console-record, .admin-workspace-table-card, .users-panel, .integration-card, .integration-panel, .student-card),
+  .app-shell :where(.card, .ui-card, .panel, .content-card, .dashboard-card, .stat-card, .admin-console-panel, .admin-console-record, .admin-workspace-table-card, .integration-card, .integration-panel, .student-card) {
+    padding: 11px !important;
+    border-radius: 12px;
+  }
+
+  .workspace-shell :where(.filter-bar, .filters-bar, .filters-panel, .status-filters, .status-filter-group, .users-tabs, .tabs, [role="tablist"], .admin-workspace-filters, .admin-workspace-toolbar),
+  .app-shell :where(.filter-bar, .filters-bar, .filters-panel, .status-filters, .status-filter-group, .tabs, [role="tablist"], .admin-workspace-filters, .admin-workspace-toolbar) {
+    gap: 5px;
+    padding: 6px;
+    border-radius: 10px;
+  }
+
+  .workspace-shell :where(.card__header, .panel__header, .section-header, .table-toolbar, .admin-workspace-table-toolbar),
+  .app-shell :where(.card__header, .panel__header, .section-header, .table-toolbar, .admin-workspace-table-toolbar) {
+    gap: 8px;
+    padding: 11px 12px;
+  }
+}
+
+@media (max-width: 390px) {
+  .workspace-shell :where(.card, .ui-card, .panel, .content-card, .dashboard-card, .stat-card, .admin-console-panel, .admin-console-record, .admin-workspace-table-card, .integration-card, .integration-panel, .student-card),
+  .app-shell :where(.card, .ui-card, .panel, .content-card, .dashboard-card, .stat-card, .admin-console-panel, .admin-console-record, .admin-workspace-table-card, .integration-card, .integration-panel, .student-card) {
+    padding: 9px !important;
+  }
+}
