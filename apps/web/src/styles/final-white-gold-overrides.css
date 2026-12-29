@@ -1169,3 +1169,68 @@ tbody tr:hover { background:#FBFAF7!important; }
     transition:none!important;
   }
 }
+
+
+/* STUDENT PORTAL HEADERS — keep every student page header light.
+   This overrides the legacy navy/black hero treatments without changing page logic. */
+.student-dashboard__welcome,
+.student-applications-page .page-hero,
+.student-placements-page .page-hero,
+.student-placement-detail-page .page-hero {
+  background:#FFFFFF!important;
+  color:#202020!important;
+  border:1px solid #E8E5DE!important;
+  border-top:3px solid #C5A04A!important;
+  border-radius:16px!important;
+  box-shadow:0 10px 30px rgba(25,25,25,.035)!important;
+}
+.student-dashboard__welcome::before,
+.student-dashboard__welcome::after {
+  border-color:rgba(197,160,74,.22)!important;
+}
+.student-dashboard__welcome h1,
+.student-applications-page .page-hero h1,
+.student-placements-page .page-hero h1,
+.student-placement-detail-page .page-hero h1 {
+  color:#171717!important;
+}
+.student-dashboard__welcome p,
+.student-applications-page .page-hero p,
+.student-placements-page .page-hero p,
+.student-placement-detail-page .page-hero p {
+  color:#68645D!important;
+}
+.student-dashboard__eyebrow,
+.student-applications-page .page-hero__eyebrow,
+.student-placements-page .page-hero__eyebrow,
+.student-placement-detail-page .page-hero__eyebrow {
+  color:#98732F!important;
+}
+.student-dashboard__welcome-art { opacity:.72; }
+.student-dashboard__art-orbit { border-color:rgba(197,160,74,.3)!important; }
+.student-dashboard__art-card {
+  background:#FAF9F6!important;
+  border:1px solid #E8D8B4!important;
+  box-shadow:0 10px 28px rgba(25,25,25,.06)!important;
+  color:#806126!important;
+}
+.student-dashboard__art-card span { color:#68645D!important; }
+.student-dashboard__art-card strong { color:#171717!important; }
+.student-dashboard__secondary-action {
+  border-color:#D8C49A!important;
+  background:#FFFFFF!important;
+  color:#72551D!important;
+}
+.student-dashboard__secondary-action:hover {
+  border-color:#C5A04A!important;
+  background:#F7F1E4!important;
+  color:#72551D!important;
+}
+@media(max-width:767px) {
+  .student-dashboard__welcome,
+  .student-applications-page .page-hero,
+  .student-placements-page .page-hero,
+  .student-placement-detail-page .page-hero {
+    border-radius:13px!important;
+  }
+}
