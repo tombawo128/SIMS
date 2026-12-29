@@ -44,3 +44,6 @@
 
 /* Full-product pass: all public, student, company, university and admin screens. */
 @import './styles/full-product-white-gold.css';
+
+/* Final consistency pass: overrides legacy page-specific navy / teal / lime rules. */
+@import './styles/final-white-gold-overrides.css';
