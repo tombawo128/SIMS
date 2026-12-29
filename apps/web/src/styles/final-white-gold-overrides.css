@@ -1324,7 +1324,10 @@ tbody tr:hover { background:#FBFAF7!important; }
   border-radius:10px!important;
   background:#FFFFFF!important;
   color:#72551D!important;
-  font:600 13px/1.2 inherit!important;
+  font-family:inherit!important;
+  font-size:13px!important;
+  font-weight:600!important;
+  line-height:1.2!important;
   cursor:pointer!important;
   transition:background-color .18s ease,border-color .18s ease,color .18s ease!important;
 }
