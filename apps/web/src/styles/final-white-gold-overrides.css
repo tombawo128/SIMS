@@ -661,3 +661,276 @@ tbody tr:hover { background:#FBFAF7!important; }
     justify-content:center!important;
   }
 }
+
+
+/* STUDENT DASHBOARD — final structural repair and complete colour pass.
+   Scope is limited to the student dashboard; no data or interaction changes. */
+.student-dashboard {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  align-content:start!important;
+  gap:22px!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  color:#202020!important;
+}
+.student-dashboard > *,
+.student-dashboard__main > *,
+.student-dashboard__primary-column > *,
+.student-dashboard__side-column > * {
+  min-width:0!important;
+  max-width:100%!important;
+}
+.student-dashboard__welcome {
+  position:relative!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  min-height:220px!important;
+  gap:clamp(18px,3vw,34px)!important;
+  overflow:hidden!important;
+  padding:clamp(24px,3.5vw,38px)!important;
+  border:1px solid #E8E5DE!important;
+  border-top:3px solid #C5A04A!important;
+  border-radius:18px!important;
+  background:#FFFFFF!important;
+  color:#202020!important;
+  box-shadow:0 10px 30px rgba(25,25,25,.045)!important;
+}
+.student-dashboard__welcome::after {
+  right:-115px!important;
+  bottom:-205px!important;
+  width:390px!important;
+  height:390px!important;
+  border-color:rgba(197,160,74,.18)!important;
+}
+.student-dashboard__welcome-copy {
+  position:relative!important;
+  z-index:1!important;
+  flex:1 1 560px!important;
+  width:auto!important;
+  max-width:650px!important;
+  min-width:0!important;
+}
+.student-dashboard__welcome h1 {
+  max-width:100%!important;
+  color:#171717!important;
+  font-size:clamp(1.8rem,3.3vw,2.55rem)!important;
+  line-height:1.12!important;
+  overflow-wrap:anywhere!important;
+}
+.student-dashboard__welcome p {
+  max-width:580px!important;
+  color:#68645D!important;
+}
+.student-dashboard__eyebrow,
+.student-dashboard__eyebrow--dark {
+  color:#98732F!important;
+}
+.student-dashboard__welcome-actions {
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+}
+.student-dashboard__primary-action {
+  background:#171717!important;
+  border-color:#171717!important;
+  color:#FFFFFF!important;
+}
+.student-dashboard__primary-action:hover {
+  background:#38332A!important;
+  border-color:#38332A!important;
+  color:#FFFFFF!important;
+}
+.student-dashboard__secondary-action {
+  background:#FFFFFF!important;
+  border:1px solid #D8C49A!important;
+  color:#72551D!important;
+}
+.student-dashboard__secondary-action:hover {
+  background:#F7F1E4!important;
+  border-color:#C5A04A!important;
+  color:#72551D!important;
+}
+.student-dashboard__welcome-art {
+  display:grid!important;
+  flex:0 0 210px!important;
+  width:210px!important;
+  min-width:180px!important;
+  opacity:1!important;
+}
+.student-dashboard__art-orbit {
+  border-color:rgba(197,160,74,.24)!important;
+}
+.student-dashboard__art-card {
+  background:#F7F1E4!important;
+  border:1px solid #E8D8B4!important;
+  color:#806126!important;
+  box-shadow:0 12px 30px rgba(25,25,25,.08)!important;
+}
+.student-dashboard__art-card strong { color:#171717!important; }
+.student-dashboard__art-card span { color:#68645D!important; }
+
+.student-dashboard__stats {
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:14px!important;
+  width:100%!important;
+}
+.student-dashboard__stat {
+  min-width:0!important;
+  padding:19px!important;
+  background:#FFFFFF!important;
+  border:1px solid #E8E5DE!important;
+  border-radius:15px!important;
+  box-shadow:0 5px 18px rgba(25,25,25,.035)!important;
+}
+.student-dashboard__stat-icon {
+  background:#F7F1E4!important;
+  color:#806126!important;
+}
+.student-dashboard__stat-label,
+.student-dashboard__stat>small { color:#68645D!important; }
+.student-dashboard__stat>strong { color:#171717!important; }
+
+.student-dashboard__main {
+  display:grid!important;
+  grid-template-columns:minmax(0,1.55fr) minmax(250px,.85fr)!important;
+  align-items:start!important;
+  gap:18px!important;
+  width:100%!important;
+}
+.student-dashboard__primary-column,
+.student-dashboard__side-column {
+  display:grid!important;
+  min-width:0!important;
+  gap:18px!important;
+}
+.student-dashboard__panel,
+.student-dashboard__placement-summary {
+  min-width:0!important;
+  background:#FFFFFF!important;
+  border:1px solid #E8E5DE!important;
+  border-radius:15px!important;
+  box-shadow:0 5px 18px rgba(25,25,25,.03)!important;
+}
+.student-dashboard__panel { padding:21px!important; }
+.student-dashboard__panel-heading h2,
+.student-dashboard__placement-empty h2,
+.student-dashboard__placement-title h3,
+.student-dashboard__placement-meta strong,
+.student-dashboard__opportunity-copy strong,
+.student-dashboard__application-copy strong,
+.student-dashboard__notification strong,
+.student-dashboard__tip strong {
+  color:#171717!important;
+}
+.student-dashboard__panel-heading p,
+.student-dashboard__placement-empty p,
+.student-dashboard__placement-title p,
+.student-dashboard__placement-meta small,
+.student-dashboard__opportunity-copy small,
+.student-dashboard__application-copy small,
+.student-dashboard__notification small,
+.student-dashboard__muted,
+.student-dashboard__state,
+.student-dashboard__tip p {
+  color:#68645D!important;
+}
+.student-dashboard__text-link,
+.student-dashboard__tip a { color:#806126!important; }
+.student-dashboard__text-link:hover,
+.student-dashboard__tip a:hover { color:#72551D!important; }
+.student-dashboard__company-mark,
+.student-dashboard__empty-icon,
+.student-dashboard__opportunity-icon,
+.student-dashboard__application-mark,
+.student-dashboard__opportunity-arrow,
+.student-dashboard__tip>span {
+  background:#F7F1E4!important;
+  color:#806126!important;
+}
+.student-dashboard__placement-meta,
+.student-dashboard__opportunity,
+.student-dashboard__application,
+.student-dashboard__notification,
+.student-dashboard__progress {
+  border-color:#EEECE7!important;
+}
+.student-dashboard__progress>div:first-child { color:#68645D!important; }
+.student-dashboard__progress strong { color:#72551D!important; }
+.student-dashboard__progress-track,
+.student-dashboard__placement-progress { background:#F1EBDD!important; }
+.student-dashboard__progress-track span { background:#C5A04A!important; }
+.student-dashboard__quick-links a {
+  background:#FFFFFF!important;
+  border:1px solid #E8E5DE!important;
+  color:#292929!important;
+}
+.student-dashboard__quick-links a:hover {
+  background:#F7F1E4!important;
+  border-color:#D8C49A!important;
+  color:#72551D!important;
+}
+.student-dashboard__tip {
+  background:#FAF9F6!important;
+  border-color:#E8E5DE!important;
+}
+.student-dashboard__notification-dot:not(.is-read) { background:#C5A04A!important; }
+.student-dashboard :where(input,select,textarea) {
+  background:#FFFFFF!important;
+  border-color:#E3E0D9!important;
+  color:#202020!important;
+}
+.student-dashboard :where(input,select,textarea):focus {
+  border-color:#C5A04A!important;
+  box-shadow:0 0 0 3px rgba(197,160,74,.14)!important;
+}
+.student-dashboard :where(a,button):focus-visible {
+  outline:3px solid #C5A04A!important;
+  outline-offset:3px!important;
+}
+.student-dashboard .badge { border-color:#E8D8B4!important; }
+
+@media(max-width:1180px) {
+  .student-dashboard__stats { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  .student-dashboard__main { grid-template-columns:minmax(0,1fr)!important; }
+  .student-dashboard__side-column {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:start!important;
+  }
+  .student-dashboard__tip { grid-column:1/-1!important; }
+}
+@media(max-width:720px) {
+  .student-dashboard { gap:16px!important; }
+  .student-dashboard__welcome {
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    min-height:0!important;
+    padding:24px 20px!important;
+    border-radius:16px!important;
+  }
+  .student-dashboard__welcome-copy { flex:1 1 auto!important; width:100%!important; }
+  .student-dashboard__welcome-art { display:none!important; }
+  .student-dashboard__welcome-actions {
+    width:100%!important;
+    align-items:stretch!important;
+    flex-direction:column!important;
+  }
+  .student-dashboard__welcome-actions>* { width:100%!important; }
+  .student-dashboard__side-column { grid-template-columns:minmax(0,1fr)!important; }
+  .student-dashboard__panel { padding:18px!important; }
+}
+@media(max-width:420px) {
+  .student-dashboard__stats { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:9px!important; }
+  .student-dashboard__stat { padding:13px!important; }
+  .student-dashboard__stat>strong { font-size:1.4rem!important; }
+  .student-dashboard__panel-heading { flex-wrap:wrap!important; }
+  .student-dashboard__placement-meta { grid-template-columns:minmax(0,1fr)!important; }
+  .student-dashboard__application { align-items:flex-start!important; flex-wrap:wrap!important; }
+}
