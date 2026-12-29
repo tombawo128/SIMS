@@ -1,0 +1,1557 @@
+/* Final SIMS white / black / gold consistency layer.
+   Imported last to neutralise legacy navy, teal and lime page-specific rules. */
+:root {
+  color-scheme: light;
+  --brand-navy:#171717;
+  --brand-cloud:#F7F7F5;
+  --brand-lime:#C5A04A;
+  --teal-deep:#171717;
+  --teal:#242424;
+  --teal-soft:#F1EBDD;
+  --sun:#C5A04A;
+  --sun-soft:#F7F1E4;
+  --ink:#202020;
+  --muted:#68645D;
+  --faint:#89847A;
+  --line:#E8E5DE;
+  --bg:#F7F7F5;
+  --paper:#FFFFFF;
+  --sims-navy:#171717;
+  --sims-white:#FFFFFF;
+  --sims-cloud:#F7F7F5;
+  --sims-lime:#C5A04A;
+  --sims-lime-hover:#AD8736;
+  --sims-lime-soft:#F7F1E4;
+  --sims-neutral-soft:#F2F1EE;
+  --sims-focus-ring:#C5A04A;
+  --sims-line:#E8E5DE;
+  --sims-muted:#68645D;
+  --sims-teal-deep:#171717;
+  --sims-teal:#242424;
+  --sims-teal-soft:#F1EBDD;
+  --sims-sun:#C5A04A;
+  --sims-sun-soft:#F7F1E4;
+  --sims-ink:#202020;
+  --sims-faint:#89847A;
+  --sims-bg:#F7F7F5;
+  --sims-paper:#FFFFFF;
+  --canvas:#F7F7F5;
+  --surface:#FFFFFF;
+  --brand-900:#171717;
+  --brand-800:#242424;
+  --brand-700:#333333;
+  --brand-600:#55514A;
+  --brand-100:#F2F1EE;
+  --status-info:#806126;
+  --status-info-bg:#F7F1E4;
+  --shadow-floating:0 18px 44px -28px rgba(20,20,20,.22);
+}
+html,body,#root { min-height:100%; background:#F7F7F5; color:#202020; }
+body,.app-shell,.workspace-shell,.app-content,.workspace-content,.app-main,
+.workspace-main,.workspace-main__inner,.page-content { background:#F7F7F5; color:#202020; }
+h1,h2,h3,h4,h5,h6,.page-title,.heading-lg,.heading-md,.heading-sm { color:#171717; }
+p,.text-muted,.muted,.page-description,.text-secondary { color:#68645D; }
+a { color:#292929; text-decoration-color:#C5A04A; }
+a:hover { color:#806126; }
+::selection { background:#E9D9B5; color:#171717; }
+:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible { outline-color:#C5A04A!important; }
+
+/* Legacy workspace shells and navigation. */
+.app-sidebar,.workspace-sidebar,.mobile-nav__panel,.sidebar {
+  background:#FFFFFF!important; color:#202020!important; border-color:#E8E5DE!important;
+}
+.sidebar__tenant { background:#FAF9F6!important; border-color:#E8E5DE!important; }
+.sidebar__tenant-name,.sidebar__user-name,.sidebar__app-name { color:#171717!important; }
+.sidebar__tenant-role,.sidebar__user-email,.sidebar__app-tagline,
+.sidebar__nav-heading,.sidebar__footer small { color:#77736B!important; }
+.nav-link,.nav-link--inactive,.admin-sidebar .nav-link { color:#55514A!important; }
+.nav-link:hover,.nav-link--inactive:hover,.admin-sidebar .nav-link:hover {
+  background:#F7F6F2!important; color:#171717!important;
+}
+.nav-link--active,.admin-sidebar .nav-link--active,
+.integration-nav__item.is-active,.integration-nav .active {
+  background:#F7F1E4!important; color:#72551D!important;
+  box-shadow:inset 3px 0 #C5A04A!important;
+}
+.workspace-topbar,.app-header,.workspace-footer {
+  background:#FFFFFF!important; color:#202020!important; border-color:#E8E5DE!important;
+}
+.workspace-breadcrumb strong,.workspace-account strong { color:#171717!important; }
+
+/* Remove inherited navy hero fills on admin, analytics and dashboard pages. */
+.platform-dashboard,.analytics-page--mosaic { color:#202020!important; }
+.platform-dashboard__hero,.analytics-page--mosaic>.admin-page-hero,
+.admin-console-hero,.admin-workspace-hero,.admin-module-hero,.admin-page-hero {
+  background:#FFFFFF!important; color:#202020!important;
+  border:1px solid #E8E5DE!important; border-top:3px solid #C5A04A!important;
+  box-shadow:0 10px 30px rgba(25,25,25,.035)!important;
+}
+.platform-dashboard__hero h1,.platform-dashboard__hero h2,
+.analytics-page--mosaic>.admin-page-hero h1,
+.admin-console-hero h1,.admin-workspace-hero h1,.admin-module-hero h1,
+.admin-page-hero h1 { color:#171717!important; }
+.platform-dashboard__hero p,.admin-console-hero p,.admin-workspace-hero p,
+.admin-module-hero p,.admin-page-hero p { color:#68645D!important; }
+.platform-dashboard__eyebrow,.admin-console-hero__eyebrow,
+.admin-workspace-hero__eyebrow,.admin-module-hero__eyebrow,
+.analytics-page--mosaic .analytics-page__eyebrow,
+.analytics-page--mosaic .admin-analytics-section-head span { color:#98732F!important; }
+.platform-dashboard__hero-action {
+  background:#171717!important; color:#FFFFFF!important; border:1px solid #171717!important;
+}
+.platform-dashboard__hero-action:hover { background:#34312B!important; color:#FFFFFF!important; }
+.admin-console-hero__aside { border-color:#E8E5DE!important; }
+.admin-console-hero__aside strong { color:#98732F!important; }
+.admin-console-hero__aside span,.admin-console-hero__aside small { color:#68645D!important; }
+.analytics-page--mosaic .admin-analytics-intro,
+.analytics-page--mosaic .admin-analytics-footer {
+  background:#FFFFFF!important; border-color:#E8E5DE!important;
+}
+.analytics-page--mosaic .admin-analytics-intro h2,
+.analytics-page--mosaic .admin-analytics-section-head h2,
+.analytics-page--mosaic .admin-analytics-kpi strong,
+.analytics-page--mosaic .admin-analytics-workflow article>strong,
+.analytics-page--mosaic .admin-analytics-role__top strong { color:#171717!important; }
+.analytics-page--mosaic .admin-analytics-track__fill--students,
+.analytics-page--mosaic .admin-analytics-workflow .admin-analytics-track>span { background:#171717!important; }
+.analytics-page--mosaic .admin-analytics-track__fill--university { background:#8B8170!important; }
+.analytics-page--mosaic .admin-analytics-track__fill--company { background:#D6CDBD!important; }
+.analytics-page--mosaic .admin-analytics-track__fill--admins { background:#C5A04A!important; }
+
+/* Landing and authentication pages. */
+.public-hero,.landing-relative-1 {
+  background:#F7F7F5!important; color:#202020!important;
+}
+.public-hero:before { background:radial-gradient(ellipse at 60% 35%,#F0E8D6 0%,#F7F7F5 45%,transparent 72%)!important; }
+.public-hero h1,.public-section-heading h2,.public-workflow h2,.public-cta h2 { color:#171717!important; }
+.public-hero h1 em,.public-section-heading em,.public-kicker,.public-eyebrow { color:#98732F!important; }
+.public-product__rail { background:#171717!important; }
+.public-product__rail span.is-active { background:#C5A04A!important; color:#171717!important; }
+.auth-aside,.auth-shell__aside,.auth-visual {
+  background:#171717!important; color:#FFFFFF!important;
+}
+.auth-aside__eyebrow,.auth-aside__point-icon,.auth-shell__aside strong,
+.auth-visual em { color:#D8B96F!important; }
+.auth-aside__app-tagline,.auth-aside__subhead,.auth-aside__point,
+.auth-aside__quote-text { color:#E5E2DB!important; }
+.auth-aside__logo,.auth-mobile-logo,.auth-shell__brand-mark,.auth-brand__mark {
+  background:#C5A04A!important; color:#171717!important;
+}
+
+/* Student welcome panel: black, not navy; gold replaces lime. */
+.student-dashboard__welcome {
+  background:#171717!important; border-color:#29251E!important; border-top-color:#C5A04A!important;
+}
+.student-dashboard__welcome h1 { color:#FFFFFF!important; }
+.student-dashboard__welcome p { color:#D1CEC7!important; }
+.student-dashboard__eyebrow { color:#D8B96F!important; }
+.student-dashboard__primary-action { background:#C5A04A!important; color:#171717!important; }
+.student-dashboard__primary-action:hover { background:#D7B86F!important; }
+
+/* Integration centre and all shared surfaces. */
+.integration-centre { --ic-ink:#202020; --ic-muted:#68645D; --ic-line:#E8E5DE; --ic-green:#171717; --ic-lime:#C5A04A; color:#202020!important; }
+.integration-centre .integration-hero {
+  background:#FFFFFF!important; color:#202020!important; border:1px solid #E8E5DE!important;
+  border-top:3px solid #C5A04A!important;
+}
+.integration-centre .integration-hero h2 { color:#171717!important; }
+.integration-centre .integration-hero p,.integration-centre .integration-hero__meta { color:#68645D!important; }
+.integration-centre .integration-node { background:#F7F1E4!important; border-color:#E8D8B4!important; color:#806126!important; }
+.integration-centre .integration-node--main { background:#171717!important; color:#D8B96F!important; }
+.integration-centre .integration-code { background:#171717!important; color:#F5F3EE!important; border-color:#333!important; }
+.card,.ui-card,.panel,.content-card,.dashboard-card,.stat-card,.admin-console-panel,
+.admin-console-record,.admin-workspace-table-card,.users-panel,.integration-card,
+.integration-panel,.student-card,.application-card,.posting-card,.placement-card,
+.profile-card,.settings-card,.notification-card,.people-card,.tenant-card {
+  background:#FFFFFF!important; border-color:#E8E5DE!important; color:#202020;
+}
+input,select,textarea,.input,.select,.textarea {
+  background:#FFFFFF!important; color:#202020!important; border-color:#E3E0D9!important;
+}
+input:focus,select:focus,textarea:focus,.input:focus,.select:focus,.textarea:focus {
+  border-color:#C5A04A!important; box-shadow:0 0 0 3px rgba(197,160,74,.14)!important;
+}
+.btn--primary,.button--primary,.btn-primary,.button-primary {
+  background:#171717!important; border-color:#171717!important; color:#FFFFFF!important;
+}
+.btn--primary:hover,.button--primary:hover,.btn-primary:hover,.button-primary:hover {
+  background:#34312B!important; border-color:#34312B!important; color:#FFFFFF!important;
+}
+.btn--secondary,.btn--outline,.button--secondary,.btn-secondary {
+  background:#FFFFFF!important; border-color:#D8C49A!important; color:#72551D!important;
+}
+.btn--secondary:hover,.btn--outline:hover,.button--secondary:hover,.btn-secondary:hover {
+  background:#F7F1E4!important; border-color:#C5A04A!important;
+}
+table th,thead th { background:#FAF9F6!important; color:#6B665D!important; }
+table td,table th { border-color:#EEECE7!important; }
+tbody tr:hover { background:#FBFAF7!important; }
+@media(max-width:767px) {
+  .platform-dashboard__hero,.admin-console-hero,.admin-workspace-hero,
+  .admin-module-hero,.admin-page-hero { border-radius:13px!important; }
+}
+
+
+/* ADMIN-SIDE CORRECTION — target the actual platform-admin class names. */
+:root {
+  --teal-deep:#171717;
+  --teal:#242424;
+  --teal-soft:#F1EBDD;
+  --sun:#C5A04A;
+  --sun-soft:#F7F1E4;
+  --ink:#202020;
+  --muted:#68645D;
+  --faint:#89847A;
+  --line:#E8E5DE;
+  --bg:#F7F7F5;
+  --paper:#FFFFFF;
+  --on-dark:#E5E2DB;
+  --on-dark-faint:#89847A;
+  --status-info:#806126;
+  --status-info-bg:#F7F1E4;
+  --shadow-floating:0 18px 44px -28px rgba(20,20,20,.16);
+  --sims-status-info:#806126;
+  --sims-status-info-bg:#F7F1E4;
+}
+/* Platform admin navigation must be light, including its mobile drawer. */
+.admin-sidebar,
+.mobile-nav__panel--admin,
+.workspace-sidebar--admin .admin-sidebar {
+  background:#FFFFFF!important;
+  color:#202020!important;
+  border-color:#E8E5DE!important;
+}
+.admin-sidebar__brand { color:#171717!important; }
+.admin-sidebar__brand-copy strong { color:#171717!important; }
+.admin-sidebar__brand-copy small,
+.admin-sidebar__workspace-label,
+.admin-sidebar__group-title,
+.admin-sidebar__user-copy span { color:#77736B!important; }
+.admin-sidebar__workspace {
+  background:#FAF9F6!important;
+  border:1px solid #E8E5DE!important;
+}
+.admin-sidebar__workspace strong,
+.admin-sidebar__workspace>span:last-child,
+.admin-sidebar__user-copy strong { color:#292929!important; }
+.admin-sidebar__navigation .nav-link,
+.admin-sidebar__navigation .nav-link--inactive { color:#55514A!important; }
+.admin-sidebar__navigation .nav-link--inactive:hover {
+  background:#F7F6F2!important; border-color:#E8E5DE!important; color:#171717!important;
+}
+.admin-sidebar__navigation .nav-link--active,
+.admin-sidebar__navigation .nav-link--active:hover {
+  background:#F7F1E4!important; border-color:#E8D8B4!important;
+  color:#72551D!important; box-shadow:inset 3px 0 #C5A04A!important;
+}
+.admin-sidebar__footer { background:#FAF9F6!important; border-color:#E8E5DE!important; }
+.admin-sidebar__signout { color:#68645D!important; }
+.admin-sidebar__signout:hover { background:#F1EBDD!important; color:#171717!important; }
+.admin-sidebar__brand-mark,.admin-sidebar .avatar--sidebar {
+  background:#C5A04A!important; color:#171717!important;
+}
+.admin-sidebar a:focus-visible,.admin-sidebar button:focus-visible {
+  outline-color:#C5A04A!important;
+}
+/* Every admin page hero previously inherited a dark teal fill. */
+.page-hero,.admin-workspace-hero,.admin-module-hero,.admin-page-hero,
+.profile-hero,.admin-console-hero {
+  background:#FFFFFF!important; color:#202020!important;
+  border:1px solid #E8E5DE!important; border-top:3px solid #C5A04A!important;
+  border-radius:18px!important;
+  box-shadow:0 10px 30px rgba(25,25,25,.035)!important;
+}
+.page-hero h1,.admin-workspace-hero h1,.admin-module-hero h1,
+.admin-page-hero h1,.profile-hero h1,.admin-console-hero h1 {
+  color:#171717!important;
+}
+.page-hero p,.admin-workspace-hero p,.admin-module-hero p,
+.admin-page-hero p,.profile-hero p,.admin-console-hero p {
+  color:#68645D!important;
+}
+.page-hero__eyebrow,.admin-workspace-hero__eyebrow,
+.admin-module-hero__eyebrow,.admin-console-hero__eyebrow {
+  color:#98732F!important;
+}
+.page-hero__aside { border-color:#E8E5DE!important; }
+.page-hero__aside strong,.admin-console-hero__aside strong { color:#98732F!important; }
+.page-hero__aside>span,.page-hero__aside small,
+.admin-console-hero__aside span,.admin-console-hero__aside small { color:#68645D!important; }
+.page-hero .btn--secondary { border-color:#D8C49A!important; color:#72551D!important; }
+.admin-workspace-hero__icon,.admin-module-hero__icon {
+  background:#F7F1E4!important; color:#806126!important;
+}
+/* Admin dashboard, governance, users, tenants, analytics and recycle-bin surfaces. */
+.admin-workspace-page,.admin-recycle-page,.admin-module-page,.admin-console,
+.users-page,.tenants-page,.notifications-page,.profile-page,
+.admin-console-page,.admin-analytics-page {
+  color:#202020!important;
+}
+.admin-workspace-metrics,.admin-workspace-table-card,.users-panel,
+.admin-console-panel,.admin-console-record,.admin-broadcast-card,
+.admin-alert-card,.admin-console-note,.admins-quota,.admin-row,
+.users-drawer,.users-drawer__header,.users-drawer__body {
+  background:#FFFFFF!important; border-color:#E8E5DE!important; color:#202020!important;
+}
+.admin-workspace-table-toolbar,.admin-workspace-table-foot,
+.admin-console-table th,.admin-console-table thead th,
+.admin-workspace-page .table th,.admin-workspace-page .th {
+  background:#FAF9F6!important; border-color:#E8E5DE!important; color:#68645D!important;
+}
+.admin-workspace-table-card::before,.users-panel::before { background:#C5A04A!important; }
+.admin-console-icon,.admin-alert-card__icon,.admins-quota__icon {
+  background:#F7F1E4!important; color:#806126!important;
+}
+.admin-console-pill,.admin-log-action {
+  background:#F7F1E4!important; color:#72551D!important;
+}
+.admin-console-filter-tabs button.is-active {
+  border-color:#C5A04A!important; background:#171717!important; color:#FFFFFF!important;
+}
+.admin-console-track { background:#F1EBDD!important; }
+.admin-console-track>span,.admin-console-track--stacked>span { background:#171717!important; }
+.admin-console-track--stacked>i { background:#C5A04A!important; }
+.admin-workspace-form .admin-workspace-textarea,
+.admin-console-textarea,.admin-console-select {
+  background:#FFFFFF!important; color:#202020!important; border-color:#E3E0D9!important;
+}
+.admin-workspace-textarea:focus,.admin-console-textarea:focus,
+.admin-console-select:focus {
+  border-color:#C5A04A!important; background:#FFFFFF!important;
+  box-shadow:0 0 0 3px rgba(197,160,74,.14)!important;
+}
+.admin-workspace-metrics .stat-card__value,.admin-workspace-metrics .stat-card__label,
+.admin-workspace-toolbar strong,.admin-console-panel__heading h2,
+.admin-console-section-heading h2,.admin-console-record__top h3,
+.admin-console-table td,.admin-broadcast-card h2,.admin-alert-card h3 {
+  color:#202020!important;
+}
+.admin-workspace-metrics .stat-card__icon,.admin-workspace-metrics .stat-card__icon svg {
+  background:#F7F1E4!important; color:#806126!important;
+}
+.admin-log-action,.users-row--selected { background:#F7F1E4!important; color:#72551D!important; }
+.users-row--selected:hover,.users-row:hover { background:#FAF9F6!important; }
+.users-identity__name,.users-drawer__name,.users-detail-grid dd { color:#202020!important; }
+.users-link { color:#806126!important; }
+.users-link:hover { color:#72551D!important; }
+.admins-slot--filled { background:#C5A04A!important; }
+.admins-quota__icon,.admins-slot--filled { color:#72551D!important; }
+.admin-undo,.users-undo { background:#171717!important; border-color:#171717!important; }
+.admin-undo button,.users-undo__btn { background:#C5A04A!important; color:#171717!important; }
+.admin-workspace-page .btn--primary,.admin-console-page .btn--primary,
+.admin-module-page .btn--primary,.users-page .btn--primary,
+.tenants-page .btn--primary,.admin-recycle-page .btn--primary {
+  background:#171717!important; border-color:#171717!important; color:#FFFFFF!important;
+}
+.admin-workspace-page .btn--secondary,.admin-console-page .btn--secondary,
+.admin-module-page .btn--secondary,.users-page .btn--secondary,
+.tenants-page .btn--secondary,.admin-recycle-page .btn--secondary {
+  background:#FFFFFF!important; border-color:#D8C49A!important; color:#72551D!important;
+}
+.admin-workspace-page input,.admin-workspace-page select,.admin-workspace-page textarea,
+.admin-console-page input,.admin-console-page select,.admin-console-page textarea,
+.admin-module-page input,.admin-module-page select,.admin-module-page textarea,
+.users-page input,.users-page select,.users-page textarea,
+.tenants-page input,.tenants-page select,.tenants-page textarea {
+  background:#FFFFFF!important; color:#202020!important; border-color:#E3E0D9!important;
+}
+@media(max-width:1023px) {
+  .mobile-nav__panel--admin .admin-sidebar { background:#FFFFFF!important; }
+}
+
+
+/* STUDENT PORTAL CORRECTION — apply the same white / black / muted-gold system
+   to every student workflow, not only the shared dashboard shell. */
+.student-dashboard,
+.student-applications-page,
+.student-placements-page,
+.student-placement-detail-page {
+  color:#202020!important;
+}
+.student-dashboard__welcome {
+  background:#FFFFFF!important;
+  color:#202020!important;
+  border:1px solid #E8E5DE!important;
+  border-top:3px solid #C5A04A!important;
+  box-shadow:0 10px 30px rgba(25,25,25,.035)!important;
+}
+.student-dashboard__welcome h1,
+.student-dashboard__panel-heading h2,
+.student-dashboard__stat strong,
+.student-dashboard__opportunity-copy strong,
+.student-dashboard__application-copy strong,
+.student-dashboard__placement-meta strong,
+.student-dashboard__notification strong,
+.student-dashboard__tip strong {
+  color:#171717!important;
+}
+.student-dashboard__welcome p,
+.student-dashboard__muted,
+.student-dashboard__state,
+.student-dashboard__stat-label,
+.student-dashboard__stat small,
+.student-dashboard__opportunity-copy small,
+.student-dashboard__application-copy small,
+.student-dashboard__notification small,
+.student-dashboard__placement-meta small {
+  color:#68645D!important;
+}
+.student-dashboard__eyebrow,
+.student-dashboard__tip a { color:#98732F!important; }
+.student-dashboard__welcome-art,
+.student-dashboard__welcome-decoration { opacity:.12!important; }
+.student-dashboard__primary-action {
+  background:#171717!important;
+  border:1px solid #171717!important;
+  color:#FFFFFF!important;
+}
+.student-dashboard__primary-action:hover { background:#34312B!important; }
+.student-dashboard__stat,
+.student-dashboard__panel,
+.student-dashboard__placement-summary,
+.student-dashboard__opportunity,
+.student-dashboard__application,
+.student-dashboard__notification,
+.student-dashboard__tip {
+  border-color:#E8E5DE!important;
+}
+.student-dashboard__stat,
+.student-dashboard__panel,
+.student-dashboard__placement-summary {
+  background:#FFFFFF!important;
+  color:#202020!important;
+}
+.student-dashboard__stat-icon,
+.student-dashboard__opportunity-arrow,
+.student-dashboard__tip>span {
+  background:#F7F1E4!important;
+  color:#806126!important;
+}
+.student-dashboard__progress-track,
+.student-dashboard__placement-progress {
+  background:#F1EBDD!important;
+}
+.student-dashboard__progress-track span,
+.student-dashboard__notification-dot:not(.is-read) {
+  background:#C5A04A!important;
+}
+.student-dashboard__quick-links a {
+  background:#FFFFFF!important;
+  border-color:#E8E5DE!important;
+  color:#292929!important;
+}
+.student-dashboard__quick-links a:hover {
+  background:#F7F1E4!important;
+  border-color:#D8C49A!important;
+  color:#72551D!important;
+}
+.student-dashboard__tip {
+  background:#FAF9F6!important;
+  border-color:#E8E5DE!important;
+}
+.student-dashboard__tip p { color:#68645D!important; }
+
+/* Applications, placements and placement detail pages. */
+.student-applications-page .student-application-card,
+.student-placements-page .placements-student-grid>a,
+.student-placement-detail-page .placement-detail-mb-6-1>*,
+.student-placement-detail-page .daily-report-editor,
+.student-placement-detail-page .daily-report-week-card {
+  background:#FFFFFF!important;
+  border-color:#E8E5DE!important;
+  color:#202020!important;
+  box-shadow:0 5px 18px rgba(25,25,25,.035)!important;
+}
+.student-applications-page .student-application-card:hover,
+.student-placements-page .placements-student-grid>a:hover {
+  border-color:#D8C49A!important;
+  box-shadow:0 12px 26px rgba(25,25,25,.06)!important;
+}
+.student-applications-page .student-application-card__identity h2,
+.student-placements-page .placements-student-grid h2,
+.student-placements-page .placements-student-grid> a > div:nth-of-type(2) p:last-child,
+.student-placements-page .placements-student-grid> a > p:last-child,
+.student-placement-detail-page .daily-report-entry-date,
+.student-placement-detail-page>a:first-child {
+  color:#171717!important;
+}
+.student-applications-page .student-application-card__identity p,
+.student-applications-page .student-application-card__meta,
+.student-placements-page .placements-student-grid>a>p,
+.student-placement-detail-page .daily-report-week-context,
+.student-placement-detail-page .daily-report-entry-learning {
+  color:#68645D!important;
+}
+.student-applications-page .student-application-card__meta span {
+  background:#FAF9F6!important;
+  border-color:#E8E5DE!important;
+  color:#55514A!important;
+}
+.student-applications-page .student-application-card__actions,
+.student-placements-page .placements-student-grid>a>div:nth-of-type(2),
+.student-placements-page .placements-student-grid>a>p:last-child,
+.student-placement-detail-page .daily-report-entry {
+  border-color:#E8E5DE!important;
+}
+.student-placement-detail-page .placement-detail-mb-6-1 :where(svg) {
+  color:#98732F!important;
+}
+.student-placement-detail-page .daily-report-entry-tasks {
+  color:#292929!important;
+}
+.student-applications-page :where(button,a):focus-visible,
+.student-placements-page :where(button,a,input):focus-visible,
+.student-placement-detail-page :where(button,a,input,textarea,select):focus-visible {
+  outline-color:#C5A04A!important;
+}
+.student-applications-page .placements-toolbar,
+.student-placements-page .placements-toolbar {
+  color:#202020!important;
+}
+.student-dashboard .badge,
+.student-applications-page .badge,
+.student-placements-page .badge {
+  border-color:#E8D8B4!important;
+}
+
+
+/* STUDENT PORTAL FINAL LAYOUT + CONTRAST REPAIR.
+   The white welcome panel previously retained a white heading, making it unreadable.
+   Student grids also need explicit tablet/mobile collapse rules. */
+.student-dashboard__welcome {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:clamp(18px,3vw,32px)!important;
+  min-width:0!important;
+  background:#FFFFFF!important;
+  color:#202020!important;
+}
+.student-dashboard__welcome-copy { min-width:0!important; flex:1 1 560px!important; }
+.student-dashboard__welcome h1 { color:#171717!important; }
+.student-dashboard__welcome p { color:#68645D!important; }
+.student-dashboard__eyebrow { color:#98732F!important; }
+.student-dashboard__welcome-art { flex:0 1 230px!important; }
+.student-dashboard__art-card {
+  background:#F7F1E4!important;
+  border-color:#E8D8B4!important;
+  color:#806126!important;
+}
+.student-dashboard__art-card strong { color:#171717!important; }
+.student-dashboard__art-card span { color:#68645D!important; }
+.student-dashboard__secondary-action {
+  background:#FFFFFF!important;
+  border-color:#D8C49A!important;
+  color:#72551D!important;
+}
+.student-dashboard__secondary-action:hover {
+  background:#F7F1E4!important;
+  border-color:#C5A04A!important;
+  color:#72551D!important;
+}
+.student-dashboard__company-mark,
+.student-dashboard__empty-icon,
+.student-dashboard__opportunity-icon,
+.student-dashboard__application-mark {
+  background:#F7F1E4!important;
+  color:#806126!important;
+}
+.student-dashboard__placement-title h3,
+.student-dashboard__text-link { color:#171717!important; }
+.student-dashboard__opportunity,
+.student-dashboard__application,
+.student-dashboard__notification { border-color:#EEECE7!important; }
+.student-dashboard__progress strong { color:#72551D!important; }
+
+/* Keep student content grids readable at every viewport width. */
+.student-applications-page .student-application-list,
+.student-placements-page .placements-student-grid {
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+}
+.student-applications-page .student-application-card,
+.student-placements-page .placements-student-grid>a {
+  min-width:0!important;
+  height:100%!important;
+  overflow-wrap:anywhere!important;
+}
+.student-applications-page .student-application-card__top,
+.student-applications-page .student-application-card__identity,
+.student-applications-page .student-application-card__actions {
+  min-width:0!important;
+  flex-wrap:wrap!important;
+}
+.student-applications-page .student-application-card__identity h2,
+.student-placements-page .placements-student-grid h2 {
+  overflow-wrap:anywhere!important;
+  white-space:normal!important;
+}
+.student-placements-page .placements-student-grid>a>div:nth-of-type(2) {
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+.student-placement-detail-page .placement-detail-mb-6-1 {
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+}
+.student-placement-detail-page .placement-detail-grid-1 {
+  grid-template-columns:minmax(0,2fr) minmax(260px,1fr)!important;
+}
+.student-placement-detail-page .placement-detail-grid-1>.placement-detail-col-span-2-1 {
+  grid-column:1!important;
+}
+.student-placement-detail-page .placement-detail-grid-1>* {
+  min-width:0!important;
+  overflow-wrap:anywhere!important;
+}
+.student-placement-detail-page :where(input,textarea,select) {
+  max-width:100%!important;
+  min-width:0!important;
+}
+@media(max-width:900px) {
+  .student-placement-detail-page .placement-detail-mb-6-1 {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  .student-placement-detail-page .placement-detail-grid-1 {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .student-placement-detail-page .placement-detail-grid-1>.placement-detail-col-span-2-1 {
+    grid-column:auto!important;
+  }
+}
+@media(max-width:720px) {
+  .student-applications-page .student-application-list,
+  .student-placements-page .placements-student-grid {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .student-dashboard__welcome {
+    align-items:flex-start!important;
+    flex-direction:column!important;
+    padding:24px 21px!important;
+  }
+  .student-dashboard__welcome-art { display:none!important; }
+  .student-dashboard__welcome-actions {
+    align-items:stretch!important;
+    flex-direction:column!important;
+  }
+  .student-dashboard__welcome-actions a {
+    width:100%!important;
+    justify-content:center!important;
+  }
+  .student-dashboard__stats { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  .student-placement-detail-page .placement-detail-mb-6-1 {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+}
+@media(max-width:420px) {
+  .student-dashboard__stats,
+  .student-placement-detail-page .placement-detail-mb-6-1 {
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  .student-applications-page .student-application-card,
+  .student-placements-page .placements-student-grid>a {
+    padding:17px!important;
+  }
+  .student-applications-page .student-application-card__actions {
+    align-items:stretch!important;
+    flex-direction:column!important;
+  }
+  .student-applications-page .student-application-card__actions>* {
+    width:100%!important;
+    margin-right:0!important;
+    justify-content:center!important;
+  }
+}
+
+
+/* STUDENT DASHBOARD — final structural repair and complete colour pass.
+   Scope is limited to the student dashboard; no data or interaction changes. */
+.student-dashboard {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  align-content:start!important;
+  gap:22px!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  color:#202020!important;
+}
+.student-dashboard > *,
+.student-dashboard__main > *,
+.student-dashboard__primary-column > *,
+.student-dashboard__side-column > * {
+  min-width:0!important;
+  max-width:100%!important;
+}
+.student-dashboard__welcome {
+  position:relative!important;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  min-height:220px!important;
+  gap:clamp(18px,3vw,34px)!important;
+  overflow:hidden!important;
+  padding:clamp(24px,3.5vw,38px)!important;
+  border:1px solid #E8E5DE!important;
+  border-top:3px solid #C5A04A!important;
+  border-radius:18px!important;
+  background:#FFFFFF!important;
+  color:#202020!important;
+  box-shadow:0 10px 30px rgba(25,25,25,.045)!important;
+}
+.student-dashboard__welcome::after {
+  right:-115px!important;
+  bottom:-205px!important;
+  width:390px!important;
+  height:390px!important;
+  border-color:rgba(197,160,74,.18)!important;
+}
+.student-dashboard__welcome-copy {
+  position:relative!important;
+  z-index:1!important;
+  flex:1 1 560px!important;
+  width:auto!important;
+  max-width:650px!important;
+  min-width:0!important;
+}
+.student-dashboard__welcome h1 {
+  max-width:100%!important;
+  color:#171717!important;
+  font-size:clamp(1.8rem,3.3vw,2.55rem)!important;
+  line-height:1.12!important;
+  overflow-wrap:anywhere!important;
+}
+.student-dashboard__welcome p {
+  max-width:580px!important;
+  color:#68645D!important;
+}
+.student-dashboard__eyebrow,
+.student-dashboard__eyebrow--dark {
+  color:#98732F!important;
+}
+.student-dashboard__welcome-actions {
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  gap:10px!important;
+}
+.student-dashboard__primary-action {
+  background:#171717!important;
+  border-color:#171717!important;
+  color:#FFFFFF!important;
+}
+.student-dashboard__primary-action:hover {
+  background:#38332A!important;
+  border-color:#38332A!important;
+  color:#FFFFFF!important;
+}
+.student-dashboard__secondary-action {
+  background:#FFFFFF!important;
+  border:1px solid #D8C49A!important;
+  color:#72551D!important;
+}
+.student-dashboard__secondary-action:hover {
+  background:#F7F1E4!important;
+  border-color:#C5A04A!important;
+  color:#72551D!important;
+}
+.student-dashboard__welcome-art {
+  display:grid!important;
+  flex:0 0 210px!important;
+  width:210px!important;
+  min-width:180px!important;
+  opacity:1!important;
+}
+.student-dashboard__art-orbit {
+  border-color:rgba(197,160,74,.24)!important;
+}
+.student-dashboard__art-card {
+  background:#F7F1E4!important;
+  border:1px solid #E8D8B4!important;
+  color:#806126!important;
+  box-shadow:0 12px 30px rgba(25,25,25,.08)!important;
+}
+.student-dashboard__art-card strong { color:#171717!important; }
+.student-dashboard__art-card span { color:#68645D!important; }
+
+.student-dashboard__stats {
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:14px!important;
+  width:100%!important;
+}
+.student-dashboard__stat {
+  min-width:0!important;
+  padding:19px!important;
+  background:#FFFFFF!important;
+  border:1px solid #E8E5DE!important;
+  border-radius:15px!important;
+  box-shadow:0 5px 18px rgba(25,25,25,.035)!important;
+}
+.student-dashboard__stat-icon {
+  background:#F7F1E4!important;
+  color:#806126!important;
+}
+.student-dashboard__stat-label,
+.student-dashboard__stat>small { color:#68645D!important; }
+.student-dashboard__stat>strong { color:#171717!important; }
+
+.student-dashboard__main {
+  display:grid!important;
+  grid-template-columns:minmax(0,1.55fr) minmax(250px,.85fr)!important;
+  align-items:start!important;
+  gap:18px!important;
+  width:100%!important;
+}
+.student-dashboard__primary-column,
+.student-dashboard__side-column {
+  display:grid!important;
+  min-width:0!important;
+  gap:18px!important;
+}
+.student-dashboard__panel,
+.student-dashboard__placement-summary {
+  min-width:0!important;
+  background:#FFFFFF!important;
+  border:1px solid #E8E5DE!important;
+  border-radius:15px!important;
+  box-shadow:0 5px 18px rgba(25,25,25,.03)!important;
+}
+.student-dashboard__panel { padding:21px!important; }
+.student-dashboard__panel-heading h2,
+.student-dashboard__placement-empty h2,
+.student-dashboard__placement-title h3,
+.student-dashboard__placement-meta strong,
+.student-dashboard__opportunity-copy strong,
+.student-dashboard__application-copy strong,
+.student-dashboard__notification strong,
+.student-dashboard__tip strong {
+  color:#171717!important;
+}
+.student-dashboard__panel-heading p,
+.student-dashboard__placement-empty p,
+.student-dashboard__placement-title p,
+.student-dashboard__placement-meta small,
+.student-dashboard__opportunity-copy small,
+.student-dashboard__application-copy small,
+.student-dashboard__notification small,
+.student-dashboard__muted,
+.student-dashboard__state,
+.student-dashboard__tip p {
+  color:#68645D!important;
+}
+.student-dashboard__text-link,
+.student-dashboard__tip a { color:#806126!important; }
+.student-dashboard__text-link:hover,
+.student-dashboard__tip a:hover { color:#72551D!important; }
+.student-dashboard__company-mark,
+.student-dashboard__empty-icon,
+.student-dashboard__opportunity-icon,
+.student-dashboard__application-mark,
+.student-dashboard__opportunity-arrow,
+.student-dashboard__tip>span {
+  background:#F7F1E4!important;
+  color:#806126!important;
+}
+.student-dashboard__placement-meta,
+.student-dashboard__opportunity,
+.student-dashboard__application,
+.student-dashboard__notification,
+.student-dashboard__progress {
+  border-color:#EEECE7!important;
+}
+.student-dashboard__progress>div:first-child { color:#68645D!important; }
+.student-dashboard__progress strong { color:#72551D!important; }
+.student-dashboard__progress-track,
+.student-dashboard__placement-progress { background:#F1EBDD!important; }
+.student-dashboard__progress-track span { background:#C5A04A!important; }
+.student-dashboard__quick-links a {
+  background:#FFFFFF!important;
+  border:1px solid #E8E5DE!important;
+  color:#292929!important;
+}
+.student-dashboard__quick-links a:hover {
+  background:#F7F1E4!important;
+  border-color:#D8C49A!important;
+  color:#72551D!important;
+}
+.student-dashboard__tip {
+  background:#FAF9F6!important;
+  border-color:#E8E5DE!important;
+}
+.student-dashboard__notification-dot:not(.is-read) { background:#C5A04A!important; }
+.student-dashboard :where(input,select,textarea) {
+  background:#FFFFFF!important;
+  border-color:#E3E0D9!important;
+  color:#202020!important;
+}
+.student-dashboard :where(input,select,textarea):focus {
+  border-color:#C5A04A!important;
+  box-shadow:0 0 0 3px rgba(197,160,74,.14)!important;
+}
+.student-dashboard :where(a,button):focus-visible {
+  outline:3px solid #C5A04A!important;
+  outline-offset:3px!important;
+}
+.student-dashboard .badge { border-color:#E8D8B4!important; }
+
+@media(max-width:1180px) {
+  .student-dashboard__stats { grid-template-columns:repeat(2,minmax(0,1fr))!important; }
+  .student-dashboard__main { grid-template-columns:minmax(0,1fr)!important; }
+  .student-dashboard__side-column {
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    align-items:start!important;
+  }
+  .student-dashboard__tip { grid-column:1/-1!important; }
+}
+@media(max-width:720px) {
+  .student-dashboard { gap:16px!important; }
+  .student-dashboard__welcome {
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    min-height:0!important;
+    padding:24px 20px!important;
+    border-radius:16px!important;
+  }
+  .student-dashboard__welcome-copy { flex:1 1 auto!important; width:100%!important; }
+  .student-dashboard__welcome-art { display:none!important; }
+  .student-dashboard__welcome-actions {
+    width:100%!important;
+    align-items:stretch!important;
+    flex-direction:column!important;
+  }
+  .student-dashboard__welcome-actions>* { width:100%!important; }
+  .student-dashboard__side-column { grid-template-columns:minmax(0,1fr)!important; }
+  .student-dashboard__panel { padding:18px!important; }
+}
+@media(max-width:420px) {
+  .student-dashboard__stats { grid-template-columns:repeat(2,minmax(0,1fr))!important; gap:9px!important; }
+  .student-dashboard__stat { padding:13px!important; }
+  .student-dashboard__stat>strong { font-size:1.4rem!important; }
+  .student-dashboard__panel-heading { flex-wrap:wrap!important; }
+  .student-dashboard__placement-meta { grid-template-columns:minmax(0,1fr)!important; }
+  .student-dashboard__application { align-items:flex-start!important; flex-wrap:wrap!important; }
+}
+
+
+/* ADMIN SIDEBAR — align navigation and sign-out with the white / black / gold system. */
+.admin-sidebar {
+  background:#FFFFFF!important;
+  color:#202020!important;
+  border-right:1px solid #E8E5DE!important;
+}
+.admin-sidebar__brand { color:#171717!important; border-bottom:1px solid #F0EEE9!important; }
+.admin-sidebar__brand-mark { background:#171717!important; color:#D8B96F!important; }
+.admin-sidebar__brand-copy strong,
+.admin-sidebar__workspace strong,
+.admin-sidebar__user-copy strong { color:#171717!important; }
+.admin-sidebar__brand-copy small,
+.admin-sidebar__workspace-label,
+.admin-sidebar__user-copy span,
+.admin-sidebar__group-title { color:#89847A!important; }
+.admin-sidebar__workspace {
+  background:#FAF9F6!important;
+  border:1px solid #E8E5DE!important;
+}
+.admin-sidebar__workspace > span:last-child { color:#68645D!important; }
+.admin-sidebar__navigation { scrollbar-color:#D8D1C3 transparent!important; }
+.admin-sidebar__navigation .nav-link {
+  color:#55514A!important;
+  border-color:transparent!important;
+}
+.admin-sidebar__navigation .nav-link--inactive:hover {
+  background:#F7F6F2!important;
+  border-color:#EEECE7!important;
+  color:#171717!important;
+}
+.admin-sidebar__navigation .nav-link--active,
+.admin-sidebar__navigation .nav-link--active:hover {
+  background:#F7F1E4!important;
+  border-color:#E8D8B4!important;
+  color:#72551D!important;
+  box-shadow:inset 3px 0 0 #C5A04A!important;
+}
+.admin-sidebar__footer {
+  background:#FFFFFF!important;
+  border-top:1px solid #E8E5DE!important;
+}
+.admin-sidebar .avatar--sidebar { background:#F7F1E4!important; color:#806126!important; }
+.admin-sidebar__signout {
+  width:auto!important;
+  min-width:38px!important;
+  padding:0 11px!important;
+  border:1px solid #E8D8B4!important;
+  background:#FFFFFF!important;
+  color:#72551D!important;
+}
+.admin-sidebar__signout:hover {
+  background:#171717!important;
+  border-color:#171717!important;
+  color:#FFFFFF!important;
+}
+.mobile-nav__panel--admin { background:#FFFFFF!important; }
+
+/* ADMIN SETTINGS — replace the legacy teal hero, switches and cards. */
+.settings-page { color:#202020!important; }
+.settings-page .settings-hero {
+  background:#FFFFFF!important;
+  color:#202020!important;
+  border:1px solid #E8E5DE!important;
+  border-top:3px solid #C5A04A!important;
+  border-radius:16px!important;
+  box-shadow:0 10px 30px rgba(25,25,25,.035)!important;
+}
+.settings-page .settings-eyebrow { color:#98732F!important; }
+.settings-page .settings-hero h1 { color:#171717!important; }
+.settings-page .settings-hero p { color:#68645D!important; }
+.settings-page .settings-hero-mark {
+  background:#F7F1E4!important;
+  border:1px solid #E8D8B4!important;
+  color:#806126!important;
+}
+.settings-page .settings-card,
+.settings-page .settings-aside-card {
+  background:#FFFFFF!important;
+  border:1px solid #E8E5DE!important;
+  border-radius:15px!important;
+  box-shadow:0 6px 22px rgba(25,25,25,.035)!important;
+}
+.settings-page .settings-main > .settings-card:first-child::before { background:#C5A04A!important; }
+.settings-page .settings-card-head { border-color:#EEECE7!important; }
+.settings-page .settings-icon,
+.settings-page .settings-row-icon,
+.settings-page .settings-master-symbol {
+  background:#F7F1E4!important;
+  color:#806126!important;
+}
+.settings-page .settings-master { background:#FAF9F6!important; border:1px solid #EEECE7!important; }
+.settings-page .settings-row { border-color:#EEECE7!important; }
+.settings-page .settings-switch input:checked + span { background:#C5A04A!important; }
+.settings-page .settings-switch span { background:#D8D4CB!important; }
+.settings-page .settings-switch input:focus-visible + span {
+  outline:3px solid #C5A04A!important;
+  outline-offset:3px!important;
+}
+.settings-page .settings-avatar { background:#171717!important; color:#D8B96F!important; }
+.settings-page .settings-role { background:#F7F1E4!important; color:#72551D!important; }
+.settings-page .settings-meta { border-color:#EEECE7!important; }
+.settings-page .settings-meta-item svg,
+.settings-page .settings-help-title svg,
+.settings-page .settings-profile-link { color:#806126!important; }
+.settings-page .settings-profile-link:hover { color:#72551D!important; }
+.settings-page :where(input,select,textarea) {
+  background:#FFFFFF!important;
+  border-color:#E3E0D9!important;
+  color:#202020!important;
+}
+.settings-page :where(input,select,textarea):focus {
+  border-color:#C5A04A!important;
+  box-shadow:0 0 0 3px rgba(197,160,74,.14)!important;
+}
+.settings-page :where(button,a):focus-visible {
+  outline:3px solid #C5A04A!important;
+  outline-offset:3px!important;
+}
+
+/* STUDENT DASHBOARD — final visual hierarchy and responsive refinement. */
+.student-dashboard__welcome {
+  border-radius:20px!important;
+  box-shadow:0 14px 34px rgba(25,25,25,.055)!important;
+}
+.student-dashboard__stats { align-items:stretch!important; }
+.student-dashboard__stat {
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:space-between!important;
+  min-height:132px!important;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+.student-dashboard__stat:hover {
+  transform:translateY(-2px)!important;
+  border-color:#D8C49A!important;
+  box-shadow:0 10px 24px rgba(25,25,25,.06)!important;
+}
+.student-dashboard__panel-heading {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  padding-bottom:14px!important;
+  border-bottom:1px solid #EEECE7!important;
+}
+.student-dashboard__placement-summary { padding:20px!important; }
+.student-dashboard__quick-links { display:grid!important; gap:9px!important; }
+.student-dashboard__quick-links a {
+  min-height:48px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  padding:12px 14px!important;
+  border-radius:11px!important;
+  text-decoration:none!important;
+  transition:background .18s ease,border-color .18s ease,color .18s ease!important;
+}
+.student-dashboard__notification {
+  padding:13px 0!important;
+}
+@media(max-width:720px) {
+  .admin-sidebar__signout { min-height:38px!important; }
+  .student-dashboard__welcome { border-radius:16px!important; }
+  .student-dashboard__stat { min-height:116px!important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .student-dashboard__stat,
+  .student-dashboard__quick-links a { transition:none!important; }
+}
+
+
+/* GLOBAL SIGN-OUT CONTROL — consistent across every role and workspace shell. */
+:where(
+  .sidebar__signout,
+  .admin-sidebar__signout,
+  .workspace-sidebar__signout,
+  .student-sidebar__signout,
+  .sidebar__logout,
+  .logout-button,
+  .signout-button,
+  .sign-out-button,
+  button[aria-label*="logout" i],
+  button[aria-label*="log out" i],
+  button[data-testid*="logout" i],
+  [data-action="logout"]
+) {
+  color:#72551D!important;
+  background:#FFFFFF!important;
+  border:1px solid #E8D8B4!important;
+  border-radius:10px!important;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease!important;
+}
+:where(
+  .sidebar__signout,
+  .admin-sidebar__signout,
+  .workspace-sidebar__signout,
+  .student-sidebar__signout,
+  .sidebar__logout,
+  .logout-button,
+  .signout-button,
+  .sign-out-button,
+  button[aria-label*="logout" i],
+  button[aria-label*="log out" i],
+  button[data-testid*="logout" i],
+  [data-action="logout"]
+):hover {
+  color:#FFFFFF!important;
+  background:#171717!important;
+  border-color:#171717!important;
+}
+:where(
+  .sidebar__signout,
+  .admin-sidebar__signout,
+  .workspace-sidebar__signout,
+  .student-sidebar__signout,
+  .sidebar__logout,
+  .logout-button,
+  .signout-button,
+  .sign-out-button,
+  button[aria-label*="logout" i],
+  button[aria-label*="log out" i],
+  button[data-testid*="logout" i],
+  [data-action="logout"]
+):focus-visible {
+  outline:3px solid #C5A04A!important;
+  outline-offset:3px!important;
+}
+@media(prefers-reduced-motion:reduce) {
+  :where(.sidebar__signout,.admin-sidebar__signout,.workspace-sidebar__signout,.student-sidebar__signout,.sidebar__logout,.logout-button,.signout-button,.sign-out-button,button[aria-label*="logout" i],button[aria-label*="log out" i],button[data-testid*="logout" i],[data-action="logout"]) {
+    transition:none!important;
+  }
+}
+
+
+/* STUDENT PORTAL HEADERS — keep every student page header light.
+   This overrides the legacy navy/black hero treatments without changing page logic. */
+.student-dashboard__welcome,
+.student-applications-page .page-hero,
+.student-placements-page .page-hero,
+.student-placement-detail-page .page-hero {
+  background:#FFFFFF!important;
+  color:#202020!important;
+  border:1px solid #E8E5DE!important;
+  border-top:3px solid #C5A04A!important;
+  border-radius:16px!important;
+  box-shadow:0 10px 30px rgba(25,25,25,.035)!important;
+}
+.student-dashboard__welcome::before,
+.student-dashboard__welcome::after {
+  border-color:rgba(197,160,74,.22)!important;
+}
+.student-dashboard__welcome h1,
+.student-applications-page .page-hero h1,
+.student-placements-page .page-hero h1,
+.student-placement-detail-page .page-hero h1 {
+  color:#171717!important;
+}
+.student-dashboard__welcome p,
+.student-applications-page .page-hero p,
+.student-placements-page .page-hero p,
+.student-placement-detail-page .page-hero p {
+  color:#68645D!important;
+}
+.student-dashboard__eyebrow,
+.student-applications-page .page-hero__eyebrow,
+.student-placements-page .page-hero__eyebrow,
+.student-placement-detail-page .page-hero__eyebrow {
+  color:#98732F!important;
+}
+.student-dashboard__welcome-art { opacity:.72; }
+.student-dashboard__art-orbit { border-color:rgba(197,160,74,.3)!important; }
+.student-dashboard__art-card {
+  background:#FAF9F6!important;
+  border:1px solid #E8D8B4!important;
+  box-shadow:0 10px 28px rgba(25,25,25,.06)!important;
+  color:#806126!important;
+}
+.student-dashboard__art-card span { color:#68645D!important; }
+.student-dashboard__art-card strong { color:#171717!important; }
+.student-dashboard__secondary-action {
+  border-color:#D8C49A!important;
+  background:#FFFFFF!important;
+  color:#72551D!important;
+}
+.student-dashboard__secondary-action:hover {
+  border-color:#C5A04A!important;
+  background:#F7F1E4!important;
+  color:#72551D!important;
+}
+@media(max-width:767px) {
+  .student-dashboard__welcome,
+  .student-applications-page .page-hero,
+  .student-placements-page .page-hero,
+  .student-placement-detail-page .page-hero {
+    border-radius:13px!important;
+  }
+}
+
+
+/* STUDENT OPPORTUNITIES PAGE — override legacy dark hero styling. */
+.opportunities-page.student-portal-page .page-hero,
+.student-portal-page .page-hero--opportunities {
+  background:#FFFFFF!important;
+  background-image:none!important;
+  color:#202020!important;
+  border:1px solid #E8E5DE!important;
+  border-top:3px solid #C5A04A!important;
+  border-radius:16px!important;
+  box-shadow:0 10px 30px rgba(25,25,25,.035)!important;
+}
+.opportunities-page.student-portal-page .page-hero :where(h1,h2,strong) {
+  color:#171717!important;
+}
+.opportunities-page.student-portal-page .page-hero :where(p,span,small) {
+  color:#68645D!important;
+}
+.opportunities-page.student-portal-page .page-hero .page-hero__eyebrow {
+  color:#98732F!important;
+}
+.opportunities-page.student-portal-page .page-hero__aside {
+  background:#FAF9F6!important;
+  border:1px solid #E8D8B4!important;
+  border-radius:13px!important;
+}
+.opportunities-page.student-portal-page .page-hero__aside strong {
+  color:#806126!important;
+}
+
+/* Student dashboard primary and secondary calls to action. */
+.student-dashboard__welcome-actions .student-dashboard__primary-action {
+  background:#171717!important;
+  border:1px solid #171717!important;
+  color:#FFFFFF!important;
+}
+.student-dashboard__welcome-actions .student-dashboard__primary-action :where(svg) {
+  color:#FFFFFF!important;
+}
+.student-dashboard__welcome-actions .student-dashboard__primary-action:hover {
+  background:#34312B!important;
+  border-color:#34312B!important;
+  color:#FFFFFF!important;
+}
+.student-dashboard__welcome-actions .student-dashboard__secondary-action {
+  background:#FFFFFF!important;
+  border:1px solid #D8C49A!important;
+  color:#72551D!important;
+}
+.student-dashboard__welcome-actions .student-dashboard__secondary-action:hover {
+  background:#F7F1E4!important;
+  border-color:#C5A04A!important;
+  color:#72551D!important;
+}
+.student-dashboard__quick-links a {
+  background:#FFFFFF!important;
+  border:1px solid #E8E5DE!important;
+  color:#292929!important;
+}
+.student-dashboard__quick-links a :where(span,svg) {
+  color:#806126!important;
+}
+.student-dashboard__quick-links a:hover {
+  background:#F7F1E4!important;
+  border-color:#D8C49A!important;
+  color:#171717!important;
+}
+.student-dashboard__quick-links a:hover :where(span,svg) {
+  color:#72551D!important;
+}
+.student-dashboard__quick-links a:focus-visible,
+.student-dashboard__welcome-actions a:focus-visible {
+  outline:3px solid #C5A04A!important;
+  outline-offset:3px!important;
+}
+
+
+/* Shared topbar sign-out action — available on every authenticated route. */
+.workspace-signout-button {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:8px!important;
+  min-height:40px!important;
+  padding:0 13px!important;
+  border:1px solid #E8D8B4!important;
+  border-radius:10px!important;
+  background:#FFFFFF!important;
+  color:#72551D!important;
+  font-family:inherit!important;
+  font-size:13px!important;
+  font-weight:600!important;
+  line-height:1.2!important;
+  cursor:pointer!important;
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease!important;
+}
+.workspace-signout-button:hover:not(:disabled) {
+  background:#171717!important;
+  border-color:#171717!important;
+  color:#FFFFFF!important;
+}
+.workspace-signout-button:disabled {
+  opacity:.65!important;
+  cursor:wait!important;
+}
+.workspace-signout-button:focus-visible {
+  outline:3px solid #C5A04A!important;
+  outline-offset:3px!important;
+}
+.workspace-signout-error {
+  max-width:260px;
+  color:#A12D25;
+  font-size:12px;
+}
+@media(max-width:640px) {
+  .workspace-signout-button { min-height:38px!important; padding:0 10px!important; }
+  .workspace-signout-button span { display:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .workspace-signout-button { transition:none!important; }
+}
+
+
+/* Logout buttons — stronger black-and-gold contrast across all workspaces. */
+:where(
+  .sidebar__signout,
+  .admin-sidebar__signout,
+  .workspace-sidebar__signout,
+  .student-sidebar__signout,
+  .sidebar__logout,
+  .logout-button,
+  .signout-button,
+  .sign-out-button,
+  .workspace-signout-button,
+  button[aria-label*="logout" i],
+  button[aria-label*="log out" i],
+  button[data-testid*="logout" i],
+  [data-action="logout"]
+) {
+  background:#202020!important;
+  color:#FFFFFF!important;
+  border:1px solid #202020!important;
+  box-shadow:0 2px 6px rgba(0,0,0,.10)!important;
+}
+:where(
+  .sidebar__signout,
+  .admin-sidebar__signout,
+  .workspace-sidebar__signout,
+  .student-sidebar__signout,
+  .sidebar__logout,
+  .logout-button,
+  .signout-button,
+  .sign-out-button,
+  .workspace-signout-button,
+  button[aria-label*="logout" i],
+  button[aria-label*="log out" i],
+  button[data-testid*="logout" i],
+  [data-action="logout"]
+):hover:not(:disabled) {
+  background:#806126!important;
+  color:#FFFFFF!important;
+  border-color:#806126!important;
+}
+:where(
+  .sidebar__signout,
+  .admin-sidebar__signout,
+  .workspace-sidebar__signout,
+  .student-sidebar__signout,
+  .sidebar__logout,
+  .logout-button,
+  .signout-button,
+  .sign-out-button,
+  .workspace-signout-button,
+  button[aria-label*="logout" i],
+  button[aria-label*="log out" i],
+  button[data-testid*="logout" i],
+  [data-action="logout"]
+):disabled {
+  background:#454545!important;
+  color:#FFFFFF!important;
+  border-color:#454545!important;
+  opacity:.7!important;
+}
+
+/* FINAL LOGOUT BUTTON FIX — override legacy sidebar and topbar button rules. */
+.app-shell .app-sidebar .sidebar__user button.sidebar__signout,
+.app-shell .app-sidebar .admin-sidebar__user button.admin-sidebar__signout,
+.app-shell .mobile-nav__panel .sidebar__user button.sidebar__signout,
+.app-shell .mobile-nav__panel .admin-sidebar__user button.admin-sidebar__signout,
+.app-shell .workspace-topbar button.workspace-signout-button {
+  background:#202020!important;
+  background-color:#202020!important;
+  color:#FFFFFF!important;
+  border:1px solid #202020!important;
+  border-radius:10px!important;
+  box-shadow:0 2px 8px rgba(0,0,0,.12)!important;
+  opacity:1!important;
+}
+.app-shell .app-sidebar .sidebar__user button.sidebar__signout svg,
+.app-shell .app-sidebar .admin-sidebar__user button.admin-sidebar__signout svg,
+.app-shell .mobile-nav__panel .sidebar__user button.sidebar__signout svg,
+.app-shell .mobile-nav__panel .admin-sidebar__user button.admin-sidebar__signout svg,
+.app-shell .workspace-topbar button.workspace-signout-button svg,
+.app-shell .workspace-topbar button.workspace-signout-button span {
+  color:#FFFFFF!important;
+}
+.app-shell .app-sidebar .sidebar__user button.sidebar__signout:hover:not(:disabled),
+.app-shell .app-sidebar .admin-sidebar__user button.admin-sidebar__signout:hover:not(:disabled),
+.app-shell .mobile-nav__panel .sidebar__user button.sidebar__signout:hover:not(:disabled),
+.app-shell .mobile-nav__panel .admin-sidebar__user button.admin-sidebar__signout:hover:not(:disabled),
+.app-shell .workspace-topbar button.workspace-signout-button:hover:not(:disabled) {
+  background:#806126!important;
+  background-color:#806126!important;
+  color:#FFFFFF!important;
+  border-color:#806126!important;
+}
+.app-shell .app-sidebar .sidebar__user button.sidebar__signout:hover:not(:disabled) svg,
+.app-shell .app-sidebar .admin-sidebar__user button.admin-sidebar__signout:hover:not(:disabled) svg,
+.app-shell .mobile-nav__panel .sidebar__user button.sidebar__signout:hover:not(:disabled) svg,
+.app-shell .mobile-nav__panel .admin-sidebar__user button.admin-sidebar__signout:hover:not(:disabled) svg,
+.app-shell .workspace-topbar button.workspace-signout-button:hover:not(:disabled) svg,
+.app-shell .workspace-topbar button.workspace-signout-button:hover:not(:disabled) span {
+  color:#FFFFFF!important;
+}
+.app-shell .app-sidebar .sidebar__user button.sidebar__signout:disabled,
+.app-shell .app-sidebar .admin-sidebar__user button.admin-sidebar__signout:disabled,
+.app-shell .mobile-nav__panel .sidebar__user button.sidebar__signout:disabled,
+.app-shell .mobile-nav__panel .admin-sidebar__user button.admin-sidebar__signout:disabled,
+.app-shell .workspace-topbar button.workspace-signout-button:disabled {
+  background:#454545!important;
+  background-color:#454545!important;
+  color:#FFFFFF!important;
+  border-color:#454545!important;
+  opacity:.7!important;
+}
+
+
+/* UNIVERSAL ACCOUNT PROFILE STRIP — student, company, university and platform admin.
+   Keep the user identity area light; reserve gold for the avatar and sign-out action. */
+.app-shell .app-sidebar .sidebar__footer,
+.app-shell .app-sidebar .admin-sidebar__footer,
+.app-shell .mobile-nav__panel .sidebar__footer,
+.app-shell .mobile-nav__panel .admin-sidebar__footer {
+  padding:14px!important;
+  background:#FFFFFF!important;
+  border-top:1px solid #E8E5DE!important;
+}
+.app-shell .app-sidebar .sidebar__user,
+.app-shell .app-sidebar .admin-sidebar__user,
+.app-shell .mobile-nav__panel .sidebar__user,
+.app-shell .mobile-nav__panel .admin-sidebar__user {
+  min-width:0!important;
+  padding:10px!important;
+  gap:10px!important;
+  border:1px solid #E8D8B4!important;
+  border-radius:14px!important;
+  background:#FAF9F6!important;
+  box-shadow:0 3px 12px rgba(25,25,25,.045)!important;
+}
+.app-shell .app-sidebar .sidebar__user-name,
+.app-shell .app-sidebar .admin-sidebar__user-copy strong,
+.app-shell .mobile-nav__panel .sidebar__user-name,
+.app-shell .mobile-nav__panel .admin-sidebar__user-copy strong {
+  color:#171717!important;
+}
+.app-shell .app-sidebar .sidebar__user-email,
+.app-shell .app-sidebar .admin-sidebar__user-copy span,
+.app-shell .mobile-nav__panel .sidebar__user-email,
+.app-shell .mobile-nav__panel .admin-sidebar__user-copy span {
+  color:#68645D!important;
+}
+.app-shell .app-sidebar .avatar--sidebar,
+.app-shell .mobile-nav__panel .avatar--sidebar {
+  background:#F7F1E4!important;
+  color:#806126!important;
+  border:1px solid #E8D8B4!important;
+}
+.app-shell .app-sidebar .sidebar__user button.sidebar__signout,
+.app-shell .app-sidebar .admin-sidebar__user button.admin-sidebar__signout,
+.app-shell .mobile-nav__panel .sidebar__user button.sidebar__signout,
+.app-shell .mobile-nav__panel .admin-sidebar__user button.admin-sidebar__signout {
+  flex:0 0 38px!important;
+  width:38px!important;
+  min-width:38px!important;
+  height:38px!important;
+  min-height:38px!important;
+  border:1px solid #D8C49A!important;
+  border-radius:11px!important;
+  background:#C5A04A!important;
+  color:#171717!important;
+  box-shadow:none!important;
+}
+.app-shell .app-sidebar .sidebar__user button.sidebar__signout svg,
+.app-shell .app-sidebar .admin-sidebar__user button.admin-sidebar__signout svg,
+.app-shell .mobile-nav__panel .sidebar__user button.sidebar__signout svg,
+.app-shell .mobile-nav__panel .admin-sidebar__user button.admin-sidebar__signout svg {
+  color:#171717!important;
+}
+.app-shell .app-sidebar .sidebar__user button.sidebar__signout:hover:not(:disabled),
+.app-shell .app-sidebar .admin-sidebar__user button.admin-sidebar__signout:hover:not(:disabled),
+.app-shell .mobile-nav__panel .sidebar__user button.sidebar__signout:hover:not(:disabled),
+.app-shell .mobile-nav__panel .admin-sidebar__user button.admin-sidebar__signout:hover:not(:disabled) {
+  background:#171717!important;
+  border-color:#171717!important;
+  color:#FFFFFF!important;
+}
+.app-shell .app-sidebar .sidebar__user button.sidebar__signout:hover:not(:disabled) svg,
+.app-shell .app-sidebar .admin-sidebar__user button.admin-sidebar__signout:hover:not(:disabled) svg,
+.app-shell .mobile-nav__panel .sidebar__user button.sidebar__signout:hover:not(:disabled) svg,
+.app-shell .mobile-nav__panel .admin-sidebar__user button.admin-sidebar__signout:hover:not(:disabled) svg {
+  color:#FFFFFF!important;
+}
+.app-shell .app-sidebar .sidebar__user button.sidebar__signout:disabled,
+.app-shell .app-sidebar .admin-sidebar__user button.admin-sidebar__signout:disabled,
+.app-shell .mobile-nav__panel .sidebar__user button.sidebar__signout:disabled,
+.app-shell .mobile-nav__panel .admin-sidebar__user button.admin-sidebar__signout:disabled {
+  background:#E8E5DE!important;
+  border-color:#E8E5DE!important;
+  color:#68645D!important;
+}

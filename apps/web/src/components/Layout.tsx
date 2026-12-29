@@ -66,10 +66,11 @@ function SidebarLink({ item, onNavigate }: { item: NavItem; onNavigate?: () => v
   );
 }
 
-function AdminSidebar({ onNavigate, profile, signout }: {
+function AdminSidebar({ onNavigate, onSignout, profile, signingOut }: {
   onNavigate?: () => void;
+  onSignout: () => void;
+  signingOut: boolean;
   profile: NonNullable<ReturnType<typeof useAuth>['profile']>;
-  signout: ReturnType<typeof useAuth>['signout'];
 }) {
   const navigation = NAV_BY_ROLE.platform_admin;
   return (
@@ -122,7 +123,7 @@ function AdminSidebar({ onNavigate, profile, signout }: {
             <strong>{profile.full_name}</strong>
             <span>{profile.email}</span>
           </div>
-          <button type="button" onClick={() => void signout()} className="admin-sidebar__signout" aria-label="Sign out" title="Sign out">
+          <button type="button" onClick={onSignout} disabled={signingOut} className="admin-sidebar__signout" aria-label="Sign out" title="Sign out">
             <LogOut size={17} aria-hidden="true" />
           </button>
         </div>
@@ -131,12 +132,12 @@ function AdminSidebar({ onNavigate, profile, signout }: {
   );
 }
 
-function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
-  const { profile, signout } = useAuth();
+function SidebarContent({ onNavigate, onSignout, signingOut }: { onNavigate?: () => void; onSignout: () => void; signingOut: boolean }) {
+  const { profile } = useAuth();
   if (!profile) return null;
 
   if (profile.role === 'platform_admin') {
-    return <AdminSidebar profile={profile} signout={signout} onNavigate={onNavigate} />;
+    return <AdminSidebar profile={profile} onSignout={onSignout} signingOut={signingOut} onNavigate={onNavigate} />;
   }
 
   const tenant = profile.university?.name ?? profile.company?.name ?? 'SIMS workspace';
@@ -156,7 +157,7 @@ function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
             <p className="sidebar__user-name">{profile.full_name}</p>
             <p className="sidebar__user-email">{profile.email}</p>
           </div>
-          <button type="button" onClick={() => void signout()} className="sidebar__signout" aria-label="Sign out" title="Sign out">
+          <button type="button" onClick={onSignout} disabled={signingOut} className="sidebar__signout" aria-label="Sign out" title="Sign out">
             <LogOut className="icon" />
           </button>
         </div>
@@ -224,12 +225,29 @@ function NotificationBell({ userId }: { userId: string }) {
 }
 
 export function Layout() {
-  const { profile } = useAuth();
+  const { profile, signout } = useAuth();
+  const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const [signoutError, setSignoutError] = useState('');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const location = useLocation();
 
   if (!profile) return null;
+  const handleSignout = async () => {
+    if (signingOut) return;
+    setSigningOut(true);
+    setSignoutError('');
+    try {
+      await signout();
+      setMobileOpen(false);
+      navigate('/login', { replace: true });
+    } catch (error) {
+      setSignoutError(error instanceof Error ? error.message : 'Sign out failed. Please try again.');
+    } finally {
+      setSigningOut(false);
+    }
+  };
   const isPlatformAdmin = profile.role === 'platform_admin';
 
   const routeLabels: Record<string, string> = {
@@ -262,7 +280,7 @@ export function Layout() {
   return (
     <div className={cn("app-shell workspace-shell", profile.role === "coordinator" && "workspace-shell--coordinator", sidebarCollapsed && "workspace-shell--sidebar-collapsed")}>
       <aside className={cn('app-sidebar', 'workspace-sidebar', isPlatformAdmin && 'workspace-sidebar--admin')} aria-label="Primary navigation">
-        <SidebarContent />
+        <SidebarContent onSignout={() => void handleSignout()} signingOut={signingOut} />
       </aside>
       {mobileOpen && (
         <div className="mobile-nav">
@@ -271,7 +289,7 @@ export function Layout() {
             <button type="button" onClick={() => setMobileOpen(false)} className="mobile-nav__close" aria-label="Close navigation">
               <X className="icon-lg" />
             </button>
-            <SidebarContent onNavigate={() => setMobileOpen(false)} />
+            <SidebarContent onNavigate={() => setMobileOpen(false)} onSignout={() => void handleSignout()} signingOut={signingOut} />
           </aside>
         </div>
       )}
@@ -294,6 +312,11 @@ export function Layout() {
             </div>
           </div>
           <div className="workspace-topbar__right">
+            {signoutError ? <span className="workspace-signout-error" role="alert">{signoutError}</span> : null}
+            <button type="button" className="workspace-signout-button" onClick={() => void handleSignout()} disabled={signingOut} aria-label="Sign out" title="Sign out">
+              <LogOut className="icon" aria-hidden="true" />
+              <span>{signingOut ? 'Signing out…' : 'Sign out'}</span>
+            </button>
             <Link to="/profile" className="workspace-account">
               <Avatar name={profile.full_name} className="avatar--sm" />
               <span><strong>{profile.full_name}</strong><small>Account</small></span>

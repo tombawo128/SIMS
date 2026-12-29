@@ -38,3 +38,12 @@
 @import './styles/responsive-foundation.css';
 /* Shared workspace theme: Navy #102C4D, Cloud #F7FAFC, Lime #DBFF00. */
 @import './styles/student-portal.css';
+
+/* Premium white / black / gold visual direction. Keep last so legacy page styles cannot override it. */
+@import './styles/premium-white-gold.css';
+
+/* Full-product pass: all public, student, company, university and admin screens. */
+@import './styles/full-product-white-gold.css';
+
+/* Final consistency pass: overrides legacy page-specific navy / teal / lime rules. */
+@import './styles/final-white-gold-overrides.css';
