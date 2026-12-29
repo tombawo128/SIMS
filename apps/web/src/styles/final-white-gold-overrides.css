@@ -1356,3 +1356,65 @@ tbody tr:hover { background:#FBFAF7!important; }
 @media(prefers-reduced-motion:reduce) {
   .workspace-signout-button { transition:none!important; }
 }
+
+
+/* Logout buttons — stronger black-and-gold contrast across all workspaces. */
+:where(
+  .sidebar__signout,
+  .admin-sidebar__signout,
+  .workspace-sidebar__signout,
+  .student-sidebar__signout,
+  .sidebar__logout,
+  .logout-button,
+  .signout-button,
+  .sign-out-button,
+  .workspace-signout-button,
+  button[aria-label*="logout" i],
+  button[aria-label*="log out" i],
+  button[data-testid*="logout" i],
+  [data-action="logout"]
+) {
+  background:#202020!important;
+  color:#FFFFFF!important;
+  border:1px solid #202020!important;
+  box-shadow:0 2px 6px rgba(0,0,0,.10)!important;
+}
+:where(
+  .sidebar__signout,
+  .admin-sidebar__signout,
+  .workspace-sidebar__signout,
+  .student-sidebar__signout,
+  .sidebar__logout,
+  .logout-button,
+  .signout-button,
+  .sign-out-button,
+  .workspace-signout-button,
+  button[aria-label*="logout" i],
+  button[aria-label*="log out" i],
+  button[data-testid*="logout" i],
+  [data-action="logout"]
+):hover:not(:disabled) {
+  background:#806126!important;
+  color:#FFFFFF!important;
+  border-color:#806126!important;
+}
+:where(
+  .sidebar__signout,
+  .admin-sidebar__signout,
+  .workspace-sidebar__signout,
+  .student-sidebar__signout,
+  .sidebar__logout,
+  .logout-button,
+  .signout-button,
+  .sign-out-button,
+  .workspace-signout-button,
+  button[aria-label*="logout" i],
+  button[aria-label*="log out" i],
+  button[data-testid*="logout" i],
+  [data-action="logout"]
+):disabled {
+  background:#454545!important;
+  color:#FFFFFF!important;
+  border-color:#454545!important;
+  opacity:.7!important;
+}
