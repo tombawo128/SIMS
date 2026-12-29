@@ -733,3 +733,116 @@
     font-size: 0.62rem;
   }
 }
+
+
+/* Denser user directory rows on mobile while keeping every field and action accessible. */
+@media (max-width: 767px) {
+  .users .users-panel {
+    padding: 0.75rem;
+  }
+
+  .users .users-panel .table-wrap {
+    margin-inline: -0.25rem;
+    max-width: calc(100% + 0.5rem);
+  }
+
+  .users .users-table {
+    font-size: 0.78rem;
+  }
+
+  .users .users-table .th {
+    padding: 8px 10px;
+    font-size: 0.68rem;
+  }
+
+  .users .users-table .td {
+    padding: 8px 10px;
+  }
+
+  .users .users-th-check,
+  .users .users-td-check {
+    width: 2rem;
+    padding-right: 4px;
+    padding-left: 8px;
+  }
+
+  .users .users-identity {
+    gap: 0.45rem;
+  }
+
+  .users .users-avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 0.68rem;
+  }
+
+  .users .users-identity__name {
+    font-size: 0.76rem;
+    line-height: 1.25;
+  }
+
+  .users .users-identity__email {
+    font-size: 0.66rem;
+    line-height: 1.25;
+  }
+
+  .users .users-identity__chevron {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+
+  .users .users-actions {
+    gap: 0.25rem;
+  }
+
+  .users .users-actions .btn {
+    min-height: 30px;
+    padding: 4px 7px;
+    font-size: 0.68rem;
+    gap: 4px;
+  }
+
+  .users .users-actions .users-icon-sm {
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+
+  .users .users-checkbox {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .users .users-panel {
+    padding: 0.6rem;
+  }
+
+  .users .users-table .th,
+  .users .users-table .td {
+    padding: 7px 8px;
+  }
+
+  .users .users-identity {
+    gap: 0.35rem;
+  }
+
+  .users .users-avatar {
+    width: 27px;
+    height: 27px;
+  }
+
+  .users .users-identity__name {
+    font-size: 0.72rem;
+  }
+
+  .users .users-identity__email {
+    font-size: 0.62rem;
+  }
+
+  .users .users-actions .btn {
+    min-height: 28px;
+    padding: 3px 6px;
+    font-size: 0.64rem;
+  }
+}
