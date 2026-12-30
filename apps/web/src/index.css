@@ -50,3 +50,6 @@
 
 /* Global viewport, compact mobile controls and overflow guardrails. Keep last. */
 @import './styles/global-responsive-guardrails.css';
+
+/* Admin Management mobile overrides: intentionally loaded last. */
+@import './styles/admin-management-responsive.css';
