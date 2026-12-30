@@ -397,3 +397,146 @@ body {
     padding: 9px !important;
   }
 }
+
+
+/* Consistent compact typography across every workspace and role. */
+.workspace-shell,
+.app-shell {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.workspace-shell :where(h1, .h1, [class*="heading-xl"], [class*="title-xl"]) ,
+.app-shell :where(h1, .h1, [class*="heading-xl"], [class*="title-xl"]) {
+  font-size: 1.55rem !important;
+  line-height: 1.2 !important;
+}
+
+.workspace-shell :where(h2, .h2, [class*="heading-lg"], [class*="title-lg"]),
+.app-shell :where(h2, .h2, [class*="heading-lg"], [class*="title-lg"]) {
+  font-size: 1.25rem !important;
+  line-height: 1.25 !important;
+}
+
+.workspace-shell :where(h3, .h3),
+.app-shell :where(h3, .h3) {
+  font-size: 1.08rem !important;
+  line-height: 1.3 !important;
+}
+
+.workspace-shell :where(h4, h5, h6, .h4, .h5, .h6),
+.app-shell :where(h4, h5, h6, .h4, .h5, .h6) {
+  font-size: .96rem !important;
+  line-height: 1.35 !important;
+}
+
+.workspace-shell :where(p, li, label, small, summary, blockquote, figcaption),
+.app-shell :where(p, li, label, small, summary, blockquote, figcaption) {
+  font-size: .84rem;
+  line-height: 1.45;
+}
+
+.workspace-shell :where(th, td, table, [role="cell"], [role="columnheader"]),
+.app-shell :where(th, td, table, [role="cell"], [role="columnheader"]) {
+  font-size: .8rem;
+  line-height: 1.4;
+}
+
+.workspace-shell :where(button, .btn, .button, [role="button"], input[type="submit"]),
+.app-shell :where(button, .btn, .button, [role="button"], input[type="submit"]) {
+  font-size: .8rem;
+  line-height: 1.3;
+}
+
+.workspace-shell :where(.badge, .status-badge, .chip, .tag, [data-slot="badge"]),
+.app-shell :where(.badge, .status-badge, .chip, .tag, [data-slot="badge"]) {
+  font-size: .72rem;
+  line-height: 1.25;
+}
+
+.workspace-shell :where(nav a, aside a, .sidebar a, .workspace-nav a),
+.app-shell :where(nav a, aside a, .sidebar a, .workspace-nav a) {
+  font-size: .82rem;
+  line-height: 1.35;
+}
+
+.workspace-shell :where(input, select, textarea),
+.app-shell :where(input, select, textarea) {
+  font-size: .86rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 767px) {
+  .workspace-shell,
+  .app-shell {
+    font-size: 13px;
+  }
+
+  .workspace-shell :where(h1, .h1, [class*="heading-xl"], [class*="title-xl"]),
+  .app-shell :where(h1, .h1, [class*="heading-xl"], [class*="title-xl"]) {
+    font-size: 1.35rem !important;
+  }
+
+  .workspace-shell :where(h2, .h2, [class*="heading-lg"], [class*="title-lg"]),
+  .app-shell :where(h2, .h2, [class*="heading-lg"], [class*="title-lg"]) {
+    font-size: 1.12rem !important;
+  }
+
+  .workspace-shell :where(h3, .h3),
+  .app-shell :where(h3, .h3) {
+    font-size: 1rem !important;
+  }
+
+  .workspace-shell :where(h4, h5, h6, .h4, .h5, .h6),
+  .app-shell :where(h4, h5, h6, .h4, .h5, .h6) {
+    font-size: .9rem !important;
+  }
+
+  .workspace-shell :where(p, li, label, small, summary, blockquote, figcaption),
+  .app-shell :where(p, li, label, small, summary, blockquote, figcaption) {
+    font-size: .78rem;
+  }
+
+  .workspace-shell :where(th, td, table, [role="cell"], [role="columnheader"]),
+  .app-shell :where(th, td, table, [role="cell"], [role="columnheader"]) {
+    font-size: .75rem;
+  }
+
+  .workspace-shell :where(button, .btn, .button, [role="button"], input[type="submit"]),
+  .app-shell :where(button, .btn, .button, [role="button"], input[type="submit"]) {
+    font-size: .76rem;
+  }
+
+  .workspace-shell :where(.badge, .status-badge, .chip, .tag, [data-slot="badge"]),
+  .app-shell :where(.badge, .status-badge, .chip, .tag, [data-slot="badge"]) {
+    font-size: .68rem;
+  }
+
+  .workspace-shell :where(nav a, aside a, .sidebar a, .workspace-nav a),
+  .app-shell :where(nav a, aside a, .sidebar a, .workspace-nav a) {
+    font-size: .76rem;
+  }
+
+  /* Keep controls legible and prevent iOS Safari focus zoom. */
+  .workspace-shell :where(input, select, textarea),
+  .app-shell :where(input, select, textarea) {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .workspace-shell,
+  .app-shell {
+    font-size: 12.5px;
+  }
+
+  .workspace-shell :where(h1, .h1, [class*="heading-xl"], [class*="title-xl"]),
+  .app-shell :where(h1, .h1, [class*="heading-xl"], [class*="title-xl"]) {
+    font-size: 1.25rem !important;
+  }
+
+  .workspace-shell :where(p, li, label, small, summary, blockquote, figcaption),
+  .app-shell :where(p, li, label, small, summary, blockquote, figcaption) {
+    font-size: .75rem;
+  }
+}
