@@ -1,0 +1,146 @@
+/* Shared typography and directory-list system for every SIMS workspace. */
+:root {
+  --font-display: "Manrope", "Arial", sans-serif;
+  --font-body: "Inter", "Arial", sans-serif;
+  --sims-font-display: var(--font-display);
+  --sims-font-body: var(--font-body);
+  --sims-directory-line: #E7E4DE;
+  --sims-directory-muted: #77736B;
+}
+
+/* One restrained, legible type system across public, student, company, university and admin routes. */
+html, body, button, input, select, textarea {
+  font-family: var(--sims-font-body) !important;
+}
+h1, h2, h3, h4, h5, h6,
+.heading-sm, .page-header__title, .modal__title {
+  font-family: var(--sims-font-display) !important;
+  font-feature-settings: "ss01" on;
+}
+body { font-size: 0.94rem; line-height: 1.58; }
+h1 { font-size: clamp(1.65rem, 2.8vw, 2.05rem); font-weight: 750; letter-spacing: -0.035em; }
+h2 { font-size: 1.32rem; font-weight: 700; letter-spacing: -0.025em; }
+h3, h4 { font-size: 1.04rem; font-weight: 700; letter-spacing: -0.018em; }
+p, li, td, input, select, textarea { font-family: var(--sims-font-body); }
+button { font-family: var(--sims-font-body); font-weight: 600; }
+small, .text-xs, .caption { letter-spacing: .005em; }
+
+/* Match every data table to the Admin > Users directory: quiet header, compact rows, clear identity hierarchy. */
+.table-wrap,
+.users-panel .table-wrap,
+.admin-console-table-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--sims-directory-line);
+  border-radius: 12px;
+  background: #fff;
+  background-image: none !important;
+  box-shadow: none;
+  -webkit-overflow-scrolling: touch;
+}
+.table, .users-table, .admin-console-table, .people-page table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  color: #24231F;
+  font-family: var(--sims-font-body);
+  font-size: .82rem;
+  line-height: 1.4;
+}
+.table .th, .users-table .th, .admin-console-table thead th, .people-page table thead th,
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 11px 14px;
+  border: 0;
+  border-bottom: 1px solid var(--sims-directory-line);
+  background: #F8F7F4;
+  color: var(--sims-directory-muted);
+  font-size: .64rem;
+  font-weight: 750;
+  letter-spacing: .105em;
+  line-height: 1.35;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.table .td, .users-table .td, .admin-console-table tbody td, .people-page table tbody td,
+.table tbody td {
+  padding: 12px 14px;
+  border: 0;
+  border-bottom: 1px solid #EEECE7;
+  background: #fff;
+  color: #49463F;
+  font-size: .8rem;
+  font-weight: 450;
+  line-height: 1.45;
+  vertical-align: middle;
+}
+.table tbody tr, .users-table tbody tr, .admin-console-table tbody tr, .people-page table tbody tr {
+  background: #fff;
+  transition: background-color 120ms ease;
+}
+.table tbody tr:hover, .users-table tbody tr:hover, .admin-console-table tbody tr:hover, .people-page table tbody tr:hover {
+  background: #F8F7F4;
+}
+.table tbody tr:hover td, .users-table tbody tr:hover td, .admin-console-table tbody tr:hover td, .people-page table tbody tr:hover td {
+  background: #F8F7F4;
+}
+.table tbody tr:last-child .td, .users-table tbody tr:last-child .td,
+.admin-console-table tbody tr:last-child td, .people-page table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.table tbody td strong, .users-table tbody td strong, .admin-console-table tbody td strong {
+  color: #24231F;
+  font-weight: 650;
+}
+.table tbody td small, .users-table tbody td small, .admin-console-table tbody td small {
+  display: block;
+  margin-top: 3px;
+  color: var(--sims-directory-muted);
+  font-size: .7rem;
+  line-height: 1.4;
+}
+.users-panel .users-table { border-top: 0; }
+.users-panel .users-table .th { background: #F8F7F4; }
+.users-panel .users-table .td { background: #fff; }
+.users-identity__name { font-family: var(--sims-font-body); font-size: .82rem; font-weight: 650; color: #24231F; }
+.users-identity__email { font-size: .7rem; color: var(--sims-directory-muted); }
+.users-org, .users-date { font-size: .76rem; color: #625E55; }
+
+/* List/card records use the same restrained border, spacing and typography without changing their data or actions. */
+.admin-console-list { gap: 10px; }
+.admin-console-record {
+  border: 1px solid var(--sims-directory-line);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: none;
+}
+.admin-console-record__top h3 { font-family: var(--sims-font-display); font-size: .98rem; }
+.admin-console-record__meta { color: var(--sims-directory-muted); font-size: .72rem; }
+.people-page .people-overflow-hidden-1 { border: 1px solid var(--sims-directory-line); border-radius: 12px; background: #fff; }
+.people-page table { min-width: 600px; }
+.people-page table tbody td { padding: 12px 14px; }
+.people-page .people-text-sm-1 { color: #24231F; font-size: .82rem; font-weight: 650; }
+.people-page .people-text-xs-1 { color: var(--sims-directory-muted); font-size: .7rem; }
+
+/* Preserve status meaning and selected rows while keeping the list system neutral. */
+.users-row--selected td, .table tbody tr[aria-selected="true"] td {
+  background: #F7F2E8;
+}
+.users-row--selected:hover td, .table tbody tr[aria-selected="true"]:hover td {
+  background: #F3EBDD;
+}
+.users-table .users-th-actions, .users-table .users-td-actions { white-space: nowrap; }
+
+@media (max-width: 767px) {
+  .table-wrap, .admin-console-table-wrap { border-radius: 10px; }
+  .table, .users-table, .admin-console-table, .people-page table { min-width: 590px; font-size: .75rem; }
+  .table .th, .users-table .th, .admin-console-table thead th, .people-page table thead th { padding: 9px 10px; font-size: .6rem; }
+  .table .td, .users-table .td, .admin-console-table tbody td, .people-page table tbody td { padding: 9px 10px; font-size: .74rem; }
+}

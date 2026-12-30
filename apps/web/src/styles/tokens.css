@@ -1,5 +1,5 @@
 /* SIMS design tokens — Navy / Cloud / Lime. */
-@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
 :root {
   --brand-navy: #102C4D;
   --brand-cloud: #F7FAFC;
@@ -25,8 +25,8 @@
   --status-info-bg: #E9EDF0;
   --status-danger: #B3261E;
   --status-danger-bg: #FDF0EF;
-  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
-  --font-body: "Instrument Sans", "Trebuchet MS", system-ui, sans-serif;
+  --font-display: "Manrope", "Arial", sans-serif;
+  --font-body: "Inter", "Arial", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --radius-pill: 999px;
   --radius-panel: 24px;

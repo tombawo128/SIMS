@@ -53,3 +53,11 @@
 
 /* Admin Management mobile overrides: intentionally loaded last. */
 @import './styles/admin-management-responsive.css';
+
+/* Project-wide editorial cleanup. */
+@import './styles/editorial-interface-cleanup.css';
+
+/* Professional typography and consistent record-list design. */
+@import './styles/list-and-type-consistency.css';
+
+@import './styles/project-wide-final-polish.css';
