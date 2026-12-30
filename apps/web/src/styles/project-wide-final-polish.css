@@ -1,0 +1,28 @@
+/* Compact student typography and consistent admin directory behaviour. */
+.student-dashboard,.student-portal,.student-workspace,[class*="student-dashboard"],[class*="student-portal"]{font-size:13px;line-height:1.5}
+.student-dashboard h1,.student-portal h1,.student-workspace h1,[class*="student-dashboard"] h1,[class*="student-portal"] h1{font-size:clamp(1.35rem,2.2vw,1.7rem)!important;line-height:1.2;letter-spacing:-.035em}
+.student-dashboard h2,.student-portal h2,.student-workspace h2,[class*="student-dashboard"] h2,[class*="student-portal"] h2{font-size:1.05rem!important;line-height:1.3}
+.student-dashboard h3,.student-portal h3,.student-workspace h3,[class*="student-dashboard"] h3,[class*="student-portal"] h3{font-size:.92rem!important;line-height:1.35}
+.student-dashboard p,.student-portal p,.student-workspace p,[class*="student-dashboard"] p,[class*="student-portal"] p{font-size:.8rem;line-height:1.55}
+.student-dashboard button,.student-portal button,.student-workspace button,[class*="student-dashboard"] button,[class*="student-portal"] button,.student-dashboard input,.student-portal input,.student-workspace input,[class*="student-dashboard"] input,[class*="student-portal"] input,.student-dashboard select,.student-portal select,.student-workspace select,[class*="student-dashboard"] select,[class*="student-portal"] select{font-size:.8rem}
+
+/* Admin user directory: compact and predictable at every viewport. */
+.users-page{min-width:0}
+.users-page .page-hero__title,.users-page .page-header__title{font-size:clamp(1.35rem,2vw,1.7rem)!important}
+.users-page .users-stats{gap:10px}
+.users-page .users-panel{min-width:0;padding:clamp(12px,2vw,20px)}
+.users-page .users-toolbar{gap:8px}
+.users-page .table-wrap{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.users-page .users-table{min-width:760px}
+.users-page .users-table th{white-space:nowrap}
+.users-page .users-table td{vertical-align:middle}
+.users-page .users-identity__name{font-size:.82rem}
+.users-page .users-identity__email,.users-page .users-org,.users-page .users-date{font-size:.74rem}
+@media(max-width:760px){.users-page .users-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.users-page .users-toolbar{align-items:stretch}.users-page .users-search{min-width:0;flex-basis:100%}.users-page .users-filters{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.users-page .users-filters>*{min-width:0;width:100%}.users-page .users-panel{padding:12px}.users-page .users-table{min-width:700px}}
+@media(max-width:420px){.users-page .users-stats{gap:8px}.users-page .users-stats .stat-card{min-width:0;padding:11px}.users-page .users-filters{grid-template-columns:minmax(0,1fr)}}
+
+/* Remove ornamental stripes/edge rails from content boxes across legacy pages. */
+:is(.card,.ui-card,.panel,.content-card,.stat-card,.admin-console-record,.admin-console-panel,.admin-console-note,.users-panel,.users-stat,.admin-row,.tenant-card,.integration-card,.placement-card,.application-card,.posting-card,.dashboard-card,.metric-card,[class*="-card"],[class*="_card"],[class*="-tile"],[class*="_tile"],[class*="-box"],[class*="_box"],[class*="-panel"],[class*="_panel"],[class*="-callout"],[class*="_callout"],[class*="-tip"],[class*="_tip"],[class*="-quote"],[class*="_quote"],[class*="-insight"],[class*="_insight"]):not([role="alert"]):not([class*="warning"]):not([class*="alert"]):not([class*="selected"]):not([aria-selected="true"]):not([aria-pressed="true"]):not([aria-current="page"])::before,
+:is(.card,.ui-card,.panel,.content-card,.stat-card,.admin-console-record,.admin-console-panel,.admin-console-note,.users-panel,.users-stat,.admin-row,.tenant-card,.integration-card,.placement-card,.application-card,.posting-card,.dashboard-card,.metric-card,[class*="-card"],[class*="_card"],[class*="-tile"],[class*="_tile"],[class*="-box"],[class*="_box"],[class*="-panel"],[class*="_panel"],[class*="-callout"],[class*="_callout"],[class*="-tip"],[class*="_tip"],[class*="-quote"],[class*="_quote"],[class*="-insight"],[class*="_insight"]):not([role="alert"]):not([class*="warning"]):not([class*="alert"]):not([class*="selected"]):not([aria-selected="true"]):not([aria-pressed="true"]):not([aria-current="page"])::after{content:none!important;display:none!important;background:none!important;box-shadow:none!important}
+:is(.card,.ui-card,.panel,.content-card,.stat-card,.admin-console-record,.admin-console-panel,.admin-console-note,.users-panel,.users-stat,.admin-row,.tenant-card,.integration-card,.placement-card,.application-card,.posting-card,.dashboard-card,.metric-card,[class*="-card"],[class*="_card"],[class*="-tile"],[class*="_tile"],[class*="-box"],[class*="_box"],[class*="-panel"],[class*="_panel"],[class*="-callout"],[class*="_callout"],[class*="-tip"],[class*="_tip"],[class*="-quote"],[class*="_quote"],[class*="-insight"],[class*="_insight"]):not([role="alert"]):not([class*="warning"]):not([class*="alert"]):not([class*="selected"]):not([aria-selected="true"]):not([aria-pressed="true"]):not([aria-current="page"]){border-inline-start-width:1px!important;border-inline-end-width:1px!important}
+.analytics-page__overview::after,.analytics-page__metrics .stat-card::before{content:none!important;display:none!important;background:none!important}
