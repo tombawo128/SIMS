@@ -59,3 +59,5 @@
 
 /* Professional typography and consistent record-list design. */
 @import './styles/list-and-type-consistency.css';
+
+@import './styles/project-wide-final-polish.css';
