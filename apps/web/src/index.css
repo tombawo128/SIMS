@@ -53,3 +53,6 @@
 
 /* Admin Management mobile overrides: intentionally loaded last. */
 @import './styles/admin-management-responsive.css';
+
+/* Project-wide editorial cleanup. */
+@import './styles/editorial-interface-cleanup.css';
