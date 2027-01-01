@@ -16,19 +16,19 @@ set local role authenticated;
 select public.role_negative_test_as('99999999-9999-4999-8999-999999999011');
 select is((select count(*) from public.placements where id='66666666-6666-4666-8666-666666660002'),0::bigint,'faculty cannot see unassigned/other placement');
 select is((select count(*) from public.applications where id='55555555-5555-4555-8555-555555550004'),0::bigint,'faculty cannot see unrelated application');
-select throws_ok($$select public.review_weekly_log('77777777-7777-4777-8777-777777770006','approved','unauthorized')$$,'P0001','Only the assigned university faculty supervisor can approve this weekly report','faculty cannot approve another placement report');
+select throws_ok($test$select public.review_weekly_log('77777777-7777-4777-8777-777777770006','approved','unauthorized')$test$,'P0001','Only the assigned university faculty supervisor can approve this weekly report','faculty cannot approve another placement report');
 
 -- Site supervisor: company-scoped placement only, no cross-company evaluations.
 select public.role_negative_test_as('99999999-9999-4999-8999-999999999031');
 select is((select count(*) from public.placements where id='66666666-6666-4666-8666-666666660002'),0::bigint,'site supervisor cannot see another company placement');
 select is((select count(*) from public.evaluations where placement_id='66666666-6666-4666-8666-666666660002'),0::bigint,'site supervisor cannot read another company evaluation');
-select throws_ok($$select public.submit_evaluation('66666666-6666-4666-8666-666666660002','final','{"professionalism":4,"technical_skill":4,"communication":4,"initiative":4}'::jsonb,'cross-company test',4)$$,'P0001','Not authorized to evaluate this placement','site supervisor cannot submit a cross-company evaluation');
+select throws_ok($test$select public.submit_evaluation('66666666-6666-4666-8666-666666660002','final','{"professionalism":4,"technical_skill":4,"communication":4,"initiative":4}'::jsonb,'cross-company test',4)$test$,'P0001','Not authorized to evaluate this placement','site supervisor cannot submit a cross-company evaluation');
 
 -- Coordinator: university boundary and privilege separation.
 select public.role_negative_test_as('99999999-9999-4999-8999-999999999002');
 select is((select count(*) from public.placements where id='66666666-6666-4666-8666-666666660002'),0::bigint,'coordinator cannot see foreign university placement');
 select is((select count(*) from public.profiles where id='99999999-9999-4999-8999-999999999024'),0::bigint,'coordinator cannot read foreign university student profile');
-select throws_ok($$select public.set_user_status('99999999-9999-4999-8999-999999999021','suspended')$$,'P0001','Only a general administrator can manage user accounts','coordinator cannot perform platform-level account suspension');
+select throws_ok($test$select public.set_user_status('99999999-9999-4999-8999-999999999021','suspended')$test$,'P0001','Only a general administrator can manage user accounts','coordinator cannot perform platform-level account suspension');
 
 -- Company admin: restrict to its own tenant and assigned application workflow.
 select public.role_negative_test_as('99999999-9999-4999-8999-999999999041');
